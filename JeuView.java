@@ -1,4 +1,6 @@
 import javax.swing.*;
+import javax.swing.border.Border;
+
 import java.awt.*;
 
 public class JeuView extends JFrame {
@@ -15,7 +17,20 @@ public class JeuView extends JFrame {
 
     private void initUI() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 20));
-        panel.setBackground(new Color(230, 230, 250));
+        panel.setBackground(new Color(24,24,24));
         add(panel, BorderLayout.CENTER);
+
+        JLabel titre = new JLabel("QuadLine");
+        titre.setFont(new Font("Arial", Font.PLAIN, 70));
+        titre.setForeground(Color.WHITE);
+        panel.add(titre, BorderLayout.CENTER);
+
+        JButton niveaux = new JButton("Niveaux");
+        niveaux.setFont(new Font("Comic Sans ms", Font.PLAIN, 16));
+        niveaux.setBackground(new Color(237,27,118));
+        niveaux.setForeground(Color.WHITE);
+        niveaux.setFocusPainted(false);
+        niveaux.setPreferredSize(new Dimension(160, 40));
+        panel.add(niveaux, BorderLayout.CENTER);
     }
-}
+} 
