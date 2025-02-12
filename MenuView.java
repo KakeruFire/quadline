@@ -1,10 +1,22 @@
 import javax.swing.*;
-import javax.swing.border.Border;
-
 import java.awt.*;
+import java.io.File;
+import java.io.IOException;
 
-public class JeuView extends JFrame {
-    public JeuView() {
+public class MenuView extends JFrame {
+
+    Font squadFont;
+    JLabel titre;
+
+    public MenuView() {
+
+        try{
+            squadFont = Font.createFont(Font.TRUETYPE_FONT, new File("ressources/police/game_of_squids.zip"));
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(squadFont);
+        }
+        catch(IOException | FontFormatException e) {}
+
         setTitle("QuadLine");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -21,16 +33,16 @@ public class JeuView extends JFrame {
         add(panel, BorderLayout.CENTER);
 
         JLabel titre = new JLabel("QuadLine");
-        titre.setFont(new Font("Arial", Font.PLAIN, 70));
+        titre.setFont(squadFont);
         titre.setForeground(Color.WHITE);
         panel.add(titre, BorderLayout.CENTER);
 
         JButton niveaux = new JButton("Niveaux");
-        niveaux.setFont(new Font("Comic Sans ms", Font.PLAIN, 16));
+        niveaux.setFont(squadFont);
         niveaux.setBackground(new Color(237,27,118));
         niveaux.setForeground(Color.WHITE);
         niveaux.setFocusPainted(false);
         niveaux.setPreferredSize(new Dimension(160, 40));
         panel.add(niveaux, BorderLayout.CENTER);
     }
-} 
+}
