@@ -1,14 +1,14 @@
 public class QuadLine {
-    private JeuView view;
+    private MenuView menu;
 
-    public QuadLine(JeuView view){
-        this.view = view;
+    public QuadLine(MenuView menu){
+        this.menu = menu;
     }
-
+    
     public static void main(String[] args) {
-        JeuView view = new JeuView();
-        new QuadLine(view);
-        view.setVisible(true);
+        MenuView menu = new MenuView();
+        new QuadLine(menu);
+        menu.setVisible(true);
     }
 
 }
