@@ -5,17 +5,29 @@ import java.io.IOException;
 
 public class MenuView extends JFrame {
 
+    private CardLayout cardLayout;
+    private JPanel startMenu;
+    private JPanel levelChoicePanel;
+    private JButton levelsButton;
+    private JButton returnLastLvl;
+    private JButton settings;
     Font squadFont;
     JLabel titre;
 
     public MenuView() {
 
         try{
-            squadFont = Font.createFont(Font.TRUETYPE_FONT, new File("ressources/police/game_of_squids.zip"));
+            squadFont = Font.createFont(Font.TRUETYPE_FONT, new File("ressources/police/game_of_squids"));
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(squadFont);
         }
         catch(IOException | FontFormatException e) {}
+
+        cardLayout = new CardLayout();
+        startMenu = new JPanel(cardLayout);
+        levelChoicePanel = new JPanel();
+
+        
 
         setTitle("QuadLine");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
