@@ -8,32 +8,32 @@ public abstract class Form {
     protected List<Side> sideList; // liste contenant tous les côtés de la forme
     protected boolean reverse; // direction de rotation (si true alors les next des slides pointent dans le sens inverse d'une montre)
 
-    // Constructeur
+    // constructeur de form
     public Form(int sides, boolean reverse) {
         this.sides = sides;
         this.reverse = reverse;
         this.sideList = new ArrayList<>();
 
-        // Création des côtés
+        // creation des cotes
         for (int i = 0; i < sides; i++) {
             sideList.add(new Side(i + 1, false)); // Par défaut, aucun côté n'est un téléporteur
         }
 
-        // Relier les côtés entre eux
+        // Relie les cotéss entre eux
         linkSides();
     }
 
-    // Méthode pour relier les côtés entre eux
+    // méthode pour relier les cotes entre eux
     private void linkSides() {
         for (int i = 0; i < sides; i++) {
             Side currentSide = sideList.get(i);
             Side nextSide;
 
             if (reverse) {
-                // Sens inverse des aiguilles d'une montre
+                // dans sens inverse d'une montre
                 nextSide = sideList.get((i - 1 + sides) % sides);
             } else {
-                // Sens des aiguilles d'une montre
+                // sens des aiguilles d'une montre
                 nextSide = sideList.get((i + 1) % sides);
             }
 
@@ -41,13 +41,13 @@ public abstract class Form {
         }
     }
 
-    // Méthode pour connecter deux téléporteurs
-    public void connectTeleporters(int sideIndex1, Form otherForm, int sideIndex2) {
+    // methode pour connecter deux téléporteurs (pour l'instant inutiliser)
+    public void connectTeleporters(int sideIndex1, Form otherForm, int sideIndex2) { //Vérifie que les cotes existent
         if (sideIndex1 >= 0 && sideIndex1 < sides && sideIndex2 >= 0 && sideIndex2 < otherForm.getSides()) {
             Side thisSide = this.sideList.get(sideIndex1);
             Side otherSide = otherForm.getSideList().get(sideIndex2);
 
-            // Vérifier que les deux côtés sont des téléporteurs
+            // verifie que les deux cotes sont teleporteurs
             if (thisSide.isTeleporter() && otherSide.isTeleporter()) {
                 thisSide.setConnectedForm(otherForm);
                 thisSide.setConnectedSideIndex(otherSide);
@@ -79,12 +79,12 @@ public abstract class Form {
 
             otherSide.setConnectedForm(this);
             otherSide.setConnectedSideIndex(thisSide);
-        } else {
+        } else { // Message d'erreur si les index renseigne sont errones
             System.out.println("Index de côté invalide.");
         }
     }
 
-    // Méthode abstraite pour réaliser la rotation
+    // methode abstraite pour réaliser la rotation (Pas grand utilite pour l'instant)
     public abstract void rotate();
 
     // Getter du nombre de côtés
@@ -92,7 +92,7 @@ public abstract class Form {
         return sides;
     }
 
-    // Méthode pour afficher les informations de la forme
+    // méthode pour afficher les informations de la forme
     public void displayInfo() {
         System.out.println("Cette forme a " + sides + " côtés.");
         for (Side side : sideList) {

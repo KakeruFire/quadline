@@ -49,7 +49,7 @@ public class Side {
         this.out = newout;
     }
 
-    // Méthode pour vérifier si le côté est connecté
+    // Méthode pour vérifier si le coté est connecté
     public boolean isConnected() {
         return connectedForm != null && out != null;
     }

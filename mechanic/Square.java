@@ -5,7 +5,7 @@ public class Square extends Form {
         super(4,reverse);
     }
 
-    // Implémentation methode rotate du carre
+    // implementation methode rotate du carre
     @Override
     public void rotate() {
         System.out.println("Rotation d'un carré de 90 degrés.");
