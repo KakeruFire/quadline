@@ -1,8 +1,8 @@
 package mechanic;
 public class Square extends Form {
     // Constructeur
-    public Square() {
-        super(4);
+    public Square(boolean reverse) {
+        super(4,reverse);
     }
 
     // Implémentation methode rotate du carre
