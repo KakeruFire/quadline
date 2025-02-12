@@ -39,7 +39,7 @@ public class MenuView extends JFrame {
 
         JButton niveaux = new JButton("Niveaux");
         niveaux.setFont(squadFont);
-        niveaux.setBackground(new Color(240,30,120));
+        niveaux.setBackground(new Color(237,27,120));
         niveaux.setForeground(Color.WHITE);
         niveaux.setFocusPainted(false);
         niveaux.setPreferredSize(new Dimension(160, 40));
