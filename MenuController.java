@@ -20,6 +20,10 @@ public class MenuController {
             menu.getMenuButton().setBackground(new Color(237,27,120));
             menu.getLevelsButton().setBackground(new Color(237,27,120));
         });
+
+        menu.getGameButton().addActionListener(e -> {
+            menu.getCardLayout().show(menu.getMainPanel(),"Jeu");
+        });
     }
     
     public static void main(String[] args) {

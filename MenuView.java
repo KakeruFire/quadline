@@ -1,4 +1,6 @@
 import javax.swing.*;
+import javax.swing.border.Border;
+
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
@@ -10,13 +12,16 @@ public class MenuView extends JFrame {
     private JPanel mainPanel;
     private JPanel menuPanel;
     private JPanel levelsPanel;
-    private JPanel gamePanel;
+    private JPanel gamePanel; // pour Willy
 
     private JButton menuButton;
     private JButton levelsButton;
     private JButton playButton;
     private JButton settingsButton;
     private JButton level1Button;
+    private JButton gameButton;
+
+    private Color green, pink, black;
 
     private JLabel titre;
 
@@ -26,10 +31,18 @@ public class MenuView extends JFrame {
         mainPanel = new JPanel(cardLayout);
         menuPanel = new JPanel(); // Menu de démarrage
         levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
+        gamePanel = new JPanel(); // Ecran de jeu
 
+        menuButton = new JButton("Menu"); // Acces vers menuPanel
+        levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
+        gameButton = new JButton("Jeu"); // Acces vers l'ecran de jeu
         playButton = new JButton("Jouer"); // dernière partie ou première si pas de sauvegarde
         settingsButton = new JButton("Paramètres"); // paramètres
         level1Button = new JButton("Niveau 1"); // premier niveau
+
+        green = new Color(36,159,156);
+        pink = new Color(237,27,120);
+        black = new Color(24,24,24);
 
         initUI();
         initCLPanel();
@@ -39,7 +52,7 @@ public class MenuView extends JFrame {
 
     // pour décharger le constructeur et initialiser les panels
 
-    public void initUI(){
+    public void initUI(){ // Initialise le Frame
         setLayout(new BorderLayout());
         setTitle("QuadLine");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -54,20 +67,18 @@ public class MenuView extends JFrame {
     }
 
     public void initCLPanel(){ // Initialise le CardLayout Panel
-        menuButton = new JButton("Menu"); 
-        menuButton.setBackground(new Color(237,27,120)); // RGB rose
-        menuButton.setForeground(Color.WHITE);
-        
-        levelsButton = new JButton("Niveaux"); // Panel de choix des niveaux
-        levelsButton.setBackground(new Color(237,27,120));
-        levelsButton.setForeground(Color.WHITE);
+        stylizeButton(menuButton);
+        stylizeButton(levelsButton);
+        stylizeButton(gameButton);
         
         mainPanel.add(menuPanel, "Menu");
         mainPanel.add(levelsPanel, "Niveaux");
+        mainPanel.add(gamePanel, "Jeu");
 
         cardLayoutPanel.add(menuButton);
         cardLayoutPanel.add(levelsButton);
-        cardLayoutPanel.setBackground(new Color(24,24,24)); // RGB noir anthracite
+        cardLayoutPanel.add(gameButton);
+        cardLayoutPanel.setBackground(green); 
     }
 
     public void initMenu(){ // Initialise le Menu de démarrage
@@ -76,31 +87,39 @@ public class MenuView extends JFrame {
         titre.setForeground(Color.WHITE);
         titre.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        playButton.setBackground(new Color(237,27,120));
-        playButton.setPreferredSize(new Dimension(120,30));
-        playButton.setForeground(Color.WHITE);
-        playButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        settingsButton.setBackground(new Color(237,27,120));
-        settingsButton.setPreferredSize(new Dimension(120,30));
-        settingsButton.setForeground(Color.WHITE);
-        settingsButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        stylizeButton(playButton);
+        stylizeButton(settingsButton);
 
         menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.Y_AXIS));
-        menuPanel.setBackground(new Color(36,159,156)); // RGB vert "teal"
+        menuPanel.setBackground(black);
         menuPanel.add(titre);
         menuPanel.add(playButton);
+        menuPanel.add(Box.createVerticalStrut(5));
         menuPanel.add(settingsButton);
     }
 
     public void initNiveaux(){ // Initialise le menu de choix des niveaux
         levelsPanel.setLayout(new BorderLayout());
-        levelsPanel.setBackground(new Color(237,27,120)); 
+        levelsPanel.setBackground(black); 
+        levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
+        
+        stylizeButton(level1Button);
 
-        level1Button.setBackground(new Color(24,24,24));
-        level1Button.setForeground(Color.WHITE);
+        levelsPanel.add(level1Button);
+    }
 
-        levelsPanel.add(level1Button, BorderLayout.CENTER);
+    public void initGamePanel(){ // Initialise le menu de choix des niveaux
+        gamePanel.setLayout(new BorderLayout());
+        gamePanel.setBackground(pink); 
+        gamePanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
+    }
+
+    public void stylizeButton(JButton button){
+        button.setBackground(pink); 
+        button.setForeground(Color.WHITE);
+        button.setPreferredSize(new Dimension(120,30));
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+        button.setBorderPainted(false);
     }
 
     public JButton getMenuButton(){
@@ -109,6 +128,10 @@ public class MenuView extends JFrame {
 
     public JButton getLevelsButton(){
         return levelsButton;
+    }
+
+    public JButton getGameButton(){
+        return gameButton;
     }
 
     public CardLayout getCardLayout(){
