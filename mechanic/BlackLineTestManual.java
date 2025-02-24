@@ -26,28 +26,28 @@ public class BlackLineTestManual {
 
         System.out.println("=== Test de déplacement de la BlackLine ===");
 
-        // ➤ Test 1 : Déplacement au sein du même Square
-        System.out.println("🔹 Déplacement au sein du même Square...");
+        // Test 1 : Déplacement au sein du même Square
+        System.out.println("Déplacement au sein du même Square...");
         for (int i=0; i<=3; i++){
             blackLine.moveToNext();
-            System.out.println("✅ BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square A");
+            System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square A");
         }
-        // ➤ Test 2 : Passage entre deux Squares connectés
-        System.out.println("🔹 Passage de Square A à Square B...");
+        // Test 2 : Passage entre deux Squares connectés
+        System.out.println(" Passage de Square A à Square B...");
         blackLine.moveToConnectedNext();
-        System.out.println("✅ BlackLine est maintenant sur le Square B, côté " + blackLine.getCurrentSide().getLabel());
+        System.out.println(" BlackLine est maintenant sur le Square B, côté " + blackLine.getCurrentSide().getLabel());
 
-        // ➤ Test 3 : Téléportation
-        System.out.println("🔹 Téléportation...");
+        // Test 3 : Téléportation
+        System.out.println("Téléportation...");
         blackLine.moveTo(teleportSquare.getSideByIndex(2));
-        System.out.println("✅ BlackLine a été téléportée sur le Square teleportSquare, côté " + blackLine.getCurrentSide().getLabel());
+        System.out.println("BlackLine a été téléportée sur le Square teleportSquare, côté " + blackLine.getCurrentSide().getLabel());
 
-        // ➤ Test 4 : Push Mechanism
-        System.out.println("🔹 Test du mécanisme de Push...");
+        // Test 4 : Push Mechanism
+        System.out.println("Test du mécanisme de Push...");
         blackLine.moveTo(null); // Sortie de la grille
         if (blackLine.getCurrentSide() == null) {
             pushSquare.activatePush(level, 0, 0);
-            System.out.println("✅ BlackLine a été repoussée par le PushSquare et est maintenant sur le côté " + blackLine.getCurrentSide().getLabel());
+            System.out.println("BlackLine a été repoussée par le PushSquare et est maintenant sur le côté " + blackLine.getCurrentSide().getLabel());
         }
 
         System.out.println("=== Fin du test ===");
