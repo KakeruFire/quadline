@@ -4,104 +4,100 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Form {
-    protected int sides; // nombre de côtés de la forme
-    protected List<Side> sideList; // liste contenant tous les côtés de la forme
-    protected boolean reverse; // direction de rotation (si true alors les next des slides pointent dans le sens inverse d'une montre)
+    protected List<Side> sideList;
+    protected boolean reverse;
 
-    // constructeur de form
-    public Form(int sides, boolean reverse) {
-        this.sides = sides;
+    public Form(int numberOfSides, boolean reverse) {
         this.reverse = reverse;
         this.sideList = new ArrayList<>();
 
-        // creation des cotes
-        for (int i = 0; i < sides; i++) {
-            sideList.add(new Side(i + 1, false)); // Par défaut, aucun côté n'est un téléporteur
+        for (int i = 0; i < numberOfSides; i++) {
+            sideList.add(new Side(i, this));
         }
-
-        // Relie les cotéss entre eux
         linkSides();
     }
 
-    // méthode pour relier les cotes entre eux
+    /**
+     * chaine les cotes entre eux selon leur rotation.
+     */
     private void linkSides() {
-        for (int i = 0; i < sides; i++) {
+        int size = sideList.size();
+        for (int i = 0; i < size; i++) {
             Side currentSide = sideList.get(i);
-            Side nextSide;
-
-            if (reverse) {
-                // dans sens inverse d'une montre
-                nextSide = sideList.get((i - 1 + sides) % sides);
-            } else {
-                // sens des aiguilles d'une montre
-                nextSide = sideList.get((i + 1) % sides);
-            }
-
+            Side nextSide = reverse ? sideList.get((i - 1 + size) % size)
+                                    : sideList.get((i + 1) % size);
             currentSide.setNext(nextSide);
         }
     }
 
-    // methode pour connecter deux téléporteurs (pour l'instant inutiliser)
-    public void connectTeleporters(int sideIndex1, Form otherForm, int sideIndex2) { //Vérifie que les cotes existent
-        if (sideIndex1 >= 0 && sideIndex1 < sides && sideIndex2 >= 0 && sideIndex2 < otherForm.getSides()) {
-            Side thisSide = this.sideList.get(sideIndex1);
+    /**
+     * connecte deux cote de formes différentes en tant que téléporteurs.
+     */
+    public void connectTeleporters(int sideIndex1, Form otherForm, int sideIndex2) {
+        if (sideIndex1 >= 0 && sideIndex1 < sideList.size() &&
+            sideIndex2 >= 0 && sideIndex2 < otherForm.getNumSides()) {
+
+            Side thisSide = sideList.get(sideIndex1);
             Side otherSide = otherForm.getSideList().get(sideIndex2);
 
-            // verifie que les deux cotes sont teleporteurs
-            if (thisSide.isTeleporter() && otherSide.isTeleporter()) {
-                thisSide.setConnectedForm(otherForm);
-                thisSide.setConnectedSideIndex(otherSide);
-
-                otherSide.setConnectedForm(this);
-                otherSide.setConnectedSideIndex(thisSide);
-            } else {
-                System.out.println("Les deux côtés doivent être des téléporteurs.");
-            }
+            thisSide.setType(SideType.TELEPORTER);
+            otherSide.setType(SideType.TELEPORTER);
+            thisSide.setConnectedSide(otherSide);
+            otherSide.setConnectedSide(thisSide);
         } else {
-            System.out.println("Index de côté invalide.");
+            System.out.println("Index du coté invalide pour le téléporteur");
         }
     }
 
-    // getter de la list des cote
+    /**
+     * conencte deux cotés entre eux (non téléporteur)
+     */
+    public void connectSide(int sideIndex, Form otherForm, int otherSideIndex) {
+        if (sideIndex >= 0 && sideIndex < sideList.size() &&
+            otherSideIndex >= 0 && otherSideIndex < otherForm.getNumSides()) {
+
+            Side thisSide = sideList.get(sideIndex);
+            Side otherSide = otherForm.getSideList().get(otherSideIndex);
+            thisSide.setConnectedSide(otherSide);
+            otherSide.setConnectedSide(thisSide);
+        } else {
+            System.out.println("Index de côté invalide pour la connexion.");
+        }
+    }
+
     public List<Side> getSideList() {
         return sideList;
     }
 
-    // méthode permettant de connecter un coté à un autre (d'une autre forme)
-    public void connectSide(int sideIndex, Form otherForm, int otherSideIndex) {
-        if (sideIndex >= 0 && sideIndex < sides && otherSideIndex >= 0 && otherSideIndex < otherForm.getSides()) {
-            Side thisSide = this.sideList.get(sideIndex);
-            Side otherSide = otherForm.getSideList().get(otherSideIndex);
+    public int getNumSides() {
+        return sideList.size();
+    }
 
-            // connecte le coté à l'autre forme et vise-versa
-            thisSide.setConnectedForm(otherForm);
-            thisSide.setConnectedSideIndex(otherSide);
 
-            otherSide.setConnectedForm(this);
-            otherSide.setConnectedSideIndex(thisSide);
-        } else { // Message d'erreur si les index renseigne sont errones
-            System.out.println("Index de côté invalide.");
+    public Side getSideByIndex(int index) {
+        if (index >= 0 && index < sideList.size()) {
+            return sideList.get(index);
         }
+        throw new IllegalArgumentException("Index de côté invalide : " + index);
     }
 
-    // methode abstraite pour réaliser la rotation (Pas grand utilite pour l'instant)
-    public abstract void rotate();
 
-    // Getter du nombre de côtés
-    public int getSides() {
-        return sides;
+    public int getSideIndex(Side side) {
+        return sideList.indexOf(side);
     }
 
-    // méthode pour afficher les informations de la forme
+    /**
+     * affiche les infos de la forme
+     */
     public void displayInfo() {
-        System.out.println("Cette forme a " + sides + " côtés.");
+        System.out.println("Cette forme a " + getNumSides() + " côtés.");
         for (Side side : sideList) {
-            if (side.isConnected()) {
-                System.out.println("Côté " + side.getId() + " connecté au côté " +
-                        side.getout().getId() + " de la forme " +
-                        side.getConnectedForm().getClass().getSimpleName());
+            if (side.getConnectedSide() != null) {
+                System.out.println("Côté " + side.getLabel() + " connecté au côté " +
+                        side.getConnectedSide().getLabel() + " de " +
+                        side.getConnectedSide().getParentForm().getClass().getSimpleName());
             } else {
-                System.out.println("Côté " + side.getId() + " non connecté.");
+                System.out.println("Côté " + side.getLabel() + " non connecté.");
             }
         }
     }

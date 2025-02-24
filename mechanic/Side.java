@@ -1,56 +1,31 @@
 package mechanic;
 
 public class Side {
-    private int id; // identifiant du côté
-    private Side next; // cote suivant (dans le sens des aiguilles d'une montre ou inverse)
-    private boolean teleporter; // est ce un teleporter ?
-    private Form connectedForm; // A quelle forme est-il connecté
-    private Side out; // A quel coté de la forme connectée est-il relié
+    private final int label; // utilisé ici comme index
+    private Side next;       // pointeur vers le coté suivant de la même forme
+    private SideType type;   // NORMAL ou TELEPORTER (Bientot GOAL)
+    private Side connectedSide; // Lien vers un autre côté (pour connexion ou téléportation)
+    private BlackLine blackLine; // la BlackLine présente sur ce côté, s'il y en a une
+    private final Form parentForm; // ref à la forme propriétaire
 
-    // Constructeur
-    public Side(int id, boolean teleporter) {
-        this.id = id;
-        this.teleporter = teleporter;
+    public Side(int label, Form parentForm) {
+        this.label = label;
+        this.parentForm = parentForm;
+        this.type = SideType.NORMAL;
+        this.connectedSide = null;
+        this.blackLine = null;
         this.next = null;
-        this.connectedForm = null;
-        this.out = null;
     }
 
-    // Getters et Setters
-    public int getId() {
-        return id;
-    }
-
-    public Side getNext() {
-        return next;
-    }
-
-    public void setNext(Side next) {
-        this.next = next;
-    }
-
-    public boolean isTeleporter() {
-        return teleporter;
-    }
-
-    public Form getConnectedForm() {
-        return connectedForm;
-    }
-
-    public void setConnectedForm(Form connectedForm) {
-        this.connectedForm = connectedForm;
-    }
-
-    public Side getout() {
-        return out;
-    }
-
-    public void setConnectedSideIndex(Side newout) {
-        this.out = newout;
-    }
-
-    // Méthode pour vérifier si le coté est connecté
-    public boolean isConnected() {
-        return connectedForm != null && out != null;
-    }
+    // Accesseurs
+    public int getLabel() { return label; }
+    public Side getNext() { return next; }
+    public void setNext(Side next) { this.next = next; }
+    public SideType getType() { return type; }
+    public void setType(SideType type) { this.type = type; }
+    public Side getConnectedSide() { return connectedSide; }
+    public void setConnectedSide(Side connectedSide) { this.connectedSide = connectedSide; }
+    public BlackLine getBlackLine() { return blackLine; }
+    public void setBlackLine(BlackLine blackLine) { this.blackLine = blackLine; }
+    public Form getParentForm() { return parentForm; }
 }
