@@ -23,7 +23,7 @@ public class MenuController {
         });
 
         menu.getGameButton().addActionListener(e -> {
-            menu.getCardLayout().show(menu.getMainPanel(),"Jeu");
+            menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
         });
     }
     
