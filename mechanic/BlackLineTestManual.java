@@ -16,10 +16,6 @@ public class BlackLineTestManual {
         level.addSquare(3, 3, teleportSquare);
         level.addSquare(0, 0, pushSquare); // PushSquare de récupération
 
-        // Connexions
-        squareA.connectSide(1, squareB, 3); // Connexion droite de A à gauche de B
-        squareB.connectTeleporters(0, teleportSquare, 2); // Téléporteur entre B et teleportSquare
-
         // Création de la BlackLine
         BlackLine blackLine = new BlackLine(squareA.getSideByIndex(1));
         squareA.getSideByIndex(1).setBlackLine(blackLine);
