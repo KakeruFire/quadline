@@ -1,4 +1,6 @@
 import javax.swing.*;
+import javax.swing.border.Border;
+
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
@@ -6,55 +8,137 @@ import java.io.IOException;
 public class MenuView extends JFrame {
 
     private CardLayout cardLayout;
-    private JPanel startMenu;
-    private JPanel testPanel;
-    private JPanel levelChoicePanel;
+    private JPanel cardLayoutPanel;
+    private JPanel mainPanel;
+    private JPanel menuPanel;
+    private JPanel levelsPanel;
+    private JPanel gamePanel; // pour Willy
+
+    private JButton menuButton;
     private JButton levelsButton;
-    private JButton returnLastLvl;
-    private JButton settings;
-    Font squadFont;
-    JLabel titre;
+    private JButton playButton;
+    private JButton settingsButton;
+    private JButton level1Button;
+    private JButton gameButton;
+
+    private Color green, pink, black;
+
+    private JLabel titre;
 
     public MenuView() {
-
-        try{
-            squadFont = Font.createFont(Font.TRUETYPE_FONT, new File("ressources/police/game_of_squids"));
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(squadFont);
-        }
-        catch(IOException | FontFormatException e) {}
-
         cardLayout = new CardLayout();
-        testPanel = new JPanel(cardLayout);
-        startMenu = new JPanel();
-        levelChoicePanel = new JPanel();
-        
-        startMenu.setBackground(new Color(24,24,24));
-        add(startMenu, BorderLayout.CENTER);
+        cardLayoutPanel = new JPanel(); // Panel qui contiendra les boutons pour choisir quel panel sera affiché
+        mainPanel = new JPanel(cardLayout);
+        menuPanel = new JPanel(); // Menu de démarrage
+        levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
+        gamePanel = new JPanel(); // Ecran de jeu
 
-        JLabel titre = new JLabel("QuadLine");
-        titre.setFont(squadFont);
-        titre.setForeground(Color.WHITE);
-        startMenu.add(titre, BorderLayout.CENTER);
+        menuButton = new JButton("Menu"); // Acces vers menuPanel
+        levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
+        gameButton = new JButton("Jeu"); // Acces vers l'ecran de jeu
+        playButton = new JButton("Jouer"); // dernière partie ou première si pas de sauvegarde
+        settingsButton = new JButton("Paramètres"); // paramètres
+        level1Button = new JButton("Niveau 1"); // premier niveau
 
-        levelsButton = new JButton("Niveaux");
-        levelsButton.setFont(squadFont);
-        levelsButton.setBackground(new Color(237,27,120));
-        levelsButton.setForeground(Color.WHITE);
-        levelsButton.setFocusPainted(false);
-        levelsButton.setPreferredSize(new Dimension(160, 40));
-        startMenu.add(levelsButton, BorderLayout.CENTER);
+        green = new Color(36,159,156);
+        pink = new Color(237,27,120);
+        black = new Color(24,24,24);
 
-        startMenu.add(levelsButton);
-        
+        initUI();
+        initCLPanel();
+        initMenu();
+        initNiveaux();
+    }
 
+    // pour décharger le constructeur et initialiser les panels
+
+    public void initUI(){ // Initialise le Frame
+        setLayout(new BorderLayout());
         setTitle("QuadLine");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         int screenWidth = screenSize.width;
         int screenHeight = screenSize.height;
-        setSize((int)(1 * screenWidth), (int)(1 * screenHeight));
+        setSize((int)(0.9 * screenWidth), (int)(0.9 * screenHeight));
         setLocationRelativeTo(null);
 
+        add(cardLayoutPanel, BorderLayout.NORTH);
+        add(mainPanel, BorderLayout.CENTER);
+    }
+
+    public void initCLPanel(){ // Initialise le CardLayout Panel
+        stylizeButton(menuButton);
+        stylizeButton(levelsButton);
+        stylizeButton(gameButton);
+        
+        mainPanel.add(menuPanel, "Menu");
+        mainPanel.add(levelsPanel, "Niveaux");
+        mainPanel.add(gamePanel, "Jeu");
+
+        cardLayoutPanel.add(menuButton);
+        cardLayoutPanel.add(levelsButton);
+        cardLayoutPanel.add(gameButton);
+        cardLayoutPanel.setBackground(green); 
+    }
+
+    public void initMenu(){ // Initialise le Menu de démarrage
+        JLabel titre = new JLabel("QuadLine");
+        titre.setFont(new Font("Arial", Font.BOLD, 60));
+        titre.setForeground(Color.WHITE);
+        titre.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        stylizeButton(playButton);
+        stylizeButton(settingsButton);
+
+        menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.Y_AXIS));
+        menuPanel.setBackground(black);
+        menuPanel.add(titre);
+        menuPanel.add(playButton);
+        menuPanel.add(Box.createVerticalStrut(5));
+        menuPanel.add(settingsButton);
+    }
+
+    public void initNiveaux(){ // Initialise le menu de choix des niveaux
+        levelsPanel.setLayout(new BorderLayout());
+        levelsPanel.setBackground(black); 
+        levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
+        
+        stylizeButton(level1Button);
+
+        levelsPanel.add(level1Button);
+    }
+
+    public void initGamePanel(){ // Initialise le menu de choix des niveaux
+        gamePanel.setLayout(new BorderLayout());
+        gamePanel.setBackground(pink); 
+        gamePanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
+    }
+
+    public void stylizeButton(JButton button){
+        button.setBackground(pink); 
+        button.setForeground(Color.WHITE);
+        button.setPreferredSize(new Dimension(120,30));
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+        button.setBorderPainted(false);
+    }
+
+    public JButton getMenuButton(){
+        return menuButton;
+    }
+
+    public JButton getLevelsButton(){
+        return levelsButton;
+    }
+
+    public JButton getGameButton(){
+        return gameButton;
+    }
+
+    public CardLayout getCardLayout(){
+        return cardLayout;
+    }
+
+    public JPanel getMainPanel(){
+        return mainPanel;
     }
 }
