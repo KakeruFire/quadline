@@ -1,6 +1,6 @@
 package mechanic;
 public class Side {
-    private String id; // Identifiant du côté
+    private final String id; // Identifiant du côté
     private Form connectedForm; // Forme connectée à ce côté
     private int connectedSideIndex; // Index du côté de la forme connectée
 

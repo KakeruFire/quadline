@@ -1,4 +1,6 @@
 import javax.swing.*;
+import javax.swing.border.Border;
+
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
@@ -6,55 +8,137 @@ import java.io.IOException;
 public class MenuView extends JFrame {
 
     private CardLayout cardLayout;
-    private JPanel startMenu;
-    private JPanel levelChoicePanel;
+    private JPanel cardLayoutPanel;
+    private JPanel mainPanel;
+    private JPanel menuPanel;
+    private JPanel levelsPanel;
+    private JPanel gamePanel; // pour Willy
+
+    private JButton menuButton;
     private JButton levelsButton;
-    private JButton returnLastLvl;
-    private JButton settings;
-    Font squadFont;
-    JLabel titre;
+    private JButton playButton;
+    private JButton settingsButton;
+    private JButton level1Button;
+    private JButton gameButton;
+
+    private Color green, pink, black;
+
+    private JLabel titre;
 
     public MenuView() {
-
-        try{
-            squadFont = Font.createFont(Font.TRUETYPE_FONT, new File("ressources/police/game_of_squids"));
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(squadFont);
-        }
-        catch(IOException | FontFormatException e) {}
-
         cardLayout = new CardLayout();
-        startMenu = new JPanel(cardLayout);
-        levelChoicePanel = new JPanel();
+        cardLayoutPanel = new JPanel(); // Panel qui contiendra les boutons pour choisir quel panel sera affiché
+        mainPanel = new JPanel(cardLayout);
+        menuPanel = new JPanel(); // Menu de démarrage
+        levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
+        gamePanel = new JPanel(); // Ecran de jeu
 
-        
+        menuButton = new JButton("Menu"); // Acces vers menuPanel
+        levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
+        gameButton = new JButton("Jeu"); // Acces vers l'ecran de jeu
+        playButton = new JButton("Jouer"); // dernière partie ou première si pas de sauvegarde
+        settingsButton = new JButton("Paramètres"); // paramètres
+        level1Button = new JButton("Niveau 1"); // premier niveau
 
+        green = new Color(36,159,156);
+        pink = new Color(237,27,120);
+        black = new Color(24,24,24);
+
+        initUI();
+        initCLPanel();
+        initMenu();
+        initNiveaux();
+    }
+
+    // pour décharger le constructeur et initialiser les panels
+
+    public void initUI(){ // Initialise le Frame
+        setLayout(new BorderLayout());
         setTitle("QuadLine");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         int screenWidth = screenSize.width;
         int screenHeight = screenSize.height;
-        setSize((int)(1 * screenWidth), (int)(1 * screenHeight));
+        setSize((int)(0.9 * screenWidth), (int)(0.9 * screenHeight));
         setLocationRelativeTo(null);
-        initUI();
+
+        add(cardLayoutPanel, BorderLayout.NORTH);
+        add(mainPanel, BorderLayout.CENTER);
     }
 
-    private void initUI() {
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 20));
-        panel.setBackground(new Color(24,24,24));
-        add(panel, BorderLayout.CENTER);
+    public void initCLPanel(){ // Initialise le CardLayout Panel
+        stylizeButton(menuButton);
+        stylizeButton(levelsButton);
+        stylizeButton(gameButton);
+        
+        mainPanel.add(menuPanel, "Menu");
+        mainPanel.add(levelsPanel, "Niveaux");
+        mainPanel.add(gamePanel, "Jeu");
 
+        cardLayoutPanel.add(menuButton);
+        cardLayoutPanel.add(levelsButton);
+        cardLayoutPanel.add(gameButton);
+        cardLayoutPanel.setBackground(green); 
+    }
+
+    public void initMenu(){ // Initialise le Menu de démarrage
         JLabel titre = new JLabel("QuadLine");
-        titre.setFont(squadFont);
+        titre.setFont(new Font("Arial", Font.BOLD, 60));
         titre.setForeground(Color.WHITE);
-        panel.add(titre, BorderLayout.CENTER);
+        titre.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton niveaux = new JButton("Niveaux");
-        niveaux.setFont(squadFont);
-        niveaux.setBackground(new Color(237,27,120));
-        niveaux.setForeground(Color.WHITE);
-        niveaux.setFocusPainted(false);
-        niveaux.setPreferredSize(new Dimension(160, 40));
-        panel.add(niveaux, BorderLayout.CENTER);
+        stylizeButton(playButton);
+        stylizeButton(settingsButton);
+
+        menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.Y_AXIS));
+        menuPanel.setBackground(black);
+        menuPanel.add(titre);
+        menuPanel.add(playButton);
+        menuPanel.add(Box.createVerticalStrut(5));
+        menuPanel.add(settingsButton);
+    }
+
+    public void initNiveaux(){ // Initialise le menu de choix des niveaux
+        levelsPanel.setLayout(new BorderLayout());
+        levelsPanel.setBackground(black); 
+        levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
+        
+        stylizeButton(level1Button);
+
+        levelsPanel.add(level1Button);
+    }
+
+    public void initGamePanel(){ // Initialise le menu de choix des niveaux
+        gamePanel.setLayout(new BorderLayout());
+        gamePanel.setBackground(pink); 
+        gamePanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
+    }
+
+    public void stylizeButton(JButton button){
+        button.setBackground(pink); 
+        button.setForeground(Color.WHITE);
+        button.setPreferredSize(new Dimension(120,30));
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+        button.setBorderPainted(false);
+    }
+
+    public JButton getMenuButton(){
+        return menuButton;
+    }
+
+    public JButton getLevelsButton(){
+        return levelsButton;
+    }
+
+    public JButton getGameButton(){
+        return gameButton;
+    }
+
+    public CardLayout getCardLayout(){
+        return cardLayout;
+    }
+
+    public JPanel getMainPanel(){
+        return mainPanel;
     }
 }
