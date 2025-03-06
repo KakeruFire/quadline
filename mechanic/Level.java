@@ -1,12 +1,29 @@
 package mechanic;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Level {
     public static final int MAX_ROWS = 7;
     public static final int MAX_COLS = 10;
     private Square[][] grid;
+    private List<BlackLine> blackLines; // liste de blackLine dans le niveau
 
     public Level() {
         this.grid = new Square[MAX_ROWS][MAX_COLS];
+        this.blackLines = new ArrayList<>();
+    }
+
+    // ajoute une blackLine au niveau
+    public void addBlackLine(BlackLine blackLine) {
+        if (blackLine != null) {
+            blackLines.add(blackLine);
+        }
+    }
+
+    // getter liste blackLine
+    public List<BlackLine> getBlackLines() {
+        return blackLines;
     }
 
     public void addSquare(int row, int col, Square square) {

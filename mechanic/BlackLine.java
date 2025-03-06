@@ -10,10 +10,14 @@ public class BlackLine {
 
     public void moveTo(Side newSide) {
         if (this.currentSide != null) {
-            this.currentSide.setBlackLine(null);
+            this.currentSide.setBlackLine(null); // Retire la BlackLine du côté actuel
         }
-        this.currentSide = newSide;
-        newSide.setBlackLine(this);
+        if (newSide != null) {
+            this.currentSide = newSide;
+            newSide.setBlackLine(this); // Place la BlackLine sur le nouveau côté
+        } else {
+            this.currentSide = null; // Si newSide est null, la BlackLine n'est plus sur aucun côté
+        }
     }
 
     public void handleTeleport() {

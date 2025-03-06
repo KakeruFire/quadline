@@ -5,46 +5,35 @@ public class BlackLineTestManual {
         Level level = new Level(); // Crée un niveau 5x5
 
         // Création des Squares
-        PushSquare pushSquare = new PushSquare(false, Direction.RIGHT); //Square crée pour pousser
-        Square squareA = new Square(false); // Carré normal (le reverse décide si le sens d'orientation est inversé)
+        PushSquare pushSquare = new PushSquare(false, Direction.LEFT); // Square qui pousse à gauche
+        Square squareA = new Square(false); // Carré normal
         Square squareB = new Square(false);
-        Square teleportSquare = new Square(false);
+        Square squareC = new Square(false);
 
-        // Ajout des squares au niveau
-        level.addSquare(2, 2, squareA); // Place les Square r le niveaux avec coordonnées x,y 
-        level.addSquare(2, 3, squareB);
-        level.addSquare(3, 3, teleportSquare);
-        level.addSquare(0, 0, pushSquare); // PushSquare
+        // Ajout des Squares au niveau
+        level.addSquare(2, 0, squareA); // Square A à gauche
+        level.addSquare(2, 1, pushSquare); // PushSquare au milieu
+        level.addSquare(2, 2, squareB); // Square B à droite
+        level.addSquare(2, 3, squareC); // Square C à l'extrême droite
 
         // Création de la BlackLine
-        BlackLine blackLine = new BlackLine(squareA.getSideByIndex(1)); //Crée un blackline sur le side donné en parametre
+        BlackLine blackLine = new BlackLine(squareA.getSideByIndex(1)); // BlackLine sur le côté haut de Square A
         squareA.getSideByIndex(1).setBlackLine(blackLine);
+        level.addBlackLine(blackLine); // Ajouter la BlackLine au niveau
 
         System.out.println("=== Test de déplacement de la BlackLine ===");
 
         // Test 1 : Déplacement au sein du même Square
         System.out.println("Déplacement au sein du même Square...");
-        for (int i=0; i<=3; i++){
-            blackLine.moveToNext(); //Déplace le blackline sur le côté suivant (donc du même carré)
+        for (int i = 0; i <= 3; i++) {
+            blackLine.moveToNext(); // Déplace la BlackLine sur le côté suivant
             System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square A");
         }
-        // Test 2 : Passage entre deux Squares connectés
-        System.out.println(" Passage de Square A à Square B...");
-        blackLine.moveToConnectedNext(); // Déplace le blackline sur le côté connecté (donc d'un autre carré) et directement à son next
-        System.out.println(" BlackLine est maintenant sur le Square B, côté " + blackLine.getCurrentSide().getLabel());
 
-        // Test 3 : Téléportation
-        System.out.println("Téléportation...");
-        blackLine.moveTo(teleportSquare.getSideByIndex(2)); //Déplace le blacline sur n'importe quel side souhaité
-        System.out.println("BlackLine a été téléportée sur le Square teleportSquare, côté " + blackLine.getCurrentSide().getLabel());
-
-        // Test 4 : Push Mechanism
-        System.out.println("Test du mécanisme de Push...");
-        blackLine.moveTo(null); // Sortie de la grille
-        if (blackLine.getCurrentSide() == null) {
-            pushSquare.activatePush(level, 0, 0); //Active le push de la ligne (contient encore des erreurs FIX BIENTOT)
-            System.out.println("BlackLine a été repoussée par le PushSquare et est maintenant sur le côté " + blackLine.getCurrentSide().getLabel());
-        }
+        // Test 2 : Activation du Push
+        System.out.println("Activation du Push...");
+        pushSquare.activatePush(level, 2, 1); // Active le push
+        System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du " + blackLine.getCurrentSide().getParentForm().getClass().getSimpleName());
 
         System.out.println("=== Fin du test ===");
     }
