@@ -1,39 +1,31 @@
 package mechanic;
+
 public class Side {
-    private final String id; // Identifiant du côté
-    private Form connectedForm; // Forme connectée à ce côté
-    private int connectedSideIndex; // Index du côté de la forme connectée
+    private final int label; // utilisé ici comme index
+    private Side next;       // pointeur vers le coté suivant de la même forme
+    private SideType type;   // NORMAL ou TELEPORTER (Bientot GOAL)
+    private Side connectedSide; // Lien vers un autre côté (pour connexion ou téléportation)
+    private BlackLine blackLine; // la BlackLine présente sur ce côté, s'il y en a une
+    private final Form parentForm; // ref à la forme propriétaire
 
-    // Constructeur
-    public Side(String id) {
-        this.id = id;
-        this.connectedForm = null;
-        this.connectedSideIndex = -1; // -1 signifie non connecté
+    public Side(int label, Form parentForm) {
+        this.label = label;
+        this.parentForm = parentForm;
+        this.type = SideType.NORMAL;
+        this.connectedSide = null;
+        this.blackLine = null;
+        this.next = null;
     }
 
-    // Getters et Setters
-    public String getId() {
-        return id;
-    }
-
-    public Form getConnectedForm() {
-        return connectedForm;
-    }
-
-    public void setConnectedForm(Form connectedForm) {
-        this.connectedForm = connectedForm;
-    }
-
-    public int getConnectedSideIndex() {
-        return connectedSideIndex;
-    }
-
-    public void setConnectedSideIndex(int connectedSideIndex) {
-        this.connectedSideIndex = connectedSideIndex;
-    }
-
-    // Méthode pour vérifier si le côté est connecté
-    public boolean isConnected() {
-        return connectedForm != null && connectedSideIndex != -1;
-    }
+    // Accesseurs
+    public int getLabel() { return label; }
+    public Side getNext() { return next; }
+    public void setNext(Side next) { this.next = next; }
+    public SideType getType() { return type; }
+    public void setType(SideType type) { this.type = type; }
+    public Side getConnectedSide() { return connectedSide; }
+    public void setConnectedSide(Side connectedSide) { this.connectedSide = connectedSide; }
+    public BlackLine getBlackLine() { return blackLine; }
+    public void setBlackLine(BlackLine blackLine) { this.blackLine = blackLine; }
+    public Form getParentForm() { return parentForm; }
 }
