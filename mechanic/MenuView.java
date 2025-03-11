@@ -1,11 +1,6 @@
 package mechanic;
-import javax.swing.*;
-import javax.swing.border.Border;
-
 import java.awt.*;
-import java.io.File;
-import java.io.IOException;
-
+import javax.swing.*;
 public class MenuView extends JFrame {
 
     private CardLayout cardLayout;

@@ -1,7 +1,5 @@
 package mechanic;
-import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 
 public class MenuController {
     private MenuView menu;

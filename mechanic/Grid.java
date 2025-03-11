@@ -1,11 +1,11 @@
 package mechanic;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.*;
 
 public class Grid extends JPanel {
     private int rows;
@@ -34,13 +34,11 @@ public class Grid extends JPanel {
                 button.setPreferredSize(new Dimension(CELL_SIZE, CELL_SIZE));
                 button.setBackground(Color.WHITE);
                 button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-
-                int finalI = i;
-                int finalJ = j;
                 button.addActionListener(new ActionListener() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
-                        onSquareClick(finalI, finalJ);
+                        int[] position = buttonPositions.get(button);
+                        onSquareClick(position[0],position[1]);
                     }
                 });
 
@@ -51,16 +49,14 @@ public class Grid extends JPanel {
         }
     }
 
-    private void onSquareClick(int row, int col) {
-        if (selectedRow == -1 || selectedCol == -1) {
-            selectedRow = row;
-            selectedCol = col;
-        } else {
-            selectedRow = -1;
-            selectedCol = -1;
-        }
+    private void onSquareClick(int x,int y) {
+        //verifie sa position et compare position dans le lvl
+        //faire attention dimension lvl grid 
         
+        Square sqpos = level.getSquare(x,y);
+
     }
+
 
     
 

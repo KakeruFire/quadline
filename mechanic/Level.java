@@ -6,8 +6,8 @@ import java.util.List;
 public class Level {
     public static final int MAX_ROWS = 7;
     public static final int MAX_COLS = 10;
-    private Square[][] grid;
-    private List<BlackLine> blackLines; // liste de blackLine dans le niveau
+    private final Square[][] grid;
+    private final List<BlackLine> blackLines; // liste de blackLine dans le niveau
 
     public Level() {
         this.grid = new Square[MAX_ROWS][MAX_COLS];
