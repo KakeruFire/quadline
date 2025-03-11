@@ -1,3 +1,4 @@
+package mechanic;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -22,7 +23,7 @@ public class MenuController {
         });
 
         menu.getGameButton().addActionListener(e -> {
-            menu.getCardLayout().show(menu.getMainPanel(),"Jeu");
+            menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
         });
     }
     

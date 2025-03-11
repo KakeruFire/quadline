@@ -1,3 +1,4 @@
+package mechanic;
 import javax.swing.*;
 import javax.swing.border.Border;
 
@@ -13,6 +14,7 @@ public class MenuView extends JFrame {
     private JPanel menuPanel;
     private JPanel levelsPanel;
     private JPanel gamePanel; // pour Willy
+    GridBagConstraints gbc;
 
     private JButton menuButton;
     private JButton levelsButton;
@@ -31,7 +33,7 @@ public class MenuView extends JFrame {
         mainPanel = new JPanel(cardLayout);
         menuPanel = new JPanel(); // Menu de démarrage
         levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
-        gamePanel = new JPanel(); // Ecran de jeu
+        gamePanel = new Grid(5, 5); // Ecran de jeu
 
         menuButton = new JButton("Menu"); // Acces vers menuPanel
         levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
@@ -82,7 +84,7 @@ public class MenuView extends JFrame {
     }
 
     public void initMenu(){ // Initialise le Menu de démarrage
-        JLabel titre = new JLabel("QuadLine");
+        titre = new JLabel("QuadLine");
         titre.setFont(new Font("Arial", Font.BOLD, 60));
         titre.setForeground(Color.WHITE);
         titre.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -108,11 +110,11 @@ public class MenuView extends JFrame {
         levelsPanel.add(level1Button);
     }
 
-    public void initGamePanel(){ // Initialise le menu de choix des niveaux
-        gamePanel.setLayout(new BorderLayout());
-        gamePanel.setBackground(pink); 
-        gamePanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
-    }
+    //public void initGamePanel(){ // Initialise l'écran de test de Willy
+        //gamePanel.setLayout(new BorderLayout());
+        //Grid grid = new Grid(5, 5);
+        //gamePanel.add(grid, BorderLayout.CENTER);
+    //}
 
     public void stylizeButton(JButton button){
         button.setBackground(pink); 
