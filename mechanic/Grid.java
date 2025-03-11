@@ -52,8 +52,15 @@ public class Grid extends JPanel {
     private void onSquareClick(int x,int y) {
         //verifie sa position et compare position dans le lvl
         //faire attention dimension lvl grid 
-        
-        Square sqpos = level.getSquare(x,y);
+        Form clickform = forms[x][y];
+
+        if (clickform!=null){
+            for (int i = 0 ; i< 4;i++){//4 car c des carres
+                if(clickform.getSideByIndex(i).getBlackLine() != null){
+                    //blackline.movetoNext()
+                }
+
+        }
 
     }
 
