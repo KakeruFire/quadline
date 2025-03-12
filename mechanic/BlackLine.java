@@ -36,6 +36,7 @@ public class BlackLine {
         if (currentSide.getConnectedSide() != null) {
             moveTo(currentSide.getConnectedSide().getNext());
         }
+        else{ System.out.println ("Pas de side connecté");}
     }
 
     public java.util.List<Side> getPossibleNextSides() {

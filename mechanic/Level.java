@@ -43,8 +43,11 @@ public class Level {
 
     private void updateConnections(int row, int col) {
         Square current = grid[row][col];
-        if (current == null) return;
-
+        if (current == null) {
+        System.out.println("Erreur de connection entre côté");
+        return;
+        }
+        
         // vérifie les forms vosines et connecte les cotés
         if (isPositionValid(row - 1, col) && grid[row - 1][col] != null) {
             current.connectSide(0, grid[row - 1][col], 2); // Haut avec Bas
