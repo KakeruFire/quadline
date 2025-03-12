@@ -28,7 +28,7 @@ public class MenuView extends JFrame {
         mainPanel = new JPanel(cardLayout);
         menuPanel = new JPanel(); // Menu de démarrage
         levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
-        gamePanel = new Grid(5, 5); // Ecran de jeu
+        gamePanel = new Grid(7, 10); // Ecran de jeu
 
         menuButton = new JButton("Menu"); // Acces vers menuPanel
         levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
