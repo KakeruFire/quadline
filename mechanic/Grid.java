@@ -28,6 +28,7 @@ public class Grid extends JPanel {
     }
 
     private void initializeButtons() {
+        
         // Création des boutons
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
@@ -54,6 +55,7 @@ public class Grid extends JPanel {
                 squareMap.put(List.of(x, y), new Square(false));  
             }
         }
+
         Square squareB = squareMap.get(List.of(2, 2));
         blackLine = new BlackLine(squareB.getSideByIndex(2)); // Commence côté gauche
 
@@ -82,16 +84,63 @@ public class Grid extends JPanel {
         }
 
 
-        //connected entre carre
-        if (x < rows - 1 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null && forms[x - 1][y].getSideByIndex(1).getBlackLine().getCurrentSide() == currentSide ) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());// sa marche vraiment
-        } else if (x >0 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null && forms[x + 1][y].getSideByIndex(3).getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());// sa marche
-        } else if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(0) != null && forms[x][y - 1].getSideByIndex(0).getBlackLine().getCurrentSide() == currentSide ) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());// sa marche
-        } else if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(1).getBlackLine() != null && forms[x][y + 1].getSideByIndex(1).getBlackLine().getCurrentSide() == currentSide) {
-            //blackLine.moveToConnectedNext();
+    // Ajouter un indicateur pour savoir si la BlackLine a été déplacée
+    boolean moved = false;
+
+    // Vérification pour chaque direction (supérieur, inférieur, gauche, droite)
+    if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
+        Side side = forms[x - 1][y].getSideByIndex(1);
+        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            moved = true;  // Marquer que le mouvement a eu lieu
         }
+    }
+    
+    // Si la BlackLine a été déplacée, sortir de la méthode pour éviter les autres vérifications
+    if (moved) {
+        updateBorders();
+        return;
+    }
+
+    // Vérification côté inférieur
+    if (x < rows - 1 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null) {
+        Side side = forms[x + 1][y].getSideByIndex(3);
+        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            moved = true;  // Marquer que le mouvement a eu lieu
+        }
+    }
+
+    // Si la BlackLine a été déplacée, sortir de la méthode pour éviter les autres vérifications
+    if (moved) {
+        updateBorders();
+        return;
+    }
+
+    // Vérification côté gauche
+    if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(0) != null) {
+        Side side = forms[x][y - 1].getSideByIndex(0);
+        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            moved = true;  // Marquer que le mouvement a eu lieu
+        }
+    }
+
+    // Si la BlackLine a été déplacée, sortir de la méthode pour éviter les autres vérifications
+    if (moved) {
+        updateBorders();
+        return;
+    }
+
+    // Vérification côté droit
+    if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(1) != null) {
+        Side side = forms[x][y + 1].getSideByIndex(2);
+        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            moved = true;  // Marquer que le mouvement a eu lieu
+        }
+    }
+    
         updateBorders();
     }
 
