@@ -66,7 +66,7 @@ public class Grid extends JPanel {
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
-        updateBorders(); // Appliquer la première bordure après l'initialisation complète
+        updateBorders(); 
     }
 
     private void onSquareClick(int x, int y) {
@@ -77,7 +77,7 @@ public class Grid extends JPanel {
         Side currentSide = blackLine.getCurrentSide();
         Form currentForm = currentSide.getParentForm();
 
-        if (forms[x][y] == currentForm) {// partie tourne autour du carre
+        if (forms[x][y] == currentForm) {// Partie tourne autour du carre
             blackLine.moveToNext();
             updateBorders();
             return;
@@ -87,16 +87,15 @@ public class Grid extends JPanel {
     // Ajouter un indicateur pour savoir si la BlackLine a été déplacée
     boolean moved = false;
 
-    // Vérification pour chaque direction (supérieur, inférieur, gauche, droite)
+    // Vérification côté superieur
     if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
         Side side = forms[x - 1][y].getSideByIndex(1);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
             blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  // Marquer que le mouvement a eu lieu
+            moved = true;  
         }
     }
     
-    // Si la BlackLine a été déplacée, sortir de la méthode pour éviter les autres vérifications
     if (moved) {
         updateBorders();
         return;
@@ -107,11 +106,10 @@ public class Grid extends JPanel {
         Side side = forms[x + 1][y].getSideByIndex(3);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
             blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  // Marquer que le mouvement a eu lieu
+            moved = true;  
         }
     }
 
-    // Si la BlackLine a été déplacée, sortir de la méthode pour éviter les autres vérifications
     if (moved) {
         updateBorders();
         return;
@@ -122,11 +120,10 @@ public class Grid extends JPanel {
         Side side = forms[x][y - 1].getSideByIndex(0);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
             blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  // Marquer que le mouvement a eu lieu
+            moved = true;  
         }
     }
 
-    // Si la BlackLine a été déplacée, sortir de la méthode pour éviter les autres vérifications
     if (moved) {
         updateBorders();
         return;
@@ -137,7 +134,7 @@ public class Grid extends JPanel {
         Side side = forms[x][y + 1].getSideByIndex(2);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
             blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  // Marquer que le mouvement a eu lieu
+            moved = true;  
         }
     }
     
