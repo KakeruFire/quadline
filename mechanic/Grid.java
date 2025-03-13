@@ -49,11 +49,11 @@ public class Grid extends JPanel {
 
         // Ajout des carrés avec position en jeu
         Map<List<Integer>, Square> squareMap = new HashMap<>();
-        squareMap.put(List.of(2, 1), new Square(false));
-        squareMap.put(List.of(2, 2), new Square(false));
-        squareMap.put(List.of(2, 3), new Square(false));
-        squareMap.put(List.of(3, 2), new Square(false));
-
+        for (int x = 1; x <= 4; x++) {
+            for (int y = 1; y <= 4; y++) {
+                squareMap.put(List.of(x, y), new Square(false));  
+            }
+        }
         Square squareB = squareMap.get(List.of(2, 2));
         blackLine = new BlackLine(squareB.getSideByIndex(2)); // Commence côté gauche
 
@@ -64,62 +64,51 @@ public class Grid extends JPanel {
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
-        System.out.println("Affichage de la grille des Forms:");
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                if (forms[i][j] != null) {
-                    System.out.println("Form trouvée à (" + i + ", " + j + ")");
-                }
-            }
-        }
         updateBorders(); // Appliquer la première bordure après l'initialisation complète
     }
 
     private void onSquareClick(int x, int y) {
-        if (blackLine == null || blackLine.getCurrentSide() == null) {
+        if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
             return;
         }
-    
-        Form currentForm = blackLine.getCurrentSide().getParentForm();
-    
-        // Vérifier si la case cliquée contient la forme où est la BlackLine
-        if (forms[x][y] == currentForm) {
-            System.out.println("Clic sur la case contenant la BlackLine, elle tourne !");
+
+        Side currentSide = blackLine.getCurrentSide();
+        Form currentForm = currentSide.getParentForm();
+
+        if (forms[x][y] == currentForm) {// partie tourne autour du carre
             blackLine.moveToNext();
-            updateBorders(); // Met à jour l'affichage après mouvement
-        } 
+            updateBorders();
+            return;
+        }
+
+
+        //connected entre carre
+        if (x < rows - 1 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null && forms[x - 1][y].getSideByIndex(1).getBlackLine().getCurrentSide() == currentSide ) {
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());// sa marche vraiment
+        } else if (x >0 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null && forms[x + 1][y].getSideByIndex(3).getBlackLine().getCurrentSide() == currentSide) {
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());// sa marche
+        } else if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(0) != null && forms[x][y - 1].getSideByIndex(0).getBlackLine().getCurrentSide() == currentSide ) {
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());// sa marche
+        } else if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(1).getBlackLine() != null && forms[x][y + 1].getSideByIndex(1).getBlackLine().getCurrentSide() == currentSide) {
+            //blackLine.moveToConnectedNext();
+        }
+        updateBorders();
     }
 
     private void updateBorders() {
-        System.out.println("Mise à jour des bordures...");
-    
-        // Réinitialiser toutes les bordures
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 buttons[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
             }
         }
-    
-        // Vérification de l'état de blackLine
-        if (blackLine == null) {
-            System.out.println("Erreur: blackLine est null.");
+        
+        if (blackLine == null || blackLine.getCurrentSide() == null || blackLine.getCurrentSide().getParentForm() == null) {
             return;
         }
-    
-        Side currentSide = blackLine.getCurrentSide();
-        if (currentSide == null) {
-            System.out.println("Erreur: currentSide de blackLine est null.");
-            return;
-        }
-    
-        Form parentForm = currentSide.getParentForm();
-        if (parentForm == null) {
-            System.out.println("Erreur: parentForm de currentSide est null.");
-            return;
-        }
-    
-        // Trouver la position de la forme dans la grille
+
+        Form parentForm = blackLine.getCurrentSide().getParentForm();
         int formX = -1, formY = -1;
+        
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (forms[i][j] == parentForm) {
@@ -129,37 +118,17 @@ public class Grid extends JPanel {
                 }
             }
         }
-    
+
         if (formX == -1 || formY == -1) {
-            System.out.println("Erreur: Impossible de trouver la position de la forme dans la grille.");
             return;
         }
-    
-        System.out.println("BlackLine est sur la case (" + formX + ", " + formY + ")");
-    
-        // Appliquer la bordure rouge en fonction du côté actif
-        int sideIndex = parentForm.getSideIndex(currentSide);
-        System.out.println("Side actif: " + sideIndex);
-    
+
+        int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
         switch (sideIndex) {
-            case 0 -> {
-                System.out.println("Ajout bordure rouge à DROITE");
-                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED)); // Droite
-            }
-            case 1 -> {
-                System.out.println("Ajout bordure rouge en BAS");
-                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED)); // Bas
-            }
-            case 2 -> {
-                System.out.println("Ajout bordure rouge à GAUCHE");
-                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED)); // Gauche
-            }
-            case 3 -> {
-                System.out.println("Ajout bordure rouge en HAUT");
-                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED)); // Haut
-            }
-            default -> System.out.println("Erreur: Side index invalide.");
+            case 0 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
+            case 1 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
+            case 2 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
+            case 3 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
         }
     }
-    
 }
