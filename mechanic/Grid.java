@@ -97,7 +97,8 @@ public class Grid extends JPanel {
     if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
         Side side = forms[x - 1][y].getSideByIndex(1);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            blackLine.moveTo(currentSide.getNext().getConnectedSide());//cote horaire
+            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
             moved = true;  
         }
     }
@@ -112,6 +113,7 @@ public class Grid extends JPanel {
         Side side = forms[x + 1][y].getSideByIndex(3);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
             blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
             moved = true;  
         }
     }
@@ -126,6 +128,7 @@ public class Grid extends JPanel {
         Side side = forms[x][y - 1].getSideByIndex(0);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
             blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
             moved = true;  
         }
     }
@@ -140,6 +143,7 @@ public class Grid extends JPanel {
         Side side = forms[x][y + 1].getSideByIndex(2);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
             blackLine.moveTo(currentSide.getNext().getConnectedSide());
+            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
             moved = true;  
         }
     }
