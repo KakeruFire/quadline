@@ -29,8 +29,8 @@ public class Grid extends JPanel {
     }
 
     private void initializeButtons() {
-        
-        // Créé la taille maximal du monde ou on peut placer des cases squares 
+
+        // Créé la taille maximal du monde ou on peut placer des cases squares
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 JButton button = new JButton();
@@ -38,38 +38,41 @@ public class Grid extends JPanel {
                 button.setBackground(Color.WHITE);
                 button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
                 button.setVisible(false);
-                button.addActionListener((ActionEvent e) -> {       // C'est la fonction qui permet de paramétrer ce que tu veux qu'il se passe lorsque tu clic sur un carré (visible plus tard) 
+                button.addActionListener((ActionEvent e) -> { // C'est la fonction qui permet de paramétrer ce que tu
+                                                              // veux qu'il se passe lorsque tu clic sur un carré
+                                                              // (visible plus tard)
                     int[] position = buttonPositions.get(button);
-                    onSquareClick(position[0], position[1]); 
+                    onSquareClick(position[0], position[1]);
                 });
 
                 buttons[i][j] = button;
-                buttonPositions.put(button, new int[]{i, j});
+                buttonPositions.put(button, new int[] { i, j });
                 add(button);
             }
         }
 
-        // Ici tu places les carrés à la position que tu desires et tu les mets dans la liste 
+        // Ici tu places les carrés à la position que tu desires et tu les mets dans la
+        // liste
         Map<List<Integer>, Square> squareMap = new HashMap<>();
         for (int x = 1; x <= 4; x++) {
             for (int y = 1; y <= 4; y++) {
-                squareMap.put(List.of(x, y), new Square(false));  
+                squareMap.put(List.of(x, y), new Square(false));
             }
         }
 
-
-        // Ajout de la blackline 
+        // Ajout de la blackline
         Square squareB = squareMap.get(List.of(2, 2)); // ça c'est le carré que tu souhaites selectionner
-        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le coté gauche)
+        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le
+                                                              // coté gauche)
 
-        // Ajout de l'endline
+        // Ajout de l'endline (Merci Willy)
         Square squareE = squareMap.get(List.of(2, 3));
-        endLine = new 
-        
+        endLine = new EndLine(squareE.getSideByIndex(1));
 
         level.addBlackLine(blackLine);
+        level.addEndLine(endLine);
 
-        // Là ça rend visible les boutons à la position de la liste avant 
+        // Là ça rend visible les boutons à la position de la liste avant
         squareMap.forEach((pos, square) -> {
             level.addSquare(pos.get(0), pos.get(1), square);
             buttons[pos.get(0)][pos.get(1)].setVisible(true);
@@ -87,71 +90,71 @@ public class Grid extends JPanel {
         Side currentSide = blackLine.getCurrentSide();
         Form currentForm = currentSide.getParentForm();
 
-        if (forms[x][y] == currentForm) {   // Partie qui gère quand la blackline est sur le carré que t'as cliqué autour du carré
+        if (forms[x][y] == currentForm) { // Partie qui gère quand la blackline est sur le carré que t'as cliqué autour
+                                          // du carré
             blackLine.moveToNext();
             updateBorders();
             return;
         }
 
+        // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter
+        // la superposition d'action
 
-    // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter la superposition d'action 
+        ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonctions lisibles si vous avez du temps /////////////////////////////////////////////////////////
+        boolean moved = false;
 
-    ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonctions lisibles si vous avez du temps /////////////////////////////////////////////////////////
-    boolean moved = false;
-
-    // Vérification côté superieur du carré
-    if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
-        Side side = forms[x - 1][y].getSideByIndex(1);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  
+        // Vérification côté superieur du carré
+        if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
+            Side side = forms[x - 1][y].getSideByIndex(1);
+            if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                moved = true;
+            }
         }
-    }
-    
-    if (moved) {
-        updateBorders();
-        return;
-    }
 
-    // Vérification côté inférieur
-    if (x < rows - 1 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null) {
-        Side side = forms[x + 1][y].getSideByIndex(3);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  
+        if (moved) {
+            updateBorders();
+            return;
         }
-    }
 
-    if (moved) {
-        updateBorders();
-        return;
-    }
-
-    // Vérification côté gauche
-    if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(0) != null) {
-        Side side = forms[x][y - 1].getSideByIndex(0);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  
+        // Vérification côté inférieur
+        if (x < rows - 1 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null) {
+            Side side = forms[x + 1][y].getSideByIndex(3);
+            if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                moved = true;
+            }
         }
-    }
 
-    if (moved) {
-        updateBorders();
-        return;
-    }
-
-    // Vérification côté droit
-    if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(1) != null) {
-        Side side = forms[x][y + 1].getSideByIndex(2);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            moved = true;  
+        if (moved) {
+            updateBorders();
+            return;
         }
-    }
-    
-        updateBorders();
 
+        // Vérification côté gauche
+        if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(0) != null) {
+            Side side = forms[x][y - 1].getSideByIndex(0);
+            if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                moved = true;
+            }
+        }
+
+        if (moved) {
+            updateBorders();
+            return;
+        }
+
+        // Vérification côté droit
+        if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(1) != null) {
+            Side side = forms[x][y + 1].getSideByIndex(2);
+            if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                moved = true;
+            }
+        }
+
+        updateBorders();
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     }
@@ -164,14 +167,24 @@ public class Grid extends JPanel {
                 buttons[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
             }
         }
-        
-        if (blackLine == null || blackLine.getCurrentSide() == null || blackLine.getCurrentSide().getParentForm() == null) {
+        // ! Je crois que j'ai un problème avec cette bouble for, si tu passes par ici Willy...
+
+        if (blackLine == null || blackLine.getCurrentSide() == null
+                || blackLine.getCurrentSide().getParentForm() == null) {
+            return;
+        }
+
+        if (endLine == null || endLine.getSide() == null
+                || endLine.getSide().getParentForm() == null) {
             return;
         }
 
         Form parentForm = blackLine.getCurrentSide().getParentForm();
         int formX = -1, formY = -1;
-        
+
+        Form parentFormEnd = endLine.getSide().getParentForm();
+        int endX = -1, endY = -1;
+
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (forms[i][j] == parentForm) {
@@ -179,21 +192,34 @@ public class Grid extends JPanel {
                     formY = j;
                     break;
                 }
+                if (forms[i][j] == parentFormEnd) {
+                    endX = i;
+                    endY = j;
+                    break;
+                }
             }
         }
 
-        if (formX == -1 || formY == -1) {
+        if (endX == -1 || endY == -1 || formX == -1 || formY == -1) {
             return;
         }
 
-
-        // Affichage de la ligne rouge en fonction d'où est la blackline 
+        // Affichage de la ligne rouge en fonction d'où est la blackline
         int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
         switch (sideIndex) {
             case 0 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
             case 1 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
             case 2 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
             case 3 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+        }
+
+        int sideEndIndex = parentFormEnd.getSideIndex(endLine.getSide());
+        // Affichage de la ligne verte en fonction d'où est la endLine (Merci Willy) :)
+        switch (sideEndIndex) {
+            case 0 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.GREEN));
+            case 1 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.GREEN));
+            case 2 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.GREEN));
+            case 3 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.GREEN));
         }
     }
 }
