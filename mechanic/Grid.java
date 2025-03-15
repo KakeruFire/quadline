@@ -16,6 +16,7 @@ public class Grid extends JPanel {
     private final Map<JButton, int[]> buttonPositions = new HashMap<>();
     private final Level level = new Level();
     private BlackLine blackLine;
+    private EndLine endLine;
 
     public Grid(int rows, int cols) {
         this.rows = rows;
@@ -37,7 +38,7 @@ public class Grid extends JPanel {
                 button.setBackground(Color.WHITE);
                 button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
                 button.setVisible(false);
-                button.addActionListener((ActionEvent e) -> {       // C'est la fonction qui permet de paramétrer ce que tu veux qu'il ce passe lorsque tu clic sur un carré (visible plus tard) 
+                button.addActionListener((ActionEvent e) -> {       // C'est la fonction qui permet de paramétrer ce que tu veux qu'il se passe lorsque tu clic sur un carré (visible plus tard) 
                     int[] position = buttonPositions.get(button);
                     onSquareClick(position[0], position[1]); 
                 });
@@ -48,7 +49,7 @@ public class Grid extends JPanel {
             }
         }
 
-        // Ici tu place les carrées au position que tu desires et tu les mets dans la liste 
+        // Ici tu places les carrés à la position que tu desires et tu les mets dans la liste 
         Map<List<Integer>, Square> squareMap = new HashMap<>();
         for (int x = 1; x <= 4; x++) {
             for (int y = 1; y <= 4; y++) {
@@ -61,16 +62,21 @@ public class Grid extends JPanel {
         Square squareB = squareMap.get(List.of(2, 2)); // ça c'est le carré que tu souhaites selectionner
         blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le coté gauche)
 
+        // Ajout de l'endline
+        Square squareE = squareMap.get(List.of(2, 3));
+        endLine = new 
+        
+
         level.addBlackLine(blackLine);
 
-        // Là sa rends visible les bouton au position de la liste avant 
+        // Là ça rend visible les boutons à la position de la liste avant 
         squareMap.forEach((pos, square) -> {
             level.addSquare(pos.get(0), pos.get(1), square);
             buttons[pos.get(0)][pos.get(1)].setVisible(true);
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
-        updateBorders(); //Raffraichie la page
+        updateBorders(); // Raffraichi la page
     }
 
     private void onSquareClick(int x, int y) {
@@ -81,7 +87,7 @@ public class Grid extends JPanel {
         Side currentSide = blackLine.getCurrentSide();
         Form currentForm = currentSide.getParentForm();
 
-        if (forms[x][y] == currentForm) {   // Partie qui gere quand la blackline est sur le carré que as cliquer autour du carre
+        if (forms[x][y] == currentForm) {   // Partie qui gère quand la blackline est sur le carré que t'as cliqué autour du carré
             blackLine.moveToNext();
             updateBorders();
             return;
@@ -90,7 +96,7 @@ public class Grid extends JPanel {
 
     // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter la superposition d'action 
 
-    ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonction lisible si vous avec du temps /////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonctions lisibles si vous avez du temps /////////////////////////////////////////////////////////
     boolean moved = false;
 
     // Vérification côté superieur du carré
@@ -181,7 +187,7 @@ public class Grid extends JPanel {
         }
 
 
-        // Affichage de la ligne rouge en fonction d'ou est la blackline 
+        // Affichage de la ligne rouge en fonction d'où est la blackline 
         int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
         switch (sideIndex) {
             case 0 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
