@@ -50,11 +50,25 @@ public class Grid extends JPanel {
 
         // Ici tu place les carrées au position que tu desires et tu les mets dans la liste 
         Map<List<Integer>, Square> squareMap = new HashMap<>();
-        for (int x = 1; x <= 4; x++) {
-            for (int y = 1; y <= 4; y++) {
-                squareMap.put(List.of(x, y), new Square(false));  
-            }
-        }
+        squareMap.put(List.of(1, 1), new Square(false));
+        squareMap.put(List.of(1, 2), new Square(false));
+        squareMap.put(List.of(1, 3), new Square(false));
+        squareMap.put(List.of(1, 4), new Square(false));
+
+        squareMap.put(List.of(2, 1), new Square(false));
+        squareMap.put(List.of(2, 2), new Square(false));
+        squareMap.put(List.of(2, 3), new Square(false));
+        squareMap.put(List.of(2, 4), new Square(false));
+
+        squareMap.put(List.of(3, 1), new Square(false));
+        squareMap.put(List.of(3, 2), new Square(false));
+        squareMap.put(List.of(3, 3), new Square(false));
+        squareMap.put(List.of(3, 4), new Square(false));
+
+        squareMap.put(List.of(4, 1), new Square(false));
+        squareMap.put(List.of(4, 2), new Square(false));
+        squareMap.put(List.of(4, 3), new Square(false));
+        squareMap.put(List.of(4, 4), new Square(false));
 
 
         // Ajout de la blackline 
@@ -93,22 +107,38 @@ public class Grid extends JPanel {
     ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonction lisible si vous avec du temps /////////////////////////////////////////////////////////
     boolean moved = false;
 
-    // Vérification côté superieur du carré
+    // Vérification côté superieur du carré de la blackline
     if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
         Side side = forms[x - 1][y].getSideByIndex(1);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());//cote horaire
-            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
+            if (forms[x][y].reverse){
+                if(!forms[x-1][y].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
+                }
+                else{
+                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
+                }
+        }
+            else {
+                if(!forms[x-1][y].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                }
+                else{
+                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
+                }
+            }
             moved = true;  
         }
     }
+
+    //
     
     if (moved) {
         updateBorders();
         return;
     }
 
-    // Vérification côté inférieur
+    // Vérification côté inférieur du carré de la blackline
     if (x < rows - 1 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null) {
         Side side = forms[x + 1][y].getSideByIndex(3);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
@@ -147,7 +177,7 @@ public class Grid extends JPanel {
             moved = true;  
         }
     }
-    
+    */
         updateBorders();
 
 
