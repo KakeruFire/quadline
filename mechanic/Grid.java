@@ -56,12 +56,12 @@ public class Grid extends JPanel {
         squareMap.put(List.of(1, 4), new Square(false));
 
         squareMap.put(List.of(2, 1), new Square(false));
-        squareMap.put(List.of(2, 2), new Square(false));
+        squareMap.put(List.of(2, 2), new Square(true));
         squareMap.put(List.of(2, 3), new Square(false));
         squareMap.put(List.of(2, 4), new Square(false));
 
         squareMap.put(List.of(3, 1), new Square(false));
-        squareMap.put(List.of(3, 2), new Square(false));
+        squareMap.put(List.of(3, 2), new Square(true));
         squareMap.put(List.of(3, 3), new Square(false));
         squareMap.put(List.of(3, 4), new Square(false));
 
@@ -142,8 +142,22 @@ public class Grid extends JPanel {
     if (x < rows - 1 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null) {
         Side side = forms[x + 1][y].getSideByIndex(3);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
+            if (forms[x][y].reverse){
+                if(!forms[x+1][y].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
+                }
+                else{
+                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
+                }
+        }
+            else {
+                if(!forms[x+1][y].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                }
+                else{
+                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
+                }
+            }
             moved = true;  
         }
     }
@@ -157,8 +171,22 @@ public class Grid extends JPanel {
     if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(0) != null) {
         Side side = forms[x][y - 1].getSideByIndex(0);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
+            if (forms[x][y].reverse){
+                if(!forms[x][y-1].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
+                }
+                else{
+                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
+                }
+        }
+            else {
+                if(!forms[x][y-1].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                }
+                else{
+                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
+                }
+            }
             moved = true;  
         }
     }
@@ -172,12 +200,25 @@ public class Grid extends JPanel {
     if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(1) != null) {
         Side side = forms[x][y + 1].getSideByIndex(2);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getNext().getConnectedSide());
-            //blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext()); anti-horaire 
+            if (forms[x][y].reverse){
+                if(!forms[x][y+1].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
+                }
+                else{
+                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
+                }
+        }
+            else {
+                if(!forms[x][y+1].reverse){
+                blackLine.moveTo(currentSide.getNext().getConnectedSide());
+                }
+                else{
+                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
+                }
+            }
             moved = true;  
         }
     }
-    */
         updateBorders();
 
 
