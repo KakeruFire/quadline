@@ -62,7 +62,7 @@ public class Grid extends JPanel {
 
         // Ajout de la blackline
         Square squareB = squareMap.get(List.of(2, 2)); // ça c'est le carré que tu souhaites selectionner
-        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le
+        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ici tu récupères le côté (pour une raison 2 c'est le
                                                               // coté gauche)
 
         // Ajout de l'endline (Merci Willy)
@@ -170,13 +170,11 @@ public class Grid extends JPanel {
         }
         // ! Je crois que j'ai un problème avec cette bouble for, si tu passes par ici Willy...
 
-        if (blackLine == null || blackLine.getCurrentSide() == null
-                || blackLine.getCurrentSide().getParentForm() == null) {
+        if (blackLine == null || blackLine.getCurrentSide() == null) {
             return;
         }
 
-        if (endLine == null || endLine.getSide() == null
-                || endLine.getSide().getParentForm() == null) {
+        if (endLine == null || endLine.getSide() == null) {
             return;
         }
 
@@ -208,19 +206,35 @@ public class Grid extends JPanel {
         // Affichage de la ligne rouge en fonction d'où est la blackline
         int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
         switch (sideIndex) {
-            case 0 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
-            case 1 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
-            case 2 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
-            case 3 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+            case 0:
+                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
+                break;
+            case 1: 
+                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
+                break;
+            case 2:
+                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
+                break;
+            case 3:
+                buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+                break;
         }
 
         int sideEndIndex = parentFormEnd.getSideIndex(endLine.getSide());
         // Affichage de la ligne verte en fonction d'où est la endLine (Merci Willy) :)
         switch (sideEndIndex) {
-            case 0 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.GREEN));
-            case 1 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.GREEN));
-            case 2 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.GREEN));
-            case 3 -> buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.GREEN));
+            case 0:
+                buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.GREEN));
+                break;
+            case 1:
+                buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.GREEN));
+                break;
+            case 2: 
+                buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.GREEN));
+                break;
+            case 3:
+                buttons[endX][endY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.GREEN));
+                break;
         }
     }
 }
