@@ -1,4 +1,4 @@
-package mechanic;
+package view;
 import java.awt.*;
 import javax.swing.*;
 public class MenuView extends JFrame {
