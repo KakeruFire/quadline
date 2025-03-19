@@ -1,6 +1,7 @@
 package view;
 import java.awt.*;
 import javax.swing.*;
+
 public class MenuView extends JFrame {
 
     private CardLayout cardLayout;
@@ -22,13 +23,13 @@ public class MenuView extends JFrame {
 
     private JLabel titre;
 
-    public MenuView() {
+    public MenuView(GridView grid) {
         cardLayout = new CardLayout();
         cardLayoutPanel = new JPanel(); // Panel qui contiendra les boutons pour choisir quel panel sera affiché
         mainPanel = new JPanel(cardLayout);
         menuPanel = new JPanel(); // Menu de démarrage
         levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
-        gamePanel = new Grid(7, 10); // Ecran de jeu
+        gamePanel = grid; // Ecran de jeu initialisé dans GridView
 
         menuButton = new JButton("Menu"); // Acces vers menuPanel
         levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
@@ -104,12 +105,6 @@ public class MenuView extends JFrame {
 
         levelsPanel.add(level1Button);
     }
-
-    //public void initGamePanel(){ // Initialise l'écran de test de Willy
-        //gamePanel.setLayout(new BorderLayout());
-        //Grid grid = new Grid(5, 5);
-        //gamePanel.add(grid, BorderLayout.CENTER);
-    //}
 
     public void stylizeButton(JButton button){
         button.setBackground(pink); 

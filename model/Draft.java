@@ -1,5 +1,4 @@
-package view;
-
+package model;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.HashMap;
@@ -7,13 +6,7 @@ import java.util.List;
 import java.util.Map;
 import javax.swing.*;
 
-import model.BlackLine;
-import model.Form;
-import model.Level;
-import model.Side;
-import model.Square;
-
-public class Grid extends JPanel {
+public class Draft extends JPanel {
     private final int rows;
     private final int cols;
     private final JButton[][] buttons;
@@ -23,7 +16,7 @@ public class Grid extends JPanel {
     private final Level level = new Level();
     private BlackLine blackLine;
 
-    public Grid(int rows, int cols) {
+    public Draft(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
         this.buttons = new JButton[rows][cols];
@@ -61,11 +54,6 @@ public class Grid extends JPanel {
                 squareMap.put(List.of(x, y), new Square(false));
             }
         }
-
-
-        // Ajout de la blackline 
-        Square squareB = squareMap.get(List.of(2, 2)); // ça c'est le carré que tu souhaites selectionner
-        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le coté gauche)
 
         level.addBlackLine(blackLine);
 
