@@ -60,12 +60,7 @@ public class Grid extends JPanel {
 
         // Ajout de la blackline 
         Square squareB = squareMap.get(List.of(2, 2)); // ça c'est le carré que tu souhaites selectionner
-        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le coté gauche)
-
-        // Ajout de l'endline
-        Square squareE = squareMap.get(List.of(2, 3));
-        endLine = new 
-        
+        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le coté gauche)      
 
         level.addBlackLine(blackLine);
 
