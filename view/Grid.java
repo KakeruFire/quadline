@@ -1,4 +1,4 @@
-package mechanic;
+package view;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -6,6 +6,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.*;
+
+import model.BlackLine;
+import model.Form;
+import model.Level;
+import model.Side;
+import model.Square;
 
 public class Grid extends JPanel {
     private final int rows;

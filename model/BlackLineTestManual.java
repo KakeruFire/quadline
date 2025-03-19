@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 public class BlackLineTestManual {
     public static void main(String[] args) {

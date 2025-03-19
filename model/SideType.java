@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 public enum SideType {
     NORMAL, TELEPORTER

@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 public class Square extends Form {
     public Square(boolean reverse) {
