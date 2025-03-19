@@ -166,15 +166,14 @@ public class Grid extends JPanel {
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     }
 
-    /*private void checkVictory(){
+    private void checkVictory(){
         if (blackLine.getCurrentSide() == endLine.getSide() || 
         blackLine.getCurrentSide() == endLine.getSide().getNext().getConnectedSide()) {
             JOptionPane.showMessageDialog(this, "BRAVO ! T'AS FINI LE NIVEAU", "Victoire", JOptionPane.INFORMATION_MESSAGE);
         }
-    }*/
+    }
 
     private void updateBorders() {
-
         // Ca c'est pour supprimer les anciennes bordures rouges 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
@@ -223,7 +222,16 @@ public class Grid extends JPanel {
         if (endX == -1 || endY == -1){
             return;
         }
+        
+        if(forms[endX][endY].getSideByIndex(endLine.getSide().getLabel())==
+        forms[formX][formY].getSideByIndex(blackLine.getCurrentSide().getLabel())
+        &&(forms[formX][formY] == forms[endX][endY]// marche dans le cas ou blackline est sur le meme carré que endline faudra changer
+        )){
+            checkVictory();
+            // mettre un changement d'ecran ou autre
+        }
 
+         
         // Affichage de la ligne rouge en fonction d'où est la blackline
         int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
         setBorderColor(buttons[formX][formY], sideIndex, Color.RED);
