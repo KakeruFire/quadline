@@ -161,7 +161,8 @@ public class Grid extends JPanel {
 
     private void updateBorders() {
 
-        // Ca c'est pour supprimer les anciennes bordures rouges
+        // Ca c'est pour supprimer les anciennes bordures rouges 
+        // ! Ya ptet un soucis ici alors
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 buttons[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
