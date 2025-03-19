@@ -50,25 +50,11 @@ public class Grid extends JPanel {
 
         // Ici tu place les carrées au position que tu desires et tu les mets dans la liste 
         Map<List<Integer>, Square> squareMap = new HashMap<>();
-        squareMap.put(List.of(1, 1), new Square(false));
-        squareMap.put(List.of(1, 2), new Square(false));
-        squareMap.put(List.of(1, 3), new Square(false));
-        squareMap.put(List.of(1, 4), new Square(false));
-
-        squareMap.put(List.of(2, 1), new Square(false));
-        squareMap.put(List.of(2, 2), new Square(true));
-        squareMap.put(List.of(2, 3), new Square(false));
-        squareMap.put(List.of(2, 4), new Square(false));
-
-        squareMap.put(List.of(3, 1), new Square(false));
-        squareMap.put(List.of(3, 2), new Square(true));
-        squareMap.put(List.of(3, 3), new Square(false));
-        squareMap.put(List.of(3, 4), new Square(false));
-
-        squareMap.put(List.of(4, 1), new Square(false));
-        squareMap.put(List.of(4, 2), new Square(false));
-        squareMap.put(List.of(4, 3), new Square(false));
-        squareMap.put(List.of(4, 4), new Square(false));
+        for (int x = 1; x <= 4; x++) {
+            for (int y = 1; y <= 4; y++) {
+                squareMap.put(List.of(x, y), new Square(false));
+            }
+        }
 
 
         // Ajout de la blackline 
