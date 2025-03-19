@@ -86,6 +86,14 @@ public abstract class Form {
         return sideList.indexOf(side);
     }
 
+    public void changeSideType(int sideIndex, SideType newType) {
+        if (sideIndex >= 0 && sideIndex < sideList.size()) {
+            sideList.get(sideIndex).setType(newType);
+        } else {
+            throw new IllegalArgumentException("L'index de côté est incorrect : " + sideIndex);
+        }
+    }
+
     /**
      * affiche les infos de la forme
      */

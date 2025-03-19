@@ -3,7 +3,7 @@ package mechanic;
 public class Side {
     private final int label; // utilisé ici comme index
     private Side next;       // pointeur vers le coté suivant de la même forme
-    private SideType type;   // NORMAL ou TELEPORTER (Bientot GOAL)
+    private SideType type;   // NORMAL ou TELEPORTER ou GOAL
     private Side connectedSide; // Lien vers un autre côté (pour connexion ou téléportation)
     private BlackLine blackLine; // la BlackLine présente sur ce côté, s'il y en a une
     private final Form parentForm; // ref à la forme propriétaire

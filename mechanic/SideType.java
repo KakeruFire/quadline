@@ -1,5 +1,5 @@
 package mechanic;
 
 public enum SideType {
-    NORMAL, TELEPORTER
+    NORMAL, TELEPORTER, GOAL
 }
