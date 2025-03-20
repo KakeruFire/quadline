@@ -21,7 +21,7 @@ public class Controller {
         this.rows = 7;
         this.cols = 10;
         
-        this.view = new GridView(rows, cols, blackLine);
+        this.view = new GridView(rows, cols);
         this.blackLine = view.getBlackLine();
         this.model = new GridModel(rows, cols, view, blackLine);
         this.menu = new MenuView(view);
@@ -59,7 +59,9 @@ public class Controller {
                 int col = j;
                 buttons[row][col].addActionListener(e -> {
                     System.out.println("Coordonnées du Square: (" + row + ", " + col + ")");
-                    model.onSquareClick(row,cols); 
+                    model.onSquareClick(row,col); 
+                    blackLine.moveToNext();
+                    view.updateBorders();
                 });
             }
         }

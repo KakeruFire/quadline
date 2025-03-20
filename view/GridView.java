@@ -18,7 +18,7 @@ public class GridView extends JPanel {
     private final Level level = new Level();
     private BlackLine blackLine;
 
-    public GridView(int rows, int cols, BlackLine blackLine) {
+    public GridView(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
         this.buttons = new JButton[rows][cols];
@@ -129,5 +129,9 @@ public class GridView extends JPanel {
 
     public BlackLine getBlackLine(){
         return blackLine;
+    }
+
+    public void setBlackLine(BlackLine bL){
+        blackLine = bL;
     }
 }

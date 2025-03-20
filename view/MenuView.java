@@ -14,7 +14,6 @@ public class MenuView extends JFrame {
 
     private JButton menuButton;
     private JButton levelsButton;
-    private JButton playButton;
     private JButton settingsButton;
     private JButton level1Button;
     private JButton gameButton;
@@ -34,9 +33,8 @@ public class MenuView extends JFrame {
         menuButton = new JButton("Menu"); // Acces vers menuPanel
         levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
         gameButton = new JButton("Jeu"); // Acces vers l'ecran de jeu
-        playButton = new JButton("Jouer"); // dernière partie ou première si pas de sauvegarde
-        settingsButton = new JButton("Paramètres"); // paramètres
-        level1Button = new JButton("Niveau 1"); // premier niveau
+        settingsButton = new JButton("Paramètres"); 
+        level1Button = new JButton("Niveau 1");
 
         green = new Color(36,159,156);
         pink = new Color(237,27,120);
@@ -48,7 +46,7 @@ public class MenuView extends JFrame {
         initNiveaux();
     }
 
-    // pour décharger le constructeur et initialiser les panels
+    // Pour décharger le constructeur et initialiser les panels
 
     public void initUI(){ // Initialise le Frame
         setLayout(new BorderLayout());
@@ -85,23 +83,22 @@ public class MenuView extends JFrame {
         titre.setForeground(Color.WHITE);
         titre.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        stylizeButton(playButton);
         stylizeButton(settingsButton);
+
 
         menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.Y_AXIS));
         menuPanel.setBackground(black);
         menuPanel.add(titre);
-        menuPanel.add(playButton);
         menuPanel.add(Box.createVerticalStrut(5));
         menuPanel.add(settingsButton);
     }
 
     public void initNiveaux(){ // Initialise le menu de choix des niveaux
-        levelsPanel.setLayout(new BorderLayout());
         levelsPanel.setBackground(black); 
         levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
         
         stylizeButton(level1Button);
+        levelsPanel.add(Box.createVerticalStrut(5));
 
         levelsPanel.add(level1Button);
     }
