@@ -73,7 +73,7 @@ public class Grid extends JPanel {
 
         level.addEndLine(endLine);
 
-        // Là ça rend visible les boutons à la position de la liste avant
+        // Là ça rend visible les boutons à la position de la liste avant ligne 34-52
         squareMap.forEach((pos, square) -> {
             level.addSquare(pos.get(0), pos.get(1), square);
             buttons[pos.get(0)][pos.get(1)].setVisible(true);
