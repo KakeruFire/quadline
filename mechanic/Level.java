@@ -6,12 +6,14 @@ import java.util.List;
 public class Level {
     public static final int MAX_ROWS = 7;
     public static final int MAX_COLS = 10;
-    private Square[][] grid;
-    private List<BlackLine> blackLines; // liste de blackLine dans le niveau
+    private final Square[][] grid;
+    private final List<BlackLine> blackLines; // liste de blackLine dans le niveau
+    private final List<EndLine> endLines; // liste de endLine dans le niveau
 
     public Level() {
         this.grid = new Square[MAX_ROWS][MAX_COLS];
         this.blackLines = new ArrayList<>();
+        this.endLines = new ArrayList<>();
     }
 
     // ajoute une blackLine au niveau
@@ -21,9 +23,21 @@ public class Level {
         }
     }
 
+    // ajoute une endLine au niveau (Merci Willy)
+    public void addEndLine(EndLine endLine) {
+        if (endLine != null) {
+            endLines.add(endLine);
+        }
+    }
+
     // getter liste blackLine
     public List<BlackLine> getBlackLines() {
         return blackLines;
+    }
+
+    // Getter de la liste EndLines
+    public List<EndLine> getEndLines() {
+        return endLines;
     }
 
     public void addSquare(int row, int col, Square square) {

@@ -1,13 +1,17 @@
+package mechanic;
+/*
+ * Brouillon pour MenuView
+*/
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 
-public class MenuView extends JFrame {
+public class Draft extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel startMenu;
-    private JPanel testPanel;
+    private JPanel cardLayoutPanel;
     private JPanel levelChoicePanel;
     private JButton levelsButton;
     private JButton returnLastLvl;
@@ -15,17 +19,18 @@ public class MenuView extends JFrame {
     Font squadFont;
     JLabel titre;
 
-    public MenuView() {
+    public Draft() {
 
-        try{
+        //SquidGame Font à implémenter plus tard
+        /*try{ 
             squadFont = Font.createFont(Font.TRUETYPE_FONT, new File("ressources/police/game_of_squids"));
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(squadFont);
         }
-        catch(IOException | FontFormatException e) {}
+        catch(IOException | FontFormatException e) {}*/
 
         cardLayout = new CardLayout();
-        testPanel = new JPanel(cardLayout);
+        cardLayoutPanel = new JPanel(cardLayout);
         startMenu = new JPanel();
         levelChoicePanel = new JPanel();
         
@@ -33,12 +38,10 @@ public class MenuView extends JFrame {
         add(startMenu, BorderLayout.CENTER);
 
         JLabel titre = new JLabel("QuadLine");
-        titre.setFont(squadFont);
         titre.setForeground(Color.WHITE);
         startMenu.add(titre, BorderLayout.CENTER);
 
         levelsButton = new JButton("Niveaux");
-        levelsButton.setFont(squadFont);
         levelsButton.setBackground(new Color(237,27,120));
         levelsButton.setForeground(Color.WHITE);
         levelsButton.setFocusPainted(false);
