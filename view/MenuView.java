@@ -5,18 +5,10 @@ import javax.swing.*;
 public class MenuView extends JFrame {
 
     private CardLayout cardLayout;
-    private JPanel cardLayoutPanel;
-    private JPanel mainPanel;
-    private JPanel menuPanel;
-    private JPanel levelsPanel;
-    private JPanel gamePanel; // pour Willy
-    GridBagConstraints gbc;
+    private JPanel cardLayoutPanel, mainPanel, menuPanel, levelsPanel, gamePanel;
+    GridBagConstraints gbc;   
 
-    private JButton menuButton;
-    private JButton levelsButton;
-    private JButton settingsButton;
-    private JButton level1Button;
-    private JButton gameButton;
+    private JButton menuButton, levelsButton, settingsButton, level1Button, gameButton;
 
     private Color green, pink, black;
 
