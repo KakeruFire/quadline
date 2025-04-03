@@ -17,9 +17,7 @@ public class Controller {
     JButton[][] buttons;
     private int rows, cols;
 
-    public Controller(int rows, int cols){
-        this.rows = 7;
-        this.cols = 10;
+    public Controller(){
         
         this.view = new GridView(rows, cols);
         this.blackLine = view.getBlackLine();
@@ -69,6 +67,6 @@ public class Controller {
     }
     
     public static void main(String[] args) {
-        new Controller(7,10);
+        new Controller();
     }
 }

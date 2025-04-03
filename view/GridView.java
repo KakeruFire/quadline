@@ -9,13 +9,12 @@ import javax.swing.*;
 import model.*;
 
 public class GridView extends JPanel {
-    private final int rows;
-    private final int cols;
+    private int rows;
+    private int cols;
     private final JButton[][] buttons;
     private final Form[][] forms;
     private static final int CELL_SIZE = 50;
     private final Map<JButton, int[]> buttonPositions = new HashMap<>();
-    private final Level level = new Level();
     private BlackLine blackLine;
 
     public GridView(int rows, int cols) {
@@ -42,14 +41,6 @@ public class GridView extends JPanel {
                 buttons[i][j] = button;
                 buttonPositions.put(button, new int[]{i, j});
                 add(button);
-            }
-        }
-
-        // Ici tu place les carrées au position que tu desires et tu les mets dans la liste 
-        Map<List<Integer>, Square> squareMap = new HashMap<>();
-        for (int x = 1; x <= 4; x++) {
-            for (int y = 1; y <= 4; y++) {
-                squareMap.put(List.of(x, y), new Square(false));
             }
         }
 
@@ -103,6 +94,15 @@ public class GridView extends JPanel {
 
     public JButton[][] getButtons(){
         return buttons;
+    }
+
+    public Form[][] getForms(){
+        return forms;
+    }
+
+    public void setRowsCols(int rows, int cols){
+        this.rows = rows;
+        this.cols = cols;
     }
 
     public int getRows(){
