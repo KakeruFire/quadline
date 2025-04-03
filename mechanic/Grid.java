@@ -1,28 +1,30 @@
 package mechanic;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.swing.*;
+import javax.swing.*; 
 
 public class Grid extends JPanel {
     private final int rows;
     private final int cols;
-    private final JButton[][] buttons;
+    private final JPanel[][] panels;
     private final Form[][] forms;
     private static final int CELL_SIZE = 50;
-    private final Map<JButton, int[]> buttonPositions = new HashMap<>();
+    private final Map<JPanel, int[]> panelPositions = new HashMap<>();
     private final Level level = new Level();
     private BlackLine blackLine;
 
     public Grid(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
-        this.buttons = new JButton[rows][cols];
+        this.panels = new JPanel[rows][cols];
         this.forms = new Form[rows][cols];
-
+        
+        setDoubleBuffered(true);
         setLayout(new GridLayout(rows, cols));
         initializeButtons();
     }
@@ -32,19 +34,23 @@ public class Grid extends JPanel {
         // Créé la taille maximal du monde ou on peut placer des cases squares 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                JButton button = new JButton();
-                button.setPreferredSize(new Dimension(CELL_SIZE, CELL_SIZE));
-                button.setBackground(Color.WHITE);
-                button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-                button.setVisible(false);
-                button.addActionListener((ActionEvent e) -> {       // C'est la fonction qui permet de paramétrer ce que tu veux qu'il ce passe lorsque tu clic sur un carré (visible plus tard) 
-                    int[] position = buttonPositions.get(button);
-                    onSquareClick(position[0], position[1]); 
+                JPanel panel = new JPanel();
+                panel.setPreferredSize(new Dimension(CELL_SIZE, CELL_SIZE));
+                panel.setBackground(Color.WHITE);
+                panel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+                panel.setVisible(false);
+                
+                panel.addMouseListener(new MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        int[] position = panelPositions.get(panel);
+                        onSquareClick(position[0], position[1]);
+                    }
                 });
-
-                buttons[i][j] = button;
-                buttonPositions.put(button, new int[]{i, j});
-                add(button);
+                
+                panels[i][j] = panel;
+                panelPositions.put(panel, new int[]{i, j});
+                add(panel);
             }
         }
 
@@ -80,7 +86,7 @@ public class Grid extends JPanel {
         // Là sa rends visible les bouton au position de la liste avant 
         squareMap.forEach((pos, square) -> {
             level.addSquare(pos.get(0), pos.get(1), square);
-            buttons[pos.get(0)][pos.get(1)].setVisible(true);
+            panels[pos.get(0)][pos.get(1)].setVisible(true);
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
@@ -230,7 +236,7 @@ public class Grid extends JPanel {
         // Ca c'est pour supprimer les anciennes bordures rouges
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                buttons[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
+                panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
             }
         }
         
@@ -259,10 +265,10 @@ public class Grid extends JPanel {
         // Affichage de la ligne rouge en fonction d'ou est la blackline 
         int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
         switch (sideIndex) {
-            case 0 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
-            case 1 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
-            case 2 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
-            case 3 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+            case 0 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
+            case 1 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
+            case 2 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
+            case 3 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
         }
     }
 }
