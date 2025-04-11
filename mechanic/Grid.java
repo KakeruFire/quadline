@@ -127,7 +127,7 @@ public class Grid extends JPanel {
             Side adjacentSide = forms[nx][ny].getSideByIndex(sideIndex);
             if (adjacentSide != null && adjacentSide.getBlackLine() != null &&
                 adjacentSide.getBlackLine().getCurrentSide() == currentSide) {
-                blackLine.moveTo(currentSide.getConnectedSide().getNext());
+                blackLine.moveToConnectedNext();
                 return true;
             }
         }
