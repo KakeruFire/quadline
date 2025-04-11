@@ -114,25 +114,10 @@ public class Grid extends JPanel {
     boolean moved = false;
 
     // Vérification côté superieur du carré de la blackline
-    if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
-        Side side = forms[x - 1][y].getSideByIndex(1);
+    if (x > 0 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(0) != null) {
+        Side side = forms[x + 1][y].getSideByIndex(0);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            if (forms[x][y].reverse){
-                if(!forms[x-1][y].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
-                }
-                else{
-                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
-                }
-        }
-            else {
-                if(!forms[x-1][y].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide());
-                }
-                else{
-                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
-                }
-            }
+            blackLine.moveTo(currentSide.getConnectedSide().getNext());
             moved = true;  
         }
     }
@@ -143,27 +128,12 @@ public class Grid extends JPanel {
         updateBorders();
         return;
     }
-
+ 
     // Vérification côté inférieur du carré de la blackline
-    if (x < rows - 1 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(3) != null) {
-        Side side = forms[x + 1][y].getSideByIndex(3);
+    if (x < rows - 1 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(2) != null) {
+        Side side = forms[x - 1][y].getSideByIndex(2);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            if (forms[x][y].reverse){
-                if(!forms[x+1][y].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
-                }
-                else{
-                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
-                }
-        }
-            else {
-                if(!forms[x+1][y].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide());
-                }
-                else{
-                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
-                }
-            }
+            blackLine.moveTo(currentSide.getConnectedSide().getNext());
             moved = true;  
         }
     }
@@ -174,25 +144,10 @@ public class Grid extends JPanel {
     }
 
     // Vérification côté gauche
-    if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(0) != null) {
-        Side side = forms[x][y - 1].getSideByIndex(0);
+    if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(1) != null) {
+        Side side = forms[x][y - 1].getSideByIndex(1);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            if (forms[x][y].reverse){
-                if(!forms[x][y-1].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
-                }
-                else{
-                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
-                }
-        }
-            else {
-                if(!forms[x][y-1].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide());
-                }
-                else{
-                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
-                }
-            }
+            blackLine.moveTo(currentSide.getConnectedSide().getNext());
             moved = true;  
         }
     }
@@ -203,26 +158,10 @@ public class Grid extends JPanel {
     }
 
     // Vérification côté droit
-    if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(1) != null) {
-        Side side = forms[x][y + 1].getSideByIndex(2);
+    if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(3) != null) {
+        Side side = forms[x][y + 1].getSideByIndex(3);
         if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            if (forms[x][y].reverse){
-                if(!forms[x][y+1].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide().getNext().getNext());
-                }
-                else{
-                    blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide().getNext().getNext());
-                }
-        }
-            else {
-                if(!forms[x][y+1].reverse){
-                blackLine.moveTo(currentSide.getNext().getConnectedSide());
-                }
-                else{
-                 blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
-                }
-            }
-            moved = true;  
+            blackLine.moveTo(currentSide.getConnectedSide().getNext());
         }
     }
         updateBorders();
@@ -265,10 +204,10 @@ public class Grid extends JPanel {
         // Affichage de la ligne rouge en fonction d'ou est la blackline 
         int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
         switch (sideIndex) {
-            case 0 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
-            case 1 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
-            case 2 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
-            case 3 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+            case 1 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
+            case 2 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
+            case 3 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
+            case 0 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
         }
     }
 }
