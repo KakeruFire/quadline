@@ -3,10 +3,12 @@ package mechanic;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.swing.*; 
+import javax.swing.*;
+import javax.swing.border.Border; 
 
 public class Grid extends JPanel {
     private final int rows;
@@ -16,7 +18,7 @@ public class Grid extends JPanel {
     private static final int CELL_SIZE = 50;
     private final Map<JPanel, int[]> panelPositions = new HashMap<>();
     private final Level level = new Level();
-    private BlackLine blackLine;
+    private final List<BlackLine> blackLines = new ArrayList<>();
 
     public Grid(int rows, int cols) {
         this.rows = rows;
@@ -78,10 +80,14 @@ public class Grid extends JPanel {
 
 
         // Ajout de la blackline 
-        Square squareB = squareMap.get(List.of(2, 2)); // ça c'est le carré que tu souhaites selectionner
-        blackLine = new BlackLine(squareB.getSideByIndex(2)); // Ice tu récuperes le coté (pour une raison 2 c'est le coté gauche)
+        BlackLine bl1 = new BlackLine(squareMap.get(List.of(2, 2)).getSideByIndex(2));
+        BlackLine bl2 = new BlackLine(squareMap.get(List.of(3, 2)).getSideByIndex(3));
 
-        level.addBlackLine(blackLine);
+        level.addBlackLine(bl1);
+        level.addBlackLine(bl2);
+
+        blackLines.add(bl1);
+        blackLines.add(bl2);
 
         // Là sa rends visible les bouton au position de la liste avant 
         squareMap.forEach((pos, square) -> {
@@ -94,6 +100,7 @@ public class Grid extends JPanel {
     }
 
     private void onSquareClick(int x, int y) {
+        for (BlackLine blackLine : blackLines){
         if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
             return;
         }
@@ -112,44 +119,43 @@ public class Grid extends JPanel {
 
     ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonction lisible si vous avec du temps /////////////////////////////////////////////////////////
     boolean moved = 
-        tryMoveToAdjacentSide(x + 1, y, 0, currentSide) ||  // haut du carré cliqué
-        tryMoveToAdjacentSide(x - 1, y, 2, currentSide) ||  // bas
-        tryMoveToAdjacentSide(x, y - 1, 1, currentSide) ||  // gauche
-        tryMoveToAdjacentSide(x, y + 1, 3, currentSide);    // droite
+        tryMoveToAdjacentSide(x + 1, y, 0, currentSide,blackLine) ||  // haut du carré cliqué
+        tryMoveToAdjacentSide(x - 1, y, 2, currentSide,blackLine) ||  // bas
+        tryMoveToAdjacentSide(x, y - 1, 1, currentSide,blackLine) ||  // gauche
+        tryMoveToAdjacentSide(x, y + 1, 3, currentSide,blackLine);    // droite
 
     if (moved) {
         updateBorders();
-    }
+    }}
     }
 
-    private boolean tryMoveToAdjacentSide(int nx, int ny, int sideIndex, Side currentSide) {
+    private boolean tryMoveToAdjacentSide(int nx, int ny, int sideIndex, Side currentSide ,BlackLine blackLine) {
         if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && forms[nx][ny] != null) {
             Side adjacentSide = forms[nx][ny].getSideByIndex(sideIndex);
             if (adjacentSide != null && adjacentSide.getBlackLine() != null &&
                 adjacentSide.getBlackLine().getCurrentSide() == currentSide) {
-                blackLine.moveToConnectedNext();
+                blackLine.moveTo(currentSide.getConnectedSide().getNext());
                 return true;
             }
         }
         return false;
     }
 
-    private void updateBorders() {
-
-        // Ca c'est pour supprimer les anciennes bordures rouges
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
-            }
+private void updateBorders() {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
         }
-        
+    }
+
+    for (BlackLine blackLine : blackLines) {
         if (blackLine == null || blackLine.getCurrentSide() == null || blackLine.getCurrentSide().getParentForm() == null) {
-            return;
+            continue;
         }
 
         Form parentForm = blackLine.getCurrentSide().getParentForm();
         int formX = -1, formY = -1;
-        
+
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (forms[i][j] == parentForm) {
@@ -160,18 +166,22 @@ public class Grid extends JPanel {
             }
         }
 
-        if (formX == -1 || formY == -1) {
-            return;
-        }
+        if (formX == -1 || formY == -1) continue;
 
-
-        // Affichage de la ligne rouge en fonction d'ou est la blackline 
         int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
-        switch (sideIndex) {
-            case 1 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
-            case 2 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
-            case 3 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
-            case 0 -> panels[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+        Border currentBorder = panels[formX][formY].getBorder();
+        Border redBorder = switch (sideIndex) {
+            case 1 -> BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED);
+            case 2 -> BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED);
+            case 3 -> BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED);
+            case 0 -> BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED);
+            default -> null;
+        };
+
+        if (redBorder != null) {
+            panels[formX][formY].setBorder(redBorder); // Option: combine border if needed
         }
     }
+}
+
 }
