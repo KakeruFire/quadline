@@ -111,63 +111,27 @@ public class Grid extends JPanel {
     // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter la superposition d'action 
 
     ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonction lisible si vous avec du temps /////////////////////////////////////////////////////////
-    boolean moved = false;
-
-    // Vérification côté superieur du carré de la blackline
-    if (x > 0 && forms[x + 1][y] != null && forms[x + 1][y].getSideByIndex(0) != null) {
-        Side side = forms[x + 1][y].getSideByIndex(0);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getConnectedSide().getNext());
-            moved = true;  
-        }
-    }
-
-    //
-    
-    if (moved) {
-        updateBorders();
-        return;
-    }
- 
-    // Vérification côté inférieur du carré de la blackline
-    if (x < rows - 1 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(2) != null) {
-        Side side = forms[x - 1][y].getSideByIndex(2);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getConnectedSide().getNext());
-            moved = true;  
-        }
-    }
+    boolean moved = 
+        tryMoveToAdjacentSide(x + 1, y, 0, currentSide) ||  // haut du carré cliqué
+        tryMoveToAdjacentSide(x - 1, y, 2, currentSide) ||  // bas
+        tryMoveToAdjacentSide(x, y - 1, 1, currentSide) ||  // gauche
+        tryMoveToAdjacentSide(x, y + 1, 3, currentSide);    // droite
 
     if (moved) {
         updateBorders();
-        return;
+    }
     }
 
-    // Vérification côté gauche
-    if (y > 0 && forms[x][y - 1] != null && forms[x][y - 1].getSideByIndex(1) != null) {
-        Side side = forms[x][y - 1].getSideByIndex(1);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getConnectedSide().getNext());
-            moved = true;  
+    private boolean tryMoveToAdjacentSide(int nx, int ny, int sideIndex, Side currentSide) {
+        if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && forms[nx][ny] != null) {
+            Side adjacentSide = forms[nx][ny].getSideByIndex(sideIndex);
+            if (adjacentSide != null && adjacentSide.getBlackLine() != null &&
+                adjacentSide.getBlackLine().getCurrentSide() == currentSide) {
+                blackLine.moveTo(currentSide.getConnectedSide().getNext());
+                return true;
+            }
         }
-    }
-
-    if (moved) {
-        updateBorders();
-        return;
-    }
-
-    // Vérification côté droit
-    if (y < cols - 1 && forms[x][y + 1] != null && forms[x][y + 1].getSideByIndex(3) != null) {
-        Side side = forms[x][y + 1].getSideByIndex(3);
-        if (side.getBlackLine() != null && side.getBlackLine().getCurrentSide() == currentSide) {
-            blackLine.moveTo(currentSide.getConnectedSide().getNext());
-        }
-    }
-        updateBorders();
-
-
-        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////(marche avec le sens horaire)
+        return false;
     }
 
     private void updateBorders() {
