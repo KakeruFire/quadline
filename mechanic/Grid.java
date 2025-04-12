@@ -111,7 +111,6 @@ public class Grid extends JPanel {
         if (forms[x][y] == currentForm) {   // Partie qui gere quand la blackline est sur le carré que as cliquer autour du carre
             blackLine.moveToNext();
             updateBorders();
-            return;
         }
 
 
@@ -141,47 +140,50 @@ public class Grid extends JPanel {
         return false;
     }
 
-private void updateBorders() {
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        }
-    }
-
-    for (BlackLine blackLine : blackLines) {
-        if (blackLine == null || blackLine.getCurrentSide() == null || blackLine.getCurrentSide().getParentForm() == null) {
-            continue;
-        }
-
-        Form parentForm = blackLine.getCurrentSide().getParentForm();
-        int formX = -1, formY = -1;
-
+    private void updateBorders() {
+        // Réinitialiser les bordures à noir
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                if (forms[i][j] == parentForm) {
-                    formX = i;
-                    formY = j;
-                    break;
+                panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            }
+        }
+    
+        // Stock temporaire pour accumuler les côtés rouges par Form
+        Map<Form, int[]> redBordersByForm = new HashMap<>();
+    
+        for (BlackLine blackLine : blackLines) {
+            if (blackLine == null || blackLine.getCurrentSide() == null || blackLine.getCurrentSide().getParentForm() == null) {
+                continue;
+            }
+    
+            Form parentForm = blackLine.getCurrentSide().getParentForm();
+            int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
+    
+            // Récupère ou initialise les bordures rouges pour cette Form
+            int[] borders = redBordersByForm.getOrDefault(parentForm, new int[]{0, 0, 0, 0});
+            switch (sideIndex) {
+                case 0 -> borders[0] = 5; // top
+                case 1 -> borders[1] = 5; // right
+                case 2 -> borders[2] = 5; // bottom
+                case 3 -> borders[3] = 5; // left
+            }
+            redBordersByForm.put(parentForm, borders);
+        }
+    
+        // Applique les bordures cumulées à chaque carré
+        for (Map.Entry<Form, int[]> entry : redBordersByForm.entrySet()) {
+            Form form = entry.getKey();
+            int[] borders = entry.getValue();
+    
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    if (forms[i][j] == form) {
+                        Border redBorder = BorderFactory.createMatteBorder(
+                                borders[0], borders[3], borders[2], borders[1], Color.RED);
+                        panels[i][j].setBorder(redBorder);
+                    }
                 }
             }
         }
-
-        if (formX == -1 || formY == -1) continue;
-
-        int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
-        Border currentBorder = panels[formX][formY].getBorder();
-        Border redBorder = switch (sideIndex) {
-            case 1 -> BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED);
-            case 2 -> BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED);
-            case 3 -> BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED);
-            case 0 -> BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED);
-            default -> null;
-        };
-
-        if (redBorder != null) {
-            panels[formX][formY].setBorder(redBorder); // Option: combine border if needed
-        }
     }
-}
-
 }
