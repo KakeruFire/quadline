@@ -64,12 +64,12 @@ public class Grid extends JPanel {
         squareMap.put(List.of(1, 4), new Square(false));
 
         squareMap.put(List.of(2, 1), new Square(false));
-        squareMap.put(List.of(2, 2), new Square(true));
+        squareMap.put(List.of(2, 2), new Square(false));
         squareMap.put(List.of(2, 3), new Square(false));
         squareMap.put(List.of(2, 4), new Square(false));
 
         squareMap.put(List.of(3, 1), new Square(false));
-        squareMap.put(List.of(3, 2), new Square(true));
+        squareMap.put(List.of(3, 2), new Square(false));
         squareMap.put(List.of(3, 3), new Square(false));
         squareMap.put(List.of(3, 4), new Square(false));
 
