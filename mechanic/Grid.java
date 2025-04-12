@@ -141,14 +141,13 @@ public class Grid extends JPanel {
     }
 
     private void updateBorders() {
-        // Réinitialiser les bordures à noir
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
             }
         }
     
-        // Stock temporaire pour accumuler les côtés rouges par Form
+        // creation d'un stock temporaire afin d'affiche les blacklines simultanement
         Map<Form, int[]> redBordersByForm = new HashMap<>();
     
         for (BlackLine blackLine : blackLines) {
@@ -159,7 +158,7 @@ public class Grid extends JPanel {
             Form parentForm = blackLine.getCurrentSide().getParentForm();
             int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
     
-            // Récupère ou initialise les bordures rouges pour cette Form
+            // recupere les bordures rouges pour cette forme
             int[] borders = redBordersByForm.getOrDefault(parentForm, new int[]{0, 0, 0, 0});
             switch (sideIndex) {
                 case 0 -> borders[0] = 5; // top
