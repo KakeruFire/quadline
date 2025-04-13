@@ -161,15 +161,15 @@ public class Grid extends JPanel {
             // recupere les bordures rouges pour cette forme
             int[] borders = redBordersByForm.getOrDefault(parentForm, new int[]{0, 0, 0, 0});
             switch (sideIndex) {
-                case 0 -> borders[0] = 5; // top
-                case 1 -> borders[1] = 5; // right
-                case 2 -> borders[2] = 5; // bottom
-                case 3 -> borders[3] = 5; // left
+                case 0 -> borders[0] = 5; 
+                case 1 -> borders[1] = 5; 
+                case 2 -> borders[2] = 5; 
+                case 3 -> borders[3] = 5; 
             }
             redBordersByForm.put(parentForm, borders);
         }
     
-        // Applique les bordures cumulées à chaque carré
+        // partie de la bordure
         for (Map.Entry<Form, int[]> entry : redBordersByForm.entrySet()) {
             Form form = entry.getKey();
             int[] borders = entry.getValue();
