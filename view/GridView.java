@@ -41,6 +41,11 @@ public class GridView extends JPanel {
                 buttons[i][j] = button;
                 buttonPositions.put(button, new int[]{i, j});
                 add(button);
+    
+                            button.addActionListener(e -> {control.f()}             
+                            });
+        
+                }
             }
         }
 
