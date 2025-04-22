@@ -1,0 +1,125 @@
+package view;
+import java.awt.*;
+import javax.swing.*;
+
+public class MenuView extends JFrame {
+
+    private CardLayout cardLayout;
+    private JPanel cardLayoutPanel, mainPanel, menuPanel, levelsPanel, gamePanel;
+    GridBagConstraints gbc;   
+
+    private JButton menuButton, levelsButton, settingsButton, level1Button, gameButton;
+
+    private Color green, pink, black;
+
+    private JLabel titre;
+
+    public MenuView(GridView grid) {
+        cardLayout = new CardLayout();
+        cardLayoutPanel = new JPanel(); // Panel qui contiendra les boutons pour choisir quel panel sera affiché
+        mainPanel = new JPanel(cardLayout);
+        menuPanel = new JPanel(); // Menu de démarrage
+        levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
+        gamePanel = grid; // Ecran de jeu initialisé dans GridView
+
+        menuButton = new JButton("Menu"); // Acces vers menuPanel
+        levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
+        gameButton = new JButton("Jeu"); // Acces vers l'ecran de jeu
+        settingsButton = new JButton("Paramètres"); 
+        level1Button = new JButton("Niveau 1");
+
+        green = new Color(36,159,156);
+        pink = new Color(237,27,120);
+        black = new Color(24,24,24);
+
+        initUI();
+        initCLPanel();
+        initMenu();
+        initNiveaux();
+    }
+
+    // Pour décharger le constructeur et initialiser les panels
+
+    public void initUI(){ // Initialise le Frame
+        setLayout(new BorderLayout());
+        setTitle("QuadLine");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int screenWidth = screenSize.width;
+        int screenHeight = screenSize.height;
+        setSize((int)(0.9 * screenWidth), (int)(0.9 * screenHeight));
+        setLocationRelativeTo(null);
+
+        add(cardLayoutPanel, BorderLayout.NORTH);
+        add(mainPanel, BorderLayout.CENTER);
+    }
+
+    public void initCLPanel(){ // Initialise le CardLayout Panel
+        stylizeButton(menuButton);
+        stylizeButton(levelsButton);
+        stylizeButton(gameButton);
+        
+        mainPanel.add(menuPanel, "Menu");
+        mainPanel.add(levelsPanel, "Niveaux");
+        mainPanel.add(gamePanel, "Jeu");
+
+        cardLayoutPanel.add(menuButton);
+        cardLayoutPanel.add(levelsButton);
+        cardLayoutPanel.add(gameButton);
+        cardLayoutPanel.setBackground(green); 
+    }
+
+    public void initMenu(){ // Initialise le Menu de démarrage
+        titre = new JLabel("QuadLine");
+        titre.setFont(new Font("Arial", Font.BOLD, 60));
+        titre.setForeground(Color.WHITE);
+        titre.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        stylizeButton(settingsButton);
+
+
+        menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.Y_AXIS));
+        menuPanel.setBackground(black);
+        menuPanel.add(titre);
+        menuPanel.add(Box.createVerticalStrut(5));
+        menuPanel.add(settingsButton);
+    }
+
+    public void initNiveaux(){ // Initialise le menu de choix des niveaux
+        levelsPanel.setBackground(black); 
+        levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
+        
+        stylizeButton(level1Button);
+        levelsPanel.add(Box.createVerticalStrut(5));
+
+        levelsPanel.add(level1Button);
+    }
+
+    public void stylizeButton(JButton button){
+        button.setBackground(pink); 
+        button.setForeground(Color.WHITE);
+        button.setPreferredSize(new Dimension(120,30));
+        button.setAlignmentX(Component.CENTER_ALIGNMENT);
+        button.setBorderPainted(false);
+    }
+
+    public JButton getMenuButton(){
+        return menuButton;
+    }
+
+    public JButton getLevelsButton(){
+        return levelsButton;
+    }
+
+    public JButton getGameButton(){
+        return gameButton;
+    }
+
+    public CardLayout getCardLayout(){
+        return cardLayout;
+    }
+
+    public JPanel getMainPanel(){
+        return mainPanel;
+    }
+}
