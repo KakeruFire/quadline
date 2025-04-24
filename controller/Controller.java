@@ -48,6 +48,12 @@ public class Controller {
         });
     }
 
+    private void f() {
+        System.out.println("Coordonnées du Square: (" + row + ", " + col + ")");
+        model.onSquareClick(row,col); 
+        blackLine.moveToNext();
+        view.updateBorders();
+    }
     private void initButtonsController() {
 
         // Associe une action à l'actionnement d'un Square ( ici le JButton )
@@ -56,10 +62,7 @@ public class Controller {
                 int row = i;
                 int col = j;
                 buttons[row][col].addActionListener(e -> {
-                    System.out.println("Coordonnées du Square: (" + row + ", " + col + ")");
-                    model.onSquareClick(row,col); 
-                    blackLine.moveToNext();
-                    view.updateBorders();
+ 
                 });
             }
         }
