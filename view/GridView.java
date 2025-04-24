@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.*;
 
+import controller.*;
 import model.*;
 
 public class GridView extends JPanel {
@@ -14,13 +15,15 @@ public class GridView extends JPanel {
     private final Form[][] forms;
     private static final int CELL_SIZE = 50;
     private final Map<JButton, int[]> buttonPositions = new HashMap<>();
+    private Controller controller;
     private BlackLine blackLine;
 
-    public GridView(int rows, int cols) {
+    public GridView(int rows, int cols, Controller controller) {
         this.rows = rows;
         this.cols = cols;
         this.buttons = new JButton[rows][cols];
         this.forms = new Form[rows][cols];
+        this.controller = controller;
 
         setLayout(new GridLayout(rows, cols));
         initializeButtons();
@@ -37,14 +40,13 @@ public class GridView extends JPanel {
                 button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
                 button.setVisible(false);
 
+                button.addActionListener(e -> {
+                    controller.initButtons(buttonPositions, button);            
+                });
+
                 buttons[i][j] = button;
                 buttonPositions.put(button, new int[]{i, j});
                 add(button);
-    
-                            button.addActionListener(e -> {control.f()}             
-                            });
-        
-                }
             }
         }
 

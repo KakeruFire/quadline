@@ -1,9 +1,9 @@
 package controller;
 import java.awt.*;
+import java.util.Map;
 
 import javax.swing.JButton;
 
-import model.BlackLine;
 import model.GridModel;
 import view.GridView;
 import view.MenuView;
@@ -12,22 +12,19 @@ public class Controller {
     private MenuView menu;
     private GridView view;
     private GridModel model;
-    private BlackLine blackLine;
+    private LevelManager level;
     
     JButton[][] buttons;
-    private int rows, cols;
 
     public Controller(){
         
-        this.view = new GridView(rows, cols);
-        this.blackLine = view.getBlackLine();
-        this.model = new GridModel(rows, cols, view, blackLine);
+        this.level = new LevelManager(1, this);
+        this.view = level.getGrid();
         this.menu = new MenuView(view);
 
 
         this.buttons = view.getButtons();
         initController();
-        initButtonsController();
 
         menu.setVisible(true);
     }
@@ -48,25 +45,13 @@ public class Controller {
         });
     }
 
-    private void f() {
-        System.out.println("Coordonnées du Square: (" + row + ", " + col + ")");
-        model.onSquareClick(row,col); 
-        blackLine.moveToNext();
-        view.updateBorders();
+    public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
+        int[] position = buttonPositions.get(button);
+        model.onSquareClick(position[0], position[1]); 
     }
-    private void initButtonsController() {
 
-        // Associe une action à l'actionnement d'un Square ( ici le JButton )
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                int row = i;
-                int col = j;
-                buttons[row][col].addActionListener(e -> {
- 
-                });
-            }
-        }
-
+    public GridView getView(){
+        return view;
     }
     
     public static void main(String[] args) {
