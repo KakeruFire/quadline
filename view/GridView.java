@@ -3,7 +3,9 @@ package view;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 import javax.swing.*;
+
 
 import controller.*;
 import model.*;
@@ -16,7 +18,7 @@ public class GridView extends JPanel {
     private static final int CELL_SIZE = 50;
     private final Map<JButton, int[]> buttonPositions = new HashMap<>();
     private Controller controller;
-    private BlackLine blackLine;
+    private List<BlackLine> blackLines;
 
     public GridView(int rows, int cols, Controller controller) {
         this.rows = rows;
@@ -24,6 +26,7 @@ public class GridView extends JPanel {
         this.buttons = new JButton[rows][cols];
         this.forms = new Form[rows][cols];
         this.controller = controller;
+        this.blackLines = controller.getBlackLines();
 
         setLayout(new GridLayout(rows, cols));
         initializeButtons();
@@ -56,42 +59,48 @@ public class GridView extends JPanel {
     public void updateBorders() {
 
         // Ca c'est pour supprimer les anciennes bordures rouges
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                buttons[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
-            }
-        }
         
-        if (blackLine == null || blackLine.getCurrentSide() == null || blackLine.getCurrentSide().getParentForm() == null) {
-            return;
-        }
-
-        Form parentForm = blackLine.getCurrentSide().getParentForm();
-        int formX = -1, formY = -1;
         
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                if (forms[i][j] == parentForm) {
-                    formX = i;
-                    formY = j;
-                    break;
+        for (BlackLine blackLine : blackLines){
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    buttons[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
                 }
             }
-        }
+            if (blackLine == null || blackLine.getCurrentSide() == null || blackLine.getCurrentSide().getParentForm() == null) {
+                return;
+            }
+    
+            Form parentForm = blackLine.getCurrentSide().getParentForm();
 
-        if (formX == -1 || formY == -1) {
-            return;
-        }
+            int formX = -1, formY = -1;
+        
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    if (forms[i][j] == parentForm) {
+                        formX = i;
+                        formY = j;
+                        break;
+                    }
+                }
+            }
+
+            if (formX == -1 || formY == -1) {
+                return;
+            }
 
 
-        // Affichage de la ligne rouge en fonction d'ou est la blackline 
-        int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
-        switch (sideIndex) {
-            case 0 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
-            case 1 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
-            case 2 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
-            case 3 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+            // Affichage de la ligne rouge en fonction d'ou est la blackline 
+            int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
+            switch (sideIndex) {
+                case 0 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 0, 5, Color.RED));
+                case 1 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 0, 5, 0, Color.RED));
+                case 2 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(0, 5, 0, 0, Color.RED));
+                case 3 -> buttons[formX][formY].setBorder(BorderFactory.createMatteBorder(5, 0, 0, 0, Color.RED));
+            }
         }
+        
+        
     }
 
     public Map<JButton, int[]> getButtonPositions(){
@@ -117,13 +126,5 @@ public class GridView extends JPanel {
 
     public int getCols(){
         return cols;
-    }
-
-    public BlackLine getBlackLine(){
-        return blackLine;
-    }
-
-    public void setBlackLine(BlackLine bL){
-        blackLine = bL;
     }
 }

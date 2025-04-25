@@ -1,10 +1,10 @@
 package controller;
 import java.awt.*;
 import java.util.Map;
-
 import javax.swing.JButton;
+import java.util.List;
 
-import model.GridModel;
+import model.*;
 import view.GridView;
 import view.MenuView;
 
@@ -12,16 +12,18 @@ public class Controller {
     private MenuView menu;
     private GridView view;
     private GridModel model;
-    private LevelManager level;
+    private LevelManager levelManager;
+    private Level currentLevel;
     
     JButton[][] buttons;
 
     public Controller(){
         
-        this.level = new LevelManager(1, this);
-        this.view = level.getGrid();
+        this.levelManager = new LevelManager(1, this);
+        this.view = levelManager.getGrid();
+        this.model = new GridModel(view.getRows(), view.getCols(), this);
         this.menu = new MenuView(view);
-
+        currentLevel = levelManager.getLevel();
 
         this.buttons = view.getButtons();
         initController();
@@ -52,6 +54,10 @@ public class Controller {
 
     public GridView getView(){
         return view;
+    }
+
+    public List<BlackLine> getBlackLines() {
+        return currentLevel.getBlackLines();
     }
     
     public static void main(String[] args) {
