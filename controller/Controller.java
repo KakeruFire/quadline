@@ -47,26 +47,22 @@ public class Controller {
             menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
         });
     }
-
-    private void f() {
-        System.out.println("Coordonnées du Square: (" + row + ", " + col + ")");
-        model.onSquareClick(row,col); 
-        blackLine.moveToNext();
-        view.updateBorders();
-    }
+    
     private void initButtonsController() {
-
-        // Associe une action à l'actionnement d'un Square ( ici le JButton )
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
+        for (int i = 0; i < buttons.length; i++) {
+            for (int j = 0; j < buttons[i].length; j++) {
                 int row = i;
                 int col = j;
-                buttons[row][col].addActionListener(e -> {
- 
-                });
+                buttons[row][col].addActionListener(e -> handleSquareClick(row, col));
             }
         }
+    }
 
+    private void handleSquareClick(int row, int col) {
+        System.out.println("Coordonnées du Square: (" + row + ", " + col + ")");
+        model.onSquareClick(row, col);
+        blackLine.moveToNext();
+        view.updateBorders();
     }
     
     public static void main(String[] args) {
