@@ -19,11 +19,11 @@ public class Controller {
 
     public Controller(){
         
-        this.levelManager = new LevelManager(1, this);
-        this.view = levelManager.getGrid();
-        this.model = new GridModel(view.getRows(), view.getCols(), this);
-        this.menu = new MenuView(view);
+        this.levelManager = new LevelManager(this);
         currentLevel = levelManager.getLevel();
+        this.view = levelManager.getGrid();
+        this.menu = new MenuView(view);
+        this.model = new GridModel(view.getRows(), view.getCols(), this);
 
         this.buttons = view.getButtons();
         initController();

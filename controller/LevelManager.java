@@ -13,20 +13,11 @@ public class LevelManager {
     private Map<List<Integer>, Square> squareMap = new HashMap<>();
     
     private GridView grid;
-    private Level level = new Level();
+    private Level level;
     private Controller controller;
     
-    LevelManager(int levelIndex, Controller controller){
+    LevelManager(Controller controller){
         this.controller = controller;
-
-        for (int x = 1; x <= 4; x++) {
-            for (int y = 1; y <= 4; y++) {
-                squareMap.put(List.of(x, y), new Square(false));
-            }
-        }
-        
-        levelChoice(levelIndex);
-        
         JButton[][] buttonsTab = grid.getButtons();
         Form[][] formsTab = grid.getForms();
 
@@ -38,7 +29,8 @@ public class LevelManager {
         });
     }
 
-    void levelChoice(int levelIndex){ //permet de choisir quelle grid sera générée en fonction du choix du niveau
+    public Level levelChoice(int levelIndex){ //permet de choisir quelle grid sera générée en fonction du choix du niveau
+        this.level = new Level();
         switch (levelIndex) {
             case 1:
                 grid = new GridView(7, 10, controller);    
@@ -49,6 +41,11 @@ public class LevelManager {
             default:
                 break;
         }
+        return this.level;
+    }
+
+    public void initGrid(){
+
     }
 
     public GridView getGrid() {
