@@ -19,6 +19,7 @@ public class Grid extends JPanel {
     private final Map<JPanel, int[]> panelPositions = new HashMap<>();
     private final Level level = new Level();
     private final List<BlackLine> blackLines = new ArrayList<>();
+    private EndLine endLine;
 
     public Grid(int rows, int cols) {
         this.rows = rows;
@@ -32,8 +33,8 @@ public class Grid extends JPanel {
     }
 
     private void initializeButtons() {
-        
-        // Créé la taille maximal du monde ou on peut placer des cases squares 
+
+        // Créé la taille maximal du monde ou on peut placer des cases squares
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 JPanel panel = new JPanel();
@@ -56,28 +57,14 @@ public class Grid extends JPanel {
             }
         }
 
-        // Ici tu place les carrées au position que tu desires et tu les mets dans la liste 
+        // Ici tu places les carrés à la position que tu desires et tu les mets dans la
+        // liste
         Map<List<Integer>, Square> squareMap = new HashMap<>();
-        squareMap.put(List.of(1, 1), new Square(false));
-        squareMap.put(List.of(1, 2), new Square(false));
-        squareMap.put(List.of(1, 3), new Square(false));
-        squareMap.put(List.of(1, 4), new Square(false));
-
-        squareMap.put(List.of(2, 1), new Square(false));
-        squareMap.put(List.of(2, 2), new Square(false));
-        squareMap.put(List.of(2, 3), new Square(false));
-        squareMap.put(List.of(2, 4), new Square(false));
-
-        squareMap.put(List.of(3, 1), new Square(false));
-        squareMap.put(List.of(3, 2), new Square(false));
-        squareMap.put(List.of(3, 3), new Square(false));
-        squareMap.put(List.of(3, 4), new Square(false));
-
-        squareMap.put(List.of(4, 1), new Square(false));
-        squareMap.put(List.of(4, 2), new Square(false));
-        squareMap.put(List.of(4, 3), new Square(false));
-        squareMap.put(List.of(4, 4), new Square(false));
-
+        for (int x = 1; x <= 4; x++) {
+            for (int y = 1; y <= 4; y++) {
+                squareMap.put(List.of(x, y), new Square(false));
+            }
+        }
 
         // Ajout de la blackline 
         BlackLine bl1 = new BlackLine(squareMap.get(List.of(2, 2)).getSideByIndex(2));
@@ -89,14 +76,20 @@ public class Grid extends JPanel {
         blackLines.add(bl1);
         blackLines.add(bl2);
 
-        // Là sa rends visible les bouton au position de la liste avant 
+        // Ajout de l'endline (Merci Willy)
+        Square squareE = squareMap.get(List.of(2, 3));
+        endLine = new EndLine(squareE.getSideByIndex(1));
+
+        level.addEndLine(endLine);
+
+        // Là ça rend visible les boutons à la position de la liste avant ligne 34-52
         squareMap.forEach((pos, square) -> {
             level.addSquare(pos.get(0), pos.get(1), square);
             panels[pos.get(0)][pos.get(1)].setVisible(true);
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
-        updateBorders(); //Raffraichie la page
+        updateBorders(); // Raffraichi la page
     }
 
     private void onSquareClick(int x, int y) {
@@ -108,11 +101,16 @@ public class Grid extends JPanel {
         Side currentSide = blackLine.getCurrentSide();
         Form currentForm = currentSide.getParentForm();
 
-        if (forms[x][y] == currentForm) {   // Partie qui gere quand la blackline est sur le carré que as cliquer autour du carre
+        //checkVictory();
+
+        if (forms[x][y] == currentForm) { // Partie qui gère quand la blackline est sur le carré que t'as cliqué autour
+                                          // du carré
             blackLine.moveToNext();
             updateBorders();
         }
 
+        // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter
+        // la superposition d'action
 
     // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter la superposition d'action 
 
@@ -140,7 +138,18 @@ public class Grid extends JPanel {
         return false;
     }
 
+    /*private void checkVictory(List<BlackLine> blackLines){
+        for (int i = 0; i < blackLines.size(); i++) {
+            
+        }
+        if (blackLine.getCurrentSide() == endLine.getSide() || 
+        blackLine.getCurrentSide() == endLine.getSide().getNext().getConnectedSide()) {
+            JOptionPane.showMessageDialog(this, "BRAVO ! T'AS FINI LE NIVEAU", "Victoire", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }*/
+
     private void updateBorders() {
+        // Ca c'est pour supprimer les anciennes bordures rouges 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
