@@ -1,0 +1,90 @@
+package mechanic;
+
+import model.Level;
+
+import java.io.*;
+import java.util.*;
+
+public class LevelLoader {
+
+    public static Level loadFromFile(String filePath) throws IOException {
+        BufferedReader reader = new BufferedReader(new FileReader(filePath));
+        List<String> lines = reader.lines().toList();
+        reader.close();
+
+        int gridHeight = 0;
+        int gridWidth = 0;
+        List<List<String>> gridLetters = new ArrayList<>();
+
+        // Commence par lire la grille
+        int i = 0;
+        while (i < lines.size() && !lines.get(i).startsWith("#")) {
+            String[] tokens = lines.get(i).trim().split("\\s+");
+            gridWidth = tokens.length;
+            gridLetters.add(Arrays.asList(tokens));
+            i++;
+        }
+        gridHeight = gridLetters.size();
+
+        Level level = new Level(gridHeight, gridWidth);
+
+        // a chacune des lettres il va associers différents configurations
+        Map<String, Square> letterToSquare = new HashMap<>();
+        Map<String, String[]> sideDefinitions = new HashMap<>();
+        Map<String, String[]> blackLineDefinitions = new HashMap<>();
+
+        while (i < lines.size()) {
+            if (lines.get(i).startsWith("#")) {
+                String letter = lines.get(i).substring(2).trim();
+                String[] sideTypes = lines.get(i + 1).trim().split("\\s+"); //Lit la ligne décrivant les types de chaques sides (.trim() va retire les potentiels espaces au début et à la fin de ligne et .split("\\s+") coupe la ligne pour chaque espace(s) entre)
+                String[] blackLinePositions = lines.get(i + 2).trim().split("\\s+");
+
+                Square square = new Square(false);
+                sideDefinitions.put(letter, sideTypes);
+                blackLineDefinitions.put(letter, blackLinePositions);
+                letterToSquare.put(letter, square);
+                i += 3;
+            } else {
+                i++;
+            }
+        }
+
+        // places les Square sur la grille
+        for (int row = 0; row < gridHeight; row++) {
+            for (int col = 0; col < gridWidth; col++) {
+                String letter = gridLetters.get(row).get(col);
+                if (!letter.equals("0")) {
+                    Square square = letterToSquare.get(letter);
+                    level.addSquare(row, col, square);
+                }
+            }
+        }
+
+        // appliques les différents types de Sides et rajoute les blacklines
+        for (Map.Entry<String, Square> entry : letterToSquare.entrySet()) {
+            String letter = entry.getKey();
+            Square square = entry.getValue();
+            String[] sides = sideDefinitions.get(letter);
+            String[] blackLinePos = blackLineDefinitions.get(letter);
+
+            for (int j = 0; j < 4; j++) {
+                String type = sides[j];
+                if (type.equalsIgnoreCase("goal")) {
+                    square.changeSideToGoal(j);
+                } else if (type.equalsIgnoreCase("teleporter")) {
+                    square.replaceSide(j, new TeleporterSide(j, square));
+                }
+            }
+
+            for (int j = 0; j < 4; j++) {
+                if (blackLinePos[j].equalsIgnoreCase("black")) {
+                    Side side = square.getSideList().get(j);
+                    BlackLine blackLine = new BlackLine(side);
+                    level.addBlackLine(blackLine);
+                }
+            }
+        }
+
+        return level;
+    }
+}
