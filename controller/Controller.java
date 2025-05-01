@@ -1,10 +1,10 @@
 package controller;
 import java.awt.*;
-
+import java.util.Map;
 import javax.swing.JButton;
+import java.util.List;
 
-import model.BlackLine;
-import model.GridModel;
+import model.*;
 import view.GridView;
 import view.MenuView;
 
@@ -12,22 +12,21 @@ public class Controller {
     private MenuView menu;
     private GridView view;
     private GridModel model;
-    private BlackLine blackLine;
+    private LevelManager levelManager;
+    private Level currentLevel;
     
     JButton[][] buttons;
-    private int rows, cols;
 
     public Controller(){
         
-        this.view = new GridView(rows, cols);
-        this.blackLine = view.getBlackLine();
-        this.model = new GridModel(rows, cols, view, blackLine);
+        this.levelManager = new LevelManager(this);
+        currentLevel = levelManager.getLevel();
+        this.view = levelManager.getGrid();
         this.menu = new MenuView(view);
-
+        this.model = new GridModel(view.getRows(), view.getCols(), this);
 
         this.buttons = view.getButtons();
         initController();
-        initButtonsController();
 
         menu.setVisible(true);
     }
@@ -47,22 +46,18 @@ public class Controller {
             menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
         });
     }
-    
-    private void initButtonsController() {
-        for (int i = 0; i < buttons.length; i++) {
-            for (int j = 0; j < buttons[i].length; j++) {
-                int row = i;
-                int col = j;
-                buttons[row][col].addActionListener(e -> handleSquareClick(row, col));
-            }
-        }
+
+    public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
+        int[] position = buttonPositions.get(button);
+        model.onSquareClick(position[0], position[1]); 
     }
 
-    private void handleSquareClick(int row, int col) {
-        System.out.println("Coordonnées du Square: (" + row + ", " + col + ")");
-        model.onSquareClick(row, col);
-        blackLine.moveToNext();
-        view.updateBorders();
+    public GridView getView(){
+        return view;
+    }
+
+    public List<BlackLine> getBlackLines() {
+        return currentLevel.getBlackLines();
     }
     
     public static void main(String[] args) {

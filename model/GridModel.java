@@ -1,19 +1,21 @@
 package model;
+
 import view.*;
+import controller.*;
 
 public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
     private BlackLine blackLine;
     private GridView view;
+    private Controller controller;
 
-    public GridModel(int rows, int cols, GridView view, BlackLine blackLine) {
+    public GridModel(int rows, int cols, Controller controller) {
         this.rows = rows;
         this.cols = cols;
         this.forms = new Form[rows][cols];
-        
-        this.view = view;
-        this.blackLine = blackLine;
+        this.controller = controller;
+        view = controller.getView();
     }
 
     public void onSquareClick(int x, int y) {
