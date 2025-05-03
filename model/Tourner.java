@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 import java.util.List;
 
@@ -52,8 +52,8 @@ public class PushSquare extends Square {
                         if (!level.isPositionValid(nextRow, nextCol)) {
                             switch (this.pushDirection) {
                                 case RIGHT -> nextCol = 0; // Revenir à la première colonne
-                                case LEFT -> nextCol = level.getMaxCols() - 1; // Revenir à la dernière colonne
-                                case UP -> nextRow = level.getMaxRows() - 1; // Revenir à la dernière ligne
+                                case LEFT -> nextCol = level.getCols() - 1; // Revenir à la dernière colonne
+                                case UP -> nextRow = level.getRows() - 1; // Revenir à la dernière ligne
                                 case DOWN -> nextRow = 0; // Revenir à la première ligne
                             }
                         }

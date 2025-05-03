@@ -1,16 +1,15 @@
-package mechanic;
+package model;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Level {
-    public static final int MAX_ROWS = 7;
-    public static final int MAX_COLS = 10;
+    private int rows, cols;
     private final Square[][] grid;
     private final List<BlackLine> blackLines; // liste de blackLine dans le niveau
 
     public Level() {
-        this.grid = new Square[MAX_ROWS][MAX_COLS];
+        this.grid = new Square[rows][cols];
         this.blackLines = new ArrayList<>();
     }
 
@@ -38,7 +37,7 @@ public class Level {
     }
 
     public boolean isPositionValid(int row, int col) {
-        return row >= 0 && row < MAX_ROWS && col >= 0 && col < MAX_COLS;
+        return row >= 0 && row < rows && col >= 0 && col < cols;
     }
 
     private void updateConnections(int row, int col) {
@@ -61,8 +60,8 @@ public class Level {
     }
 
     public int getRow(Square square) {
-        for (int i = 0; i < MAX_ROWS; i++) {
-            for (int j = 0; j < MAX_COLS; j++) {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
                 if (grid[i][j] == square) {
                     return i;
                 }
@@ -72,8 +71,8 @@ public class Level {
     }
 
     public int getCol(Square square) {
-        for (int i = 0; i < MAX_ROWS; i++) {
-            for (int j = 0; j < MAX_COLS; j++) {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
                 if (grid[i][j] == square) {
                     return j;
                 }
@@ -82,11 +81,11 @@ public class Level {
         return -1;
     }
 
-    public int getMaxRows() {
-        return MAX_ROWS;
+    public int getRows() {
+        return rows;
     }
 
-    public int getMaxCols() {
-        return MAX_COLS;
+    public int getCols() {
+        return rows;
     }
 }
