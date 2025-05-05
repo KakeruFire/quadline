@@ -170,10 +170,15 @@ public class Grid extends JPanel {
         Map<Form, int[]> redBordersByForm = new HashMap<>();
       
         for (BlackLine blackLine : blackLines) {  for (EndLine endline : endLines){
-            if((endline.getSide() == blackLine.getCurrentSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm()) ||
-            (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getConnectedSide().getParentForm())
+            if((endline.getSide() == blackLine.getCurrentSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm()) 
+            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide() == blackLine.getCurrentSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
             || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getConnectedSide().getParentForm())){
+            || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || ()){
                 //checkVictory()
             }
 
