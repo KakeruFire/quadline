@@ -21,7 +21,7 @@ public class Controller {
     public Controller(){
         
         this.levelManager = new LevelManager(1,this);
-        currentLevel = levelManager.getLevel();
+        this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view);
         this.model = new GridModel(view.getRows(), view.getCols(), this);
@@ -45,7 +45,7 @@ public class Controller {
 
         menu.getGameCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
-        });
+        });   
     }
 
     public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {

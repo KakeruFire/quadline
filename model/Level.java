@@ -11,11 +11,13 @@ public class Level {
     public Level() {
         this.grid = new Square[rows][cols];
         this.blackLines = new ArrayList<>();
+        this.blackLines.add(new BlackLine(null));
     }
 
     // ajoute une blackLine au niveau
     public void addBlackLine(BlackLine blackLine) {
         if (blackLine != null) {
+            System.out.println("YOLOOOOOOOOOOOOOO WOUHOU");
             blackLines.add(blackLine);
         }
     }
@@ -42,7 +44,8 @@ public class Level {
 
     private void updateConnections(int row, int col) {
         Square current = grid[row][col];
-        if (current == null) return;
+        if (current == null)
+            return;
 
         // vérifie les forms vosines et connecte les cotés
         if (isPositionValid(row - 1, col) && grid[row - 1][col] != null) {
