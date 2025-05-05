@@ -1,6 +1,8 @@
 package view;
 import java.awt.*;
 import javax.swing.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MenuView extends JFrame {
 
@@ -8,7 +10,9 @@ public class MenuView extends JFrame {
     private JPanel cardLayoutPanel, mainPanel, menuPanel, levelsPanel, gamePanel;
     GridBagConstraints gbc;   
 
-    private JButton menuButton, levelsButton, settingsButton, level1Button, gameButton;
+    private JButton menuCard, levelsCard, settingsCard, gameCard;
+
+    private List<JButton> levelButtonList;
 
     private Color green, pink, black;
 
@@ -22,11 +26,12 @@ public class MenuView extends JFrame {
         levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
         gamePanel = grid; // Ecran de jeu initialisé dans GridView
 
-        menuButton = new JButton("Menu"); // Acces vers menuPanel
-        levelsButton = new JButton("Niveaux"); // Acces vers levelsPanel
-        gameButton = new JButton("Jeu"); // Acces vers l'ecran de jeu
-        settingsButton = new JButton("Paramètres"); 
-        level1Button = new JButton("Niveau 1");
+        menuCard = new JButton("Menu"); // Acces vers menuPanel
+        levelsCard = new JButton("Niveaux"); // Acces vers levelsPanel
+        gameCard = new JButton("Jeu"); // Acces vers l'ecran de jeu
+        settingsCard = new JButton("Paramètres"); 
+
+        levelButtonList = new ArrayList<>();
 
         green = new Color(36,159,156);
         pink = new Color(237,27,120);
@@ -55,17 +60,17 @@ public class MenuView extends JFrame {
     }
 
     public void initCLPanel(){ // Initialise le CardLayout Panel
-        stylizeButton(menuButton);
-        stylizeButton(levelsButton);
-        stylizeButton(gameButton);
+        stylizeButton(menuCard);
+        stylizeButton(levelsCard);
+        stylizeButton(gameCard);
         
         mainPanel.add(menuPanel, "Menu");
         mainPanel.add(levelsPanel, "Niveaux");
         mainPanel.add(gamePanel, "Jeu");
 
-        cardLayoutPanel.add(menuButton);
-        cardLayoutPanel.add(levelsButton);
-        cardLayoutPanel.add(gameButton);
+        cardLayoutPanel.add(menuCard);
+        cardLayoutPanel.add(levelsCard);
+        cardLayoutPanel.add(gameCard);
         cardLayoutPanel.setBackground(green); 
     }
 
@@ -75,24 +80,31 @@ public class MenuView extends JFrame {
         titre.setForeground(Color.WHITE);
         titre.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        stylizeButton(settingsButton);
+        stylizeButton(settingsCard);
 
 
         menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.Y_AXIS));
         menuPanel.setBackground(black);
         menuPanel.add(titre);
         menuPanel.add(Box.createVerticalStrut(5));
-        menuPanel.add(settingsButton);
+        menuPanel.add(settingsCard);
     }
 
     public void initNiveaux(){ // Initialise le menu de choix des niveaux
         levelsPanel.setBackground(black); 
         levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
-        
-        stylizeButton(level1Button);
         levelsPanel.add(Box.createVerticalStrut(5));
 
-        levelsPanel.add(level1Button);
+        for (JButton btn : levelButtonList){
+        levelsPanel.add(btn);
+        }
+    }
+
+    public void newLevelButton(int level){
+        JButton levelButton = new JButton("Niveau " + level);
+        levelButton.putClientProperty("level", level);
+        stylizeButton(levelButton);
+        levelButtonList.add(levelButton);
     }
 
     public void stylizeButton(JButton button){
@@ -103,16 +115,16 @@ public class MenuView extends JFrame {
         button.setBorderPainted(false);
     }
 
-    public JButton getMenuButton(){
-        return menuButton;
+    public JButton getMenuCard(){
+        return menuCard;
     }
 
-    public JButton getLevelsButton(){
-        return levelsButton;
+    public JButton getLevelsCard(){
+        return levelsCard;
     }
 
-    public JButton getGameButton(){
-        return gameButton;
+    public JButton getGameCard(){
+        return gameCard;
     }
 
     public CardLayout getCardLayout(){

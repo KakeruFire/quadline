@@ -2,6 +2,7 @@ package controller;
 import java.awt.*;
 import java.util.Map;
 import javax.swing.JButton;
+
 import java.util.List;
 
 import model.*;
@@ -19,7 +20,7 @@ public class Controller {
 
     public Controller(){
         
-        this.levelManager = new LevelManager(this);
+        this.levelManager = new LevelManager(1,this);
         currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view);
@@ -32,17 +33,17 @@ public class Controller {
     }
 
     private void initController() {
-        menu.getMenuButton().addActionListener(e -> {
+        menu.getMenuCard().addActionListener(e -> {
                 menu.getCardLayout().show(menu.getMainPanel(),"Menu");
         });
 
-        menu.getLevelsButton().addActionListener(e -> {
+        menu.getLevelsCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(),"Niveaux");
-            menu.getMenuButton().setBackground(new Color(237,27,120));
-            menu.getLevelsButton().setBackground(new Color(237,27,120));
+            menu.getMenuCard().setBackground(new Color(237,27,120));
+            menu.getLevelsCard().setBackground(new Color(237,27,120));
         });
 
-        menu.getGameButton().addActionListener(e -> {
+        menu.getGameCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
         });
     }
@@ -54,12 +55,12 @@ public class Controller {
 
     public GridView getView(){
         return view;
-    }
+    } 
 
     public List<BlackLine> getBlackLines() {
         return currentLevel.getBlackLines();
     }
-    
+
     public static void main(String[] args) {
         new Controller();
     }
