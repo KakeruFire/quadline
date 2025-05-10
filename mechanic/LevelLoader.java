@@ -33,6 +33,8 @@ public class LevelLoader {
         Map<String, String[]> sideDefinitions = new HashMap<>();
         Map<String, String[]> blackLineDefinitions = new HashMap<>();
 
+        List<TeleporterSide> teleporters = new ArrayList<>(); // pour connecter les teleporters plus tard
+
         while (i < lines.size()) {
             if (lines.get(i).startsWith("#")) {
                 String letter = lines.get(i).substring(2).trim();
@@ -82,7 +84,9 @@ public class LevelLoader {
                 if (type.equalsIgnoreCase("goal")) {
                     square.changeSideToGoal(j);
                 } else if (type.equalsIgnoreCase("teleporter")) {
-                    square.replaceSide(j, new TeleporterSide(j, square));
+                    TeleporterSide tp = new TeleporterSide(j, square);
+                    square.replaceSide(j, tp);
+                    teleporters.add(tp);
                 }
             }
 
@@ -93,6 +97,18 @@ public class LevelLoader {
                     level.addBlackLine(blackLine);
                 }
             }
+        }
+
+        // connecte les teleporters deux par deux
+        if (teleporters.size() % 2 != 0) {
+            throw new IOException("Nombre impair de TeleporterSide détecté : chaque téléporteur doit avoir une paire.");
+        }
+
+        for (int j = 0; j < teleporters.size(); j += 2) {
+            TeleporterSide a = teleporters.get(j);
+            TeleporterSide b = teleporters.get(j + 1);
+            a.setConnectedSide(b);
+            b.setConnectedSide(a);
         }
 
         return level;
