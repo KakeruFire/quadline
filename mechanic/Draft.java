@@ -2,10 +2,8 @@ package mechanic;
 /*
  * Brouillon pour MenuView
 */
-import javax.swing.*;
 import java.awt.*;
-import java.io.File;
-import java.io.IOException;
+import javax.swing.*;
 
 public class Draft extends JFrame {
 
@@ -34,12 +32,15 @@ public class Draft extends JFrame {
         startMenu = new JPanel();
         levelChoicePanel = new JPanel();
         
+        
         startMenu.setBackground(new Color(24,24,24));
         add(startMenu, BorderLayout.CENTER);
+
 
         JLabel titre = new JLabel("QuadLine");
         titre.setForeground(Color.WHITE);
         startMenu.add(titre, BorderLayout.CENTER);
+
 
         levelsButton = new JButton("Niveaux");
         levelsButton.setBackground(new Color(237,27,120));
@@ -47,8 +48,8 @@ public class Draft extends JFrame {
         levelsButton.setFocusPainted(false);
         levelsButton.setPreferredSize(new Dimension(160, 40));
         startMenu.add(levelsButton, BorderLayout.CENTER);
-
         startMenu.add(levelsButton);
+        
         
 
         setTitle("QuadLine");

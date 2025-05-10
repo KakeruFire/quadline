@@ -178,7 +178,7 @@ public class Grid extends JPanel {
             || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
             || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
             || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || ()){
+            ){
                 //checkVictory()
             }
 
