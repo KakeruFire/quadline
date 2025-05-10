@@ -2,7 +2,6 @@ package controller;
 import java.awt.*;
 import java.util.Map;
 import javax.swing.JButton;
-import javax.swing.JToolBar;
 
 import java.util.List;
 
@@ -62,7 +61,7 @@ public class Controller {
 
     public GridView getView(){
         return view;
-    } 
+    }
 
     public List<BlackLine> getBlackLines() {
         return currentLevel.getBlackLines();

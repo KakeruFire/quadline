@@ -45,7 +45,7 @@ public class LevelManager {
                 this.grid = new GridView(7, 10, controller);
                 Square squareB = squareMap.get(List.of(1, 1)); // carré où sera placé la blackline
                 BlackLine blackLine = new BlackLine(squareB.getSideByIndex(2)); // création de la blackline sur le carré
-                System.out.println("COUCOU C MWA");
+                System.out.println("Cette partie du code est atteinte");
                 level.addBlackLine(blackLine);
                 break;
             default:
