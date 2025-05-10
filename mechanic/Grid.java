@@ -3,10 +3,8 @@ package mechanic;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 import java.util.List;
-import java.util.Map;
 import javax.swing.*;
 import javax.swing.border.Border;
 
@@ -33,8 +31,6 @@ public class Grid extends JPanel {
     }
 
     private void initializeButtons() {
-
-        // Créé la taille maximal du monde ou on peut placer des cases squares
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 JPanel panel = new JPanel();
@@ -52,15 +48,11 @@ public class Grid extends JPanel {
                 });
 
                 panels[i][j] = panel;
-                panelPositions.put(panel, new int[] { i, j });
+                panelPositions.put(panel, new int[]{i, j});
                 add(panel);
             }
         }
 
-        // Ici tu places les carrés à la position que tu desires et tu les mets dans la
-
-
-        // liste
         Map<List<Integer>, Square> squareMap = new HashMap<>();
         for (int x = 1; x <= 4; x++) {
             for (int y = 1; y <= 4; y++) {
@@ -68,32 +60,31 @@ public class Grid extends JPanel {
             }
         }
 
-        // Ajout de l'endline 
+        // EndLine
         Square squareE = squareMap.get(List.of(2, 3));
         EndLine el1 = new EndLine(squareE.getSideByIndex(1));
-
         level.addEndLine(el1);
-
         endLines.add(el1);
+        Square squareE1 = squareMap.get(List.of(2, 3));
+        EndLine el2 = new EndLine(squareE1.getSideByIndex(0));
+        level.addEndLine(el2);
+        endLines.add(el2);
 
-        // Ajout de la blackline (ici on peut en ajouter plusieurs)
+        // BlackLines
         BlackLine bl1 = new BlackLine(squareMap.get(List.of(2, 2)).getSideByIndex(2));
         BlackLine bl2 = new BlackLine(squareMap.get(List.of(3, 2)).getSideByIndex(3));
-
         level.addBlackLine(bl1);
         level.addBlackLine(bl2);
-
         blackLines.add(bl1);
         blackLines.add(bl2);
 
-        // Là ça rend visible les boutons à la position de la liste avant ligne 34-52
         squareMap.forEach((pos, square) -> {
             level.addSquare(pos.get(0), pos.get(1), square);
             panels[pos.get(0)][pos.get(1)].setVisible(true);
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
-        updateBorders(); // Raffraichi la page
+        updateBorders();
     }
 
     private void onSquareClick(int x, int y) {
@@ -105,26 +96,15 @@ public class Grid extends JPanel {
             Side currentSide = blackLine.getCurrentSide();
             Form currentForm = currentSide.getParentForm();
 
-            // checkVictory();
-
-            if (forms[x][y] == currentForm) { // Partie qui gère quand la blackline est sur le carré que t'as cliqué
-                                              // autour
-                                              // du carré
+            if (forms[x][y] == currentForm) {
                 blackLine.moveToNext();
                 updateBorders();
             }
 
-            // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter
-            // la superposition d'action
-
-            // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter
-            // la superposition d'action
-
-            ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonction lisible si vous avec du temps /////////////////////////////////////////////////////////
-            boolean moved = tryMoveToAdjacentSide(x + 1, y, 0, currentSide, blackLine) || // haut du carré cliqué
-                    tryMoveToAdjacentSide(x - 1, y, 2, currentSide, blackLine) || // bas
-                    tryMoveToAdjacentSide(x, y - 1, 1, currentSide, blackLine) || // gauche
-                    tryMoveToAdjacentSide(x, y + 1, 3, currentSide, blackLine); // droite
+            boolean moved = tryMoveToAdjacentSide(x + 1, y, 0, currentSide, blackLine) ||
+                    tryMoveToAdjacentSide(x - 1, y, 2, currentSide, blackLine) ||
+                    tryMoveToAdjacentSide(x, y - 1, 1, currentSide, blackLine) ||
+                    tryMoveToAdjacentSide(x, y + 1, 3, currentSide, blackLine);
 
             if (moved) {
                 updateBorders();
@@ -144,50 +124,16 @@ public class Grid extends JPanel {
         return false;
     }
 
-    /*
-     * private void checkVictory(List<BlackLine> blackLines){
-     * for (int i = 0; i < blackLines.size(); i++) {
-     * 
-     * }
-     * if (blackLine.getCurrentSide() == endLine.getSide() ||
-     * blackLine.getCurrentSide() == endLine.getSide().getNext().getConnectedSide())
-     * {
-     * JOptionPane.showMessageDialog(this, "BRAVO ! T'AS FINI LE NIVEAU",
-     * "Victoire", JOptionPane.INFORMATION_MESSAGE);
-     * }
-     * }
-     */
-
     private void updateBorders() {
-        // Ca c'est pour supprimer les anciennes bordures rouges
+        // Reset all borders
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 panels[i][j].setBorder(BorderFactory.createLineBorder(Color.BLACK));
             }
         }
 
-        // creation d'un stock temporaire afin d'affiche les blacklines simultanement
         Map<Form, int[]> redBordersByForm = new HashMap<>();
-      
-        for (BlackLine blackLine : blackLines) {  for (EndLine endline : endLines){
-            if((endline.getSide() == blackLine.getCurrentSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm()) 
-            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || (endline.getSide() == blackLine.getCurrentSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
-            || ()){
-                //checkVictory()
-            }
-
-
-
-
-
-
-        }
+        for (BlackLine blackLine : blackLines) {
             if (blackLine == null || blackLine.getCurrentSide() == null
                     || blackLine.getCurrentSide().getParentForm() == null) {
                 continue;
@@ -196,20 +142,13 @@ public class Grid extends JPanel {
             Form parentForm = blackLine.getCurrentSide().getParentForm();
             int sideIndex = parentForm.getSideIndex(blackLine.getCurrentSide());
 
-            // recupere les bordures rouges pour cette forme
-            int[] borders = redBordersByForm.getOrDefault(parentForm, new int[] { 0, 0, 0, 0 });
-            switch (sideIndex) {
-                case 0 -> borders[0] = 5;
-                case 1 -> borders[1] = 5;
-                case 2 -> borders[2] = 5;
-                case 3 -> borders[3] = 5;
-            }
+            int[] borders = redBordersByForm.getOrDefault(parentForm, new int[]{0, 0, 0, 0});
+            borders[sideIndex] = 5;
             redBordersByForm.put(parentForm, borders);
         }
 
         Map<Form, int[]> greenBordersByForm = new HashMap<>();
-
-        /*for (EndLine endline : endLines) {
+        for (EndLine endline : endLines) {
             if (endline == null || endline.getSide() == null
                     || endline.getSide().getParentForm() == null) {
                 continue;
@@ -218,18 +157,12 @@ public class Grid extends JPanel {
             Form parentForm = endline.getSide().getParentForm();
             int sideIndex = parentForm.getSideIndex(endline.getSide());
 
-            // recupere les bordures vertes pour cette forme
-            int[] borders = greenBordersByForm.getOrDefault(parentForm, new int[] { 0, 0, 0, 0 });
-            switch (sideIndex) {
-                case 0 -> borders[0] = 5;
-                case 1 -> borders[1] = 5;
-                case 2 -> borders[2] = 5;
-                case 3 -> borders[3] = 5;
-            }
+            int[] borders = greenBordersByForm.getOrDefault(parentForm, new int[]{0, 0, 0, 0});
+            borders[sideIndex] = 5;
             greenBordersByForm.put(parentForm, borders);
-        }*/
+        }
 
-        // partie de la bordure
+        // Apply red borders
         for (Map.Entry<Form, int[]> entry : redBordersByForm.entrySet()) {
             Form form = entry.getKey();
             int[] borders = entry.getValue();
@@ -244,5 +177,45 @@ public class Grid extends JPanel {
                 }
             }
         }
+
+        // Apply green borders (stacked with red)
+        for (Map.Entry<Form, int[]> entry : greenBordersByForm.entrySet()) {
+            Form form = entry.getKey();
+            int[] borders = entry.getValue();
+
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    if (forms[i][j] == form) {
+                        Border greenBorder = BorderFactory.createMatteBorder(
+                                borders[0], borders[3], borders[2], borders[1], Color.GREEN);
+                        Border existingBorder = panels[i][j].getBorder();
+                        panels[i][j].setBorder(BorderFactory.createCompoundBorder(existingBorder, greenBorder));
+                    }
+                }
+            }
+        }
+
+        // Check for victory
+    List<Boolean> checks = new ArrayList<>();
+
+    for (EndLine endLine : endLines) {
+        boolean matched = false;
+
+        for (BlackLine blackLine : blackLines) {
+            if (blackLine.getCurrentSide() == endLine.getSide()) {
+                matched = true;
+                break;
+            }
+        }
+
+        checks.add(matched);
+    }
+
+    if (!checks.contains(false)) {
+        JOptionPane.showMessageDialog(this,
+            "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",
+            "Victoire", JOptionPane.INFORMATION_MESSAGE);
+        }
+
     }
 }
