@@ -2,11 +2,15 @@ package view;
 
 import java.awt.*;
 import javax.swing.*;
+
+import controller.Controller;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ResourceBundle.Control;
 
 public class MenuView extends JFrame {
-
+    private Controller controller;
     private CardLayout cardLayout;
     private JPanel cardLayoutPanel, mainPanel, menuPanel, levelsPanel, gamePanel;
     GridBagConstraints gbc;
@@ -19,13 +23,14 @@ public class MenuView extends JFrame {
 
     private JLabel titre;
 
-    public MenuView(GridView grid) {
+    public MenuView(GridView grid, Controller controller) {
+        this.controller = controller;
         cardLayout = new CardLayout();
         cardLayoutPanel = new JPanel(); // Panel qui contiendra les boutons pour choisir quel panel sera affiché
         mainPanel = new JPanel(cardLayout);
         menuPanel = new JPanel(); // Menu de démarrage
         levelsPanel = new JPanel(); // Panel qui proposera les différents niveaux disponibles
-        gamePanel = grid; // Ecran de jeu initialisé dans GridView
+        this.gamePanel = grid; // Ecran de jeu initialisé dans GridView
 
         menuCard = new JButton("Menu"); // Acces vers menuPanel
         levelsCard = new JButton("Niveaux"); // Acces vers levelsPanel
@@ -99,6 +104,9 @@ public class MenuView extends JFrame {
 
         for (JButton btn : levelButtonList) {
             levelsPanel.add(btn);
+            btn.addActionListener(e -> {
+                    controller.levelClicked(btn);            
+                });
         }
     }
 
@@ -115,6 +123,10 @@ public class MenuView extends JFrame {
         button.setPreferredSize(new Dimension(120, 30));
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
         button.setBorderPainted(false);
+    }
+
+    public List<JButton> getLevelButtonList() {
+        return levelButtonList;
     }
 
     public JButton getMenuCard() {

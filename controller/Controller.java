@@ -2,6 +2,7 @@ package controller;
 import java.awt.*;
 import java.util.Map;
 import javax.swing.JButton;
+import javax.swing.JToolBar;
 
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class Controller {
         this.levelManager = new LevelManager(1,this);
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
-        this.menu = new MenuView(view);
+        this.menu = new MenuView(view, this);
         this.model = new GridModel(view.getRows(), view.getCols(), this);
 
         this.buttons = view.getButtons();
@@ -48,6 +49,12 @@ public class Controller {
         });   
     }
 
+    public void levelClicked(JButton button) { // Permet d'initier le niveau choisit
+        Object choosenLevel = button.getClientProperty("level");
+        levelManager.levelChoice((int) choosenLevel);
+        this.currentLevel = levelManager.getLevel(); // Actualise le niveau actuel
+    }
+
     public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
         int[] position = buttonPositions.get(button);
         model.onSquareClick(position[0], position[1]); 
@@ -59,9 +66,5 @@ public class Controller {
 
     public List<BlackLine> getBlackLines() {
         return currentLevel.getBlackLines();
-    }
-
-    public static void main(String[] args) {
-        new Controller();
     }
 }
