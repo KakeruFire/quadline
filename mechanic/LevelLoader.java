@@ -1,6 +1,6 @@
 package mechanic;
 
-import model.Level;
+import model.*;
 
 import java.io.*;
 import java.util.*;
@@ -38,12 +38,22 @@ public class LevelLoader {
                 String letter = lines.get(i).substring(2).trim();
                 String[] sideTypes = lines.get(i + 1).trim().split("\\s+"); //Lit la ligne décrivant les types de chaques sides (.trim() va retire les potentiels espaces au début et à la fin de ligne et .split("\\s+") coupe la ligne pour chaque espace(s) entre)
                 String[] blackLinePositions = lines.get(i + 2).trim().split("\\s+");
+                String reverseFlag = lines.get(i + 3).trim(); // récupère reverse ou normal
 
-                Square square = new Square(false);
+                boolean isReverse;
+                if (reverseFlag.equalsIgnoreCase("reverse")) {
+                    isReverse = true;
+                } else if (reverseFlag.equalsIgnoreCase("normal")) {
+                    isReverse = false;
+                } else {
+                    throw new IOException("Erreur de format : la ligne " + (i + 3) + " doit être 'reverse' ou 'normal'");
+                }
+
+                Square square = new Square(isReverse);
                 sideDefinitions.put(letter, sideTypes);
                 blackLineDefinitions.put(letter, blackLinePositions);
                 letterToSquare.put(letter, square);
-                i += 3;
+                i += 4;
             } else {
                 i++;
             }
