@@ -133,7 +133,26 @@ public class Grid extends JPanel {
         }
 
         Map<Form, int[]> redBordersByForm = new HashMap<>();
-        for (BlackLine blackLine : blackLines) {
+      
+        for (BlackLine blackLine : blackLines) {  for (EndLine endline : endLines){
+            /*if((endline.getSide() == blackLine.getCurrentSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm()) 
+            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide() == blackLine.getCurrentSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() && endline.getSide().getConnectedSide().getParentForm() == blackLine.getCurrentSide().getParentForm())
+            || ()){
+                //checkVictory()
+            }*/
+
+
+
+
+
+
+        }
             if (blackLine == null || blackLine.getCurrentSide() == null
                     || blackLine.getCurrentSide().getParentForm() == null) {
                 continue;
