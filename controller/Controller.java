@@ -24,7 +24,7 @@ public class Controller {
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);
-        this.model = new GridModel(view.getRows(), view.getCols(), this);
+        this.model = new GridModel(view.getRows(), view.getCols());
 
         this.buttons = view.getButtons();
         initController();
@@ -56,7 +56,9 @@ public class Controller {
 
     public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
         int[] position = buttonPositions.get(button);
-        model.onSquareClick(position[0], position[1]); 
+        if (model.onSquareClick(position[0], position[1])) {
+            view.updateBorders();
+        }
     }
 
     public GridView getView(){
