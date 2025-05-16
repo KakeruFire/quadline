@@ -7,36 +7,31 @@ public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
     private BlackLine blackLine;
-    private GridView view;
-    private Controller controller;
 
-    public GridModel(int rows, int cols, Controller controller) {
+    public GridModel(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
         this.forms = new Form[rows][cols];
-        this.controller = controller;
-        view = controller.getView();
     }
 
-    public void onSquareClick(int x, int y) {
+    public boolean onSquareClick(int x, int y) {
         if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
-            return;
+            return false;
         }
 
         Side currentSide = blackLine.getCurrentSide();
         Form currentForm = currentSide.getParentForm();
 
-        if (forms[x][y] == currentForm) {   // Partie qui gere quand la blackline est sur le carré que as cliquer autour du carre
+        if (forms[x][y] == currentForm) {   // Partie qui gere quand la blackline est sur le carré que as cliquer autour du carre à mettre dans le controller
+
             blackLine.moveToNext();
-            view.updateBorders();
-            return;
+            return true;
         }
 
 
     // Ajouter un indicateur pour savoir si la BlackLine a été déplacée pour éviter la superposition d'action 
 
     ////////////////////////////////////////////////// TODO: Code à Simplifier plus tard avec des fonction lisible si vous avez du temps /////////////////////////////////////////////////////////
-    boolean moved = false;
 
     // Vérification côté superieur du carré de la blackline
     if (x > 0 && forms[x - 1][y] != null && forms[x - 1][y].getSideByIndex(1) != null) {
@@ -58,15 +53,8 @@ public class GridModel {
                  blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
                 }
             }
-            moved = true;  
+            return true;
         }
-    }
-
-    //
-    
-    if (moved) {
-        view.updateBorders();
-        return;
     }
 
     // Vérification côté inférieur du carré de la blackline
@@ -89,13 +77,8 @@ public class GridModel {
                  blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
                 }
             }
-            moved = true;  
+            return true;
         }
-    }
-
-    if (moved) {
-        view.updateBorders();
-        return;
     }
 
     // Vérification côté gauche
@@ -118,13 +101,8 @@ public class GridModel {
                  blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
                 }
             }
-            moved = true;  
+            return true;
         }
-    }
-
-    if (moved) {
-        view.updateBorders();
-        return;
     }
 
     // Vérification côté droit
@@ -147,11 +125,10 @@ public class GridModel {
                  blackLine.moveTo(currentSide.getNext().getNext().getNext().getConnectedSide());
                 }
             }
-            moved = true;  
+            return true; 
         }
     }
-        view.updateBorders();
-
+        return true;
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////(marche avec le sens horaire)
     }
