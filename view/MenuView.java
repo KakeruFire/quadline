@@ -148,4 +148,12 @@ public class MenuView extends JFrame {
     public JPanel getMainPanel() {
         return mainPanel;
     }
+
+    public void setGamePanel(GridView newGridView) {
+        mainPanel.remove(gamePanel);
+        gamePanel = newGridView;
+        mainPanel.add(gamePanel, "Jeu");
+        revalidate();
+        repaint();
+    }
 }

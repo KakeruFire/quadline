@@ -50,8 +50,17 @@ public class Controller {
 
     public void levelClicked(JButton button) { // Permet d'initier le niveau choisit
         Object choosenLevel = button.getClientProperty("level");
-        levelManager.levelChoice((int) choosenLevel);
+        int levelIndex = (int) choosenLevel;
+
+        this.levelManager.loadLevel(levelIndex);
+        //levelManager.levelChoice((int) choosenLevel);
         this.currentLevel = levelManager.getLevel(); // Actualise le niveau actuel
+        this.view = levelManager.getGrid();
+        this.model = new GridModel(view.getRows(), view.getCols());
+
+        this.buttons = view.getButtons();
+        menu.setGamePanel(view);
+        menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
     }
 
     public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
@@ -67,5 +76,9 @@ public class Controller {
 
     public List<BlackLine> getBlackLines() {
         return currentLevel.getBlackLines();
+    }
+
+    public void setCurrentLevel(Level currentLevel) {
+        this.currentLevel = currentLevel;
     }
 }

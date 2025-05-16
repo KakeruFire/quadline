@@ -10,7 +10,7 @@ import model.*;
 import view.GridView;
 
 public class LevelManager {
-    private Map<List<Integer>, Square> squareMap = new HashMap<>();
+    private Map<List<Integer>, Square> squareMap;
 
     private GridView grid;
     private Level level;
@@ -18,7 +18,29 @@ public class LevelManager {
 
     LevelManager(int levelIndex, Controller controller) {
         this.controller = controller;
-        level = new Level();
+        loadLevel(levelIndex);
+    }
+
+    void levelChoice(int levelIndex) { // permet de choisir quelle grid sera générée en fonction du choix du niveau
+        switch (levelIndex) {
+            case 1:
+                this.grid = new GridView(7, 10, controller);
+                Square squareB = squareMap.get(List.of(1, 1)); // carré où sera placé la blackline
+                BlackLine blackLine = new BlackLine(squareB.getSideByIndex(2)); // création de la blackline sur le carré
+                System.out.println("Cette partie du code est atteinte");
+                level.addBlackLine(blackLine);
+                break;
+            //case 2 etc...
+            default:
+                break;
+        }
+    }
+
+    public void loadLevel(int levelIndex) {
+        squareMap = new HashMap<>();
+
+        this.level = new Level(7, 10);
+        this.controller.setCurrentLevel(level);
 
         for (int x = 1; x <= 4; x++) {
             for (int y = 1; y <= 4; y++) {
@@ -27,6 +49,8 @@ public class LevelManager {
         }
 
         levelChoice(levelIndex);
+
+        this.grid = new GridView(7, 10, controller);
 
         JButton[][] buttonsTab = grid.getButtons();
         Form[][] formsTab = grid.getForms();
@@ -39,20 +63,6 @@ public class LevelManager {
         });
     }
 
-    void levelChoice(int levelIndex) { // permet de choisir quelle grid sera générée en fonction du choix du niveau
-        switch (levelIndex) {
-            case 1:
-                this.grid = new GridView(7, 10, controller);
-                Square squareB = squareMap.get(List.of(1, 1)); // carré où sera placé la blackline
-                BlackLine blackLine = new BlackLine(squareB.getSideByIndex(2)); // création de la blackline sur le carré
-                System.out.println("Cette partie du code est atteinte");
-                level.addBlackLine(blackLine);
-                break;
-            default:
-                break;
-        }
-    }
-
     public GridView getGrid() {
         return grid;
     }
@@ -60,5 +70,4 @@ public class LevelManager {
     public Level getLevel() {
         return level;
     }
-
 }
