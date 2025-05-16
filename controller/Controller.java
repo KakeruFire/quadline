@@ -65,7 +65,7 @@ public class Controller {
 
     public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
         int[] position = buttonPositions.get(button);
-        if (model.onSquareClick(position[0], position[1])) {
+        if (model.onSquareClick(position[0], position[1])) { // Met à jour la vue si les conditions dans onSquareClick sont respectés
             view.updateBorders();
         }
     }

@@ -1,8 +1,5 @@
 package model;
 
-import view.*;
-import controller.*;
-
 public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
@@ -128,7 +125,7 @@ public class GridModel {
             return true; 
         }
     }
-        return true;
+        return false;
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////(marche avec le sens horaire)
     }
