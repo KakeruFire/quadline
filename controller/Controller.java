@@ -2,6 +2,7 @@ package controller;
 import java.awt.*;
 import java.util.Map;
 import javax.swing.JButton;
+
 import java.util.List;
 
 import model.*;
@@ -19,11 +20,11 @@ public class Controller {
 
     public Controller(){
         
-        this.levelManager = new LevelManager(this);
-        currentLevel = levelManager.getLevel();
+        this.levelManager = new LevelManager(1,this);
+        this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
-        this.menu = new MenuView(view);
-        this.model = new GridModel(view.getRows(), view.getCols(), this);
+        this.menu = new MenuView(view, this);
+        this.model = new GridModel(view.getRows(), view.getCols());
 
         this.buttons = view.getButtons();
         initController();
@@ -32,24 +33,32 @@ public class Controller {
     }
 
     private void initController() {
-        menu.getMenuButton().addActionListener(e -> {
+        menu.getMenuCard().addActionListener(e -> {
                 menu.getCardLayout().show(menu.getMainPanel(),"Menu");
         });
 
-        menu.getLevelsButton().addActionListener(e -> {
+        menu.getLevelsCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(),"Niveaux");
-            menu.getMenuButton().setBackground(new Color(237,27,120));
-            menu.getLevelsButton().setBackground(new Color(237,27,120));
+            menu.getMenuCard().setBackground(new Color(237,27,120));
+            menu.getLevelsCard().setBackground(new Color(237,27,120));
         });
 
-        menu.getGameButton().addActionListener(e -> {
+        menu.getGameCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
-        });
+        });   
+    }
+
+    public void levelClicked(JButton button) { // Permet d'initier le niveau choisit
+        Object choosenLevel = button.getClientProperty("level");
+        levelManager.levelChoice((int) choosenLevel);
+        this.currentLevel = levelManager.getLevel(); // Actualise le niveau actuel
     }
 
     public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
         int[] position = buttonPositions.get(button);
-        model.onSquareClick(position[0], position[1]); 
+        if (model.onSquareClick(position[0], position[1])) {
+            view.updateBorders();
+        }
     }
 
     public GridView getView(){
@@ -58,9 +67,5 @@ public class Controller {
 
     public List<BlackLine> getBlackLines() {
         return currentLevel.getBlackLines();
-    }
-    
-    public static void main(String[] args) {
-        new Controller();
     }
 }
