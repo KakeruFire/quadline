@@ -21,6 +21,7 @@ public class GridView extends JPanel {
     private static final int CELL_SIZE = 50;
     private final Map<JPanel, int[]> panelPositions = new HashMap<>();
     private Controller controller;
+    private boolean hasStarted = false;
 
     /**
      * Construit une nouvelle grille de taille spécifiée.
@@ -98,7 +99,7 @@ public class GridView extends JPanel {
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
-        updateBorders();
+        //updateBorders();
     }
 
     /**
@@ -222,11 +223,10 @@ public class GridView extends JPanel {
                     break;
                 }
             }
-
             checks.add(matched);
         }
 
-        if (!checks.contains(false)) {
+        if (hasStarted && !checks.contains(false)) {
             JOptionPane.showMessageDialog(this,
                     "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",
                     "Victoire", JOptionPane.INFORMATION_MESSAGE);
@@ -258,5 +258,11 @@ public class GridView extends JPanel {
         return cols;
     }
 
-    
+    public boolean isHasStarted() {
+        return hasStarted;
+    }
+
+    public void setHasStarted(boolean hasStarted) {
+        this.hasStarted = hasStarted;
+    }
 }

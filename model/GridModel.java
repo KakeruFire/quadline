@@ -13,12 +13,12 @@ public class GridModel {
     private Controller controller;
     private List<BlackLine> blackLines;
 
-    public GridModel(int rows, int cols) {
+    public GridModel(int rows, int cols, Controller controller, GridView view) {
         this.rows = rows;
         this.cols = cols;
         this.forms = new Form[rows][cols];
-        this.controller = new Controller();
-        this.view = new GridView(rows, cols, controller);
+        this.controller = controller;
+        this.view = view;
     }
 
     /**
@@ -45,6 +45,7 @@ public class GridModel {
                     tryMoveToAdjacentSide(x, y + 1, 3, currentSide, blackLine);
 
             if (moved) {
+                view.setHasStarted(true);
                 view.updateBorders();
                 return true;
             }
