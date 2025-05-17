@@ -65,12 +65,12 @@ public class Controller {
         menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
     }
 
-    /*public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
+    public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
         int[] position = buttonPositions.get(button);
         if (model.onSquareClick(position[0], position[1])) {
             view.updateBorders();
         }
-    }*/
+    }
 
     public GridView getView(){
         return view;
@@ -90,5 +90,9 @@ public class Controller {
 
     public Level getCurrentLevel() {
         return currentLevel;
+    }
+
+    public GridModel getModel() {
+        return model;
     }
 }

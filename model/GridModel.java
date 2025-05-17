@@ -24,10 +24,10 @@ public class GridModel {
     /**
      * Gère le clic sur une cellule de la grille.
      */
-    public void onSquareClick(int x, int y) {
+    public boolean onSquareClick(int x, int y) {
         for (BlackLine blackLine : blackLines) {
             if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
-                return;
+                return false;
             }
 
             Side currentSide = blackLine.getCurrentSide();
@@ -36,6 +36,7 @@ public class GridModel {
             if (forms[x][y] == currentForm) {
                 blackLine.moveToNext();
                 view.updateBorders();
+                return true;
             }
 
             boolean moved = tryMoveToAdjacentSide(x + 1, y, 0, currentSide, blackLine) ||
@@ -45,8 +46,10 @@ public class GridModel {
 
             if (moved) {
                 view.updateBorders();
+                return true;
             }
         }
+        return false;
     }
 
     /**

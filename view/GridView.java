@@ -56,7 +56,7 @@ public class GridView extends JPanel {
                     @Override
                     public void mouseClicked(MouseEvent e) {
                         int[] position = panelPositions.get(panel);
-                        onSquareClick(position[0], position[1]);
+                        controller.getModel().onSquareClick(position[0], position[1]); // ? Est-ce que j'ai pas fait une bourde
                     }
                 });
 
@@ -99,7 +99,6 @@ public class GridView extends JPanel {
         });
 
         updateBorders();
-    }
     }
 
     /**
@@ -258,4 +257,6 @@ public class GridView extends JPanel {
     public int getCols() {
         return cols;
     }
+
+    
 }

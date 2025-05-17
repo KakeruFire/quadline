@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import javax.swing.JButton;
+import javax.swing.JPanel;
 
 import model.*;
 import view.GridView;
@@ -52,13 +53,13 @@ public class LevelManager {
 
         this.grid = new GridView(7, 10, controller);
 
-        JButton[][] buttonsTab = grid.getButtons();
+        JPanel[][] panelsTab = grid.getPanels();
         Form[][] formsTab = grid.getForms();
 
         // Là ça rend visible les boutons aux positions de la liste avant
         squareMap.forEach((pos, square) -> {
             level.addSquare(pos.get(0), pos.get(1), square);
-            buttonsTab[pos.get(0)][pos.get(1)].setVisible(true);
+            panelsTab[pos.get(0)][pos.get(1)].setVisible(true);
             formsTab[pos.get(0)][pos.get(1)] = square;
         });
     }
