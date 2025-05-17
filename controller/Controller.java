@@ -2,12 +2,14 @@ package controller;
 import java.awt.*;
 import java.util.Map;
 import javax.swing.JButton;
+import javax.swing.JPanel;
 
 import java.util.List;
 
 import model.*;
 import view.GridView;
 import view.MenuView;
+
 
 public class Controller {
     private MenuView menu;
@@ -16,7 +18,7 @@ public class Controller {
     private LevelManager levelManager;
     private Level currentLevel;
     
-    JButton[][] buttons;
+    JPanel[][] panels;
 
     public Controller(){
         
@@ -26,7 +28,7 @@ public class Controller {
         this.menu = new MenuView(view, this);
         this.model = new GridModel(view.getRows(), view.getCols());
 
-        this.buttons = view.getButtons();
+        this.panels = view.getPanels();
         initController();
 
         menu.setVisible(true);
@@ -58,7 +60,7 @@ public class Controller {
         this.view = levelManager.getGrid();
         this.model = new GridModel(view.getRows(), view.getCols());
 
-        this.buttons = view.getButtons();
+        this.panels = view.getPanels();
         menu.setGamePanel(view);
         menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
     }
@@ -78,7 +80,19 @@ public class Controller {
         return currentLevel.getBlackLines();
     }
 
+    public List<EndLine> getEndLines() {
+        return currentLevel.getEndLines();
+    }
+
     public void setCurrentLevel(Level currentLevel) {
         this.currentLevel = currentLevel;
+    }
+
+    public Level getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public GridModel getModel() {
+        return model;
     }
 }
