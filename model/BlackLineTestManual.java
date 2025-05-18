@@ -2,7 +2,7 @@ package model;
 
 public class BlackLineTestManual {
     public static void main(String[] args) {
-        Level level = new Level(); // Crée un niveau 5x5
+        Level level = new Level(5, 5); // Crée un niveau 5x5
 
         // Création des Squares
         PushSquare pushSquare = new PushSquare(false, Direction.LEFT); // Square qui pousse à gauche

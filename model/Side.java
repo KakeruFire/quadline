@@ -6,6 +6,7 @@ public class Side {
     private SideType type;   // NORMAL ou TELEPORTER ou GOAL
     private Side connectedSide; // Lien vers un autre côté (pour connexion ou téléportation)
     private BlackLine blackLine; // la BlackLine présente sur ce côté, s'il y en a une
+    private EndLine endLine; // La EndLine présente sur ce côté, s'il y en a une
     private final Form parentForm; // ref à la forme propriétaire
 
     public Side(int label, Form parentForm) {
@@ -15,6 +16,7 @@ public class Side {
         this.connectedSide = null;
         this.blackLine = null;
         this.next = null;
+        this.endLine = null;
     }
 
     // Accesseurs
@@ -27,5 +29,7 @@ public class Side {
     public void setConnectedSide(Side connectedSide) { this.connectedSide = connectedSide; }
     public BlackLine getBlackLine() { return blackLine; }
     public void setBlackLine(BlackLine blackLine) { this.blackLine = blackLine; }
+    public EndLine getEndLine() { return endLine; }
+    public void setEndLine(EndLine endLine) { this.endLine = endLine; }
     public Form getParentForm() { return parentForm; }
 }

@@ -7,11 +7,14 @@ public class Level {
     private int rows, cols;
     private final Square[][] grid;
     private final List<BlackLine> blackLines; // liste de blackLine dans le niveau
+    private final List<EndLine> endLines; // liste de endLine dans le niveau
 
-    public Level() {
+    public Level(int rows, int cols) {
+        this.rows = rows;
+        this.cols = cols;
         this.grid = new Square[rows][cols];
         this.blackLines = new ArrayList<>();
-        this.blackLines.add(new BlackLine(null));
+        this.endLines = new ArrayList<>();
     }
 
     // ajoute une blackLine au niveau
@@ -22,9 +25,21 @@ public class Level {
         }
     }
 
+    // ajoute une endLine au niveau (Merci Willy)
+    public void addEndLine(EndLine endLine) {
+        if (endLine != null) {
+            endLines.add(endLine);
+        }
+    }
+
     // getter liste blackLine
     public List<BlackLine> getBlackLines() {
         return blackLines;
+    }
+
+    // Getter de la liste EndLines
+    public List<EndLine> getEndLines() {
+        return endLines;
     }
 
     public void addSquare(int row, int col, Square square) {
@@ -89,6 +104,6 @@ public class Level {
     }
 
     public int getCols() {
-        return rows;
+        return cols;
     }
 }
