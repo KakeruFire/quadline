@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 public class BlackLine {
     private Side currentSide;

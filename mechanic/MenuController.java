@@ -1,6 +1,8 @@
 package mechanic;
 import java.awt.*;
 
+import view.MenuView;
+
 public class MenuController {
     private MenuView menu;
 

@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 import java.util.List;
 

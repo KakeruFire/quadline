@@ -1,6 +1,8 @@
-package mechanic;
+package view;
 import java.awt.*;
 import javax.swing.*;
+
+import mechanic.Grid;
 public class MenuView extends JFrame {
 
     private CardLayout cardLayout;

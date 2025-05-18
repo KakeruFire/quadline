@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 class GoalSide extends Side {
     public GoalSide(int label, Form parentForm) {

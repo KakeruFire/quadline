@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 class TeleporterSide extends Side {
     public TeleporterSide(int label, Form parentForm) {

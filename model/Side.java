@@ -1,4 +1,4 @@
-package mechanic;
+package model;
 
 public class Side {
     private final int label;

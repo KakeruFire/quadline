@@ -7,6 +7,13 @@ import java.util.List;
 import java.util.Map;
 import javax.swing.*;
 
+import model.BlackLine;
+import model.EndLine;
+import model.Form;
+import model.Level;
+import model.Side;
+import model.Square;
+
 public class Grid extends JPanel {
     private final int rows;
     private final int cols;
