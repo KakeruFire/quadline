@@ -19,6 +19,7 @@ public class GridModel {
         this.forms = new Form[rows][cols];
         this.controller = controller;
         this.view = view;
+        this.blackLines = controller.getBlackLines();
     }
 
     /**
