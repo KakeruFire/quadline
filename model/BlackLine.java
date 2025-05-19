@@ -15,14 +15,9 @@ public class BlackLine {
         if (newSide != null) {
             this.currentSide = newSide;
             newSide.setBlackLine(this); // Place la BlackLine sur le nouveau côté
+            newSide.onBlackLineEnter(this);
         } else {
             this.currentSide = null; // Si newSide est null, la BlackLine n'est plus sur aucun côté
-        }
-    }
-
-    public void handleTeleport() {
-        if (currentSide.getType() == SideType.TELEPORTER && currentSide.getConnectedSide() != null) {
-            moveTo(currentSide.getConnectedSide().getNext());
         }
     }
 
@@ -39,7 +34,11 @@ public class BlackLine {
         else{ System.out.println ("Pas de side connecté");}
     }
 
-    public java.util.List<Side> getPossibleNextSides() {
+    public Side getCurrentSide() {
+        return currentSide;
+    }
+
+    /*public java.util.List<Side> getPossibleNextSides() {
         java.util.List<Side> nextSides = new java.util.ArrayList<>();
         if (currentSide != null) {
             nextSides.add(currentSide.getNext());
@@ -49,9 +48,5 @@ public class BlackLine {
             }
         }
         return nextSides;
-    }
-
-    public Side getCurrentSide() {
-        return currentSide;
-    }
+    }*/
 }
