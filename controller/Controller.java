@@ -1,15 +1,13 @@
 package controller;
 import java.awt.*;
+import java.util.List;
 import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-
-import java.util.List;
-
 import model.*;
 import view.GridView;
 import view.MenuView;
-
+import ressources.Sound.*;;
 
 public class Controller {
     private MenuView menu;
@@ -30,7 +28,13 @@ public class Controller {
 
         this.panels = view.getPanels();
         initController();
-
+        //son
+        String folder = "ressources/Sound/res/";
+        Sound sound1 = new Sound(folder + "backtheme");
+        Sound sound2 = new Sound(folder + "level_entry");
+        sound2.setNext(sound1);
+        sound1.setNext(sound2);
+	    sound2.play();
         menu.setVisible(true);
     }
 
