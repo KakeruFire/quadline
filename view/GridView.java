@@ -38,12 +38,10 @@ public class GridView extends JPanel {
 
         setDoubleBuffered(true);
         setLayout(new GridLayout(rows, cols));
-        initializeButtons();
-
-        updateBorders(); // Raffraichit la page
+        initializePanels();
     }
 
-    public void initializeButtons() {
+    public void initializePanels() {
 
         // Créé le tableau de Squares inital (càd y compris les Squares
         // non-actionnables/visibles)
@@ -58,9 +56,8 @@ public class GridView extends JPanel {
                 panel.addMouseListener(new MouseAdapter() {
                     @Override
                     public void mouseClicked(MouseEvent e) {
-                        int[] position = panelPositions.get(panel);
-                        controller.getModel().onSquareClick(position[0], position[1]); // ? Est-ce que j'ai pas fait une bourde
                         System.out.println("Panel clicked at: " + position[0] + ", " + position[1]);
+                        controller.initPanel(panelPositions, panel); // ? Est-ce que j'ai pas fait une bourde
                     }
                 });
 
