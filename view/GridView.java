@@ -41,7 +41,7 @@ public class GridView extends JPanel {
         initializeButtons();
     }
 
-    public void initializeButtons() {
+    public void initializePanels() {
 
         // Créé le tableau de Squares inital (càd y compris les Squares
         // non-actionnables/visibles)
@@ -57,7 +57,7 @@ public class GridView extends JPanel {
                     @Override
                     public void mouseClicked(MouseEvent e) {
                         int[] position = panelPositions.get(panel);
-                        controller.getModel().onSquareClick(position[0], position[1]); // ? Est-ce que j'ai pas fait une bourde
+                        controller.initButtons(position[0], position[1]); // ? Est-ce que j'ai pas fait une bourde
                     }
                 });
 
