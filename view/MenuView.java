@@ -2,9 +2,7 @@ package view;
 
 import java.awt.*;
 import javax.swing.*;
-
 import controller.Controller;
-
 import java.util.ArrayList;
 import java.util.List;
 

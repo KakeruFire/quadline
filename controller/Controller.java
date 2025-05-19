@@ -1,6 +1,5 @@
 package controller;
 import java.awt.*;
-import java.io.IOException;
 import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -21,16 +20,19 @@ public class Controller {
     
     JPanel[][] panels;
 
-    public Controller() {
-        this.levelManager = new LevelManager(1, this);
+    public Controller(){
+        
+        this.levelManager = new LevelManager(1,this);
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);
-        this.model = new GridModel(view.getRows(), view.getCols());
+        this.model = new GridModel(view.getRows(), view.getCols(), this, view);
+
         this.panels = view.getPanels();
         initController();
+
         menu.setVisible(true);
-}
+    }
 
     private void initController() {
         menu.getMenuCard().addActionListener(e -> {
@@ -56,30 +58,17 @@ public class Controller {
         //levelManager.levelChoice((int) choosenLevel);
         this.currentLevel = levelManager.getLevel(); // Actualise le niveau actuel
         this.view = levelManager.getGrid();
-        this.model = new GridModel(view.getRows(), view.getCols());
+        this.model = new GridModel(view.getRows(), view.getCols(), this, view);
 
         this.panels = view.getPanels();
         menu.setGamePanel(view);
         menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
     }
 
-    public void initPanel(Map<JPanel, int[]> panelPositions, JPanel panel) {
-        int[] position = panelPositions.get(panel);
-        for (BlackLine blackLine : currentLevel.getBlackLines()) {
-            switch (model.onSquareClick(position[0], position[1], blackLine)) { // Met à jour la vue si les conditions dans onSquareClick sont respectés
-                case 0:
-                    break;
-                case 1: 
-                    blackLine.moveToNext();
-                    view.updateBorders();
-                    break;
-                case 2:
-                    view.setHasStarted(true);
-                    view.updateBorders();
-                    break;
-                default: break;
-                
-        }
+    public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
+        int[] position = buttonPositions.get(button);
+        if (model.onSquareClick(position[0], position[1])) {
+            view.updateBorders();
         }
     }
 
