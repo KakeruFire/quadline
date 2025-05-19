@@ -2,41 +2,31 @@ package model;
 
 import view.*;
 
-import java.util.List;
-
 import controller.*;
 
 public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
-    private GridView view;
-    private Controller controller;
-    private List<BlackLine> blackLines;
 
-    public GridModel(int rows, int cols) {
+    public GridModel(int rows, int cols, Controller controller, GridView view) {
         this.rows = rows;
         this.cols = cols;
         this.forms = new Form[rows][cols];
-        this.controller = new Controller();
-        this.view = new GridView(rows, cols, controller);
     }
 
     /**
      * Gère le clic sur une cellule de la grille.
      */
-    public boolean onSquareClick(int x, int y) {
-        for (BlackLine blackLine : blackLines) {
+    public int onSquareClick(int x, int y, BlackLine blackLine) {
             if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
-                return false;
+                return 0;
             }
 
             Side currentSide = blackLine.getCurrentSide();
             Form currentForm = currentSide.getParentForm();
 
             if (forms[x][y] == currentForm) {
-                blackLine.moveToNext();
-                view.updateBorders();
-                return true;
+                return 1;
             }
 
             boolean moved = tryMoveToAdjacentSide(x + 1, y, 0, currentSide, blackLine) ||
@@ -45,11 +35,9 @@ public class GridModel {
                     tryMoveToAdjacentSide(x, y + 1, 3, currentSide, blackLine);
 
             if (moved) {
-                view.updateBorders();
-                return true;
+                return 2;
             }
-        }
-        return false;
+            return 0;
     }
 
     /**
