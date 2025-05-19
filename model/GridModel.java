@@ -28,13 +28,19 @@ public class GridModel {
     public boolean onSquareClick(int x, int y) {
         for (BlackLine blackLine : blackLines) {
             if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
+                System.out.println("Erreur Start OnSquareClick");
                 return false;
             }
 
             Side currentSide = blackLine.getCurrentSide();
             Form currentForm = currentSide.getParentForm();
 
+            if (currentSide == null){
+                System.out.println("Currentside est nul");
+            }
+
             if (forms[x][y] == currentForm) {
+                System.out.println("Clicked: (" + x + ", " + y + ") - Form: " + forms[x][y]);
                 blackLine.moveToNext();
                 view.updateBorders();
                 return true;
@@ -51,6 +57,7 @@ public class GridModel {
                 return true;
             }
         }
+        System.out.println("Erreur fin OnSquareClick");
         return false;
     }
 
@@ -71,9 +78,11 @@ public class GridModel {
             if (adjacentSide != null && adjacentSide.getBlackLine() != null &&
                     adjacentSide.getBlackLine().getCurrentSide() == currentSide) {
                 blackLine.moveTo(currentSide.getConnectedSide().getNext());
+                System.out.println("Déplacement réalisé");
                 return true;
             }
         }
+        System.out.println("Erreur déplacement tryMoveToAdjacentSide");
         return false;
     }
 }

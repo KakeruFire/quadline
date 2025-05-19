@@ -60,6 +60,7 @@ public class GridView extends JPanel {
                     public void mouseClicked(MouseEvent e) {
                         int[] position = panelPositions.get(panel);
                         controller.getModel().onSquareClick(position[0], position[1]); // ? Est-ce que j'ai pas fait une bourde
+                        System.out.println("Panel clicked at: " + position[0] + ", " + position[1]);
                     }
                 });
 
