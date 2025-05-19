@@ -1,0 +1,28 @@
+0   C   0
+A   B   D
+0   E   0
+
+# A
+normal normal normal normal
+black none none none
+normal
+
+# B
+normal normal normal normal
+none none none none
+reverse
+
+# C
+normal normal normal normal
+none none none none
+normal
+
+# D
+normal normal normal normal
+none none none none
+normal
+
+# E
+normal normal normal normal
+none none none none
+reverse

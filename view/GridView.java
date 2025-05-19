@@ -56,7 +56,6 @@ public class GridView extends JPanel {
                 panel.addMouseListener(new MouseAdapter() {
                     @Override
                     public void mouseClicked(MouseEvent e) {
-                        System.out.println("Panel clicked at: " + position[0] + ", " + position[1]);
                         controller.initPanel(panelPositions, panel); // ? Est-ce que j'ai pas fait une bourde
                     }
                 });
@@ -66,40 +65,7 @@ public class GridView extends JPanel {
                 add(panel);
             }
         }
-        updateBorders(); // Raffraichie la page
-
-        Map<List<Integer>, Square> squareMap = new HashMap<>();
-        for (int x = 1; x <= 4; x++) {
-            for (int y = 1; y <= 4; y++) {
-                squareMap.put(List.of(x, y), new Square(false));
-            }
-        }
-
-        // EndLine
-        Square squareE = squareMap.get(List.of(2, 3));
-        EndLine el1 = new EndLine(squareE.getSideByIndex(1));
-        controller.getCurrentLevel().addEndLine(el1);
-        controller.getEndLines().add(el1);
-        Square squareE1 = squareMap.get(List.of(2, 3));
-        EndLine el2 = new EndLine(squareE1.getSideByIndex(0));
-        controller.getCurrentLevel().addEndLine(el2);
-        controller.getEndLines().add(el2);
-
-        // BlackLines
-        BlackLine bl1 = new BlackLine(squareMap.get(List.of(2, 2)).getSideByIndex(2));
-        BlackLine bl2 = new BlackLine(squareMap.get(List.of(3, 2)).getSideByIndex(3));
-        controller.getCurrentLevel().addBlackLine(bl1);
-        controller.getCurrentLevel().addBlackLine(bl2);
-        controller.getBlackLines().add(bl1);
-        controller.getBlackLines().add(bl2);
-
-        squareMap.forEach((pos, square) -> {
-            controller.getCurrentLevel().addSquare(pos.get(0), pos.get(1), square);
-            panels[pos.get(0)][pos.get(1)].setVisible(true);
-            forms[pos.get(0)][pos.get(1)] = square;
-        });
-
-        //updateBorders();
+        updateBorders(); // Rafraichie la page
     }
 
     /**

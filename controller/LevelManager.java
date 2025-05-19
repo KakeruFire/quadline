@@ -42,8 +42,8 @@ public class LevelManager {
         this.level = new Level(7, 10);
         this.controller.setCurrentLevel(level);
 
-        for (int x = 1; x <= 4; x++) {
-            for (int y = 1; y <= 4; y++) {
+        for (int x = 0; x <= 4; x++) {
+            for (int y = 0; y <= 4; y++) {
                 squareMap.put(List.of(x, y), new Square(false));
             }
         }

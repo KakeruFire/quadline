@@ -65,15 +65,7 @@ public abstract class Form {
         }
     }
 
-    public void changeSideToGoal(int sideIndex) {
-        if (sideIndex >= 0 && sideIndex < sideList.size()) {
-            replaceSide(sideIndex, new GoalSide(sideIndex, this));
-        } else {
-            throw new IllegalArgumentException("L'index de côté est incorrect : " + sideIndex);
-        }
-    }
-
-    private void replaceSide(int index, Side newSide) {
+    protected void replaceSide(int index, Side newSide) {
         Side oldSide = sideList.get(index);
         newSide.setNext(oldSide.getNext());
         newSide.setConnectedSide(oldSide.getConnectedSide());

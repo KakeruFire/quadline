@@ -1,6 +1,4 @@
-package mechanic;
-
-import model.*;
+package model;
 
 import java.io.*;
 import java.util.*;
@@ -82,7 +80,8 @@ public class LevelLoader {
             for (int j = 0; j < 4; j++) {
                 String type = sides[j];
                 if (type.equalsIgnoreCase("goal")) {
-                    square.changeSideToGoal(j);
+                    EndLine endLine = new EndLine(square.getSideList().get(j));
+                    level.addEndLine(endLine);
                 } else if (type.equalsIgnoreCase("teleporter")) {
                     TeleporterSide tp = new TeleporterSide(j, square);
                     square.replaceSide(j, tp);
