@@ -5,9 +5,9 @@ import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import model.*;
+import ressources.Sound.*;
 import view.GridView;
-import view.MenuView;
-import ressources.Sound.*;;
+import view.MenuView;;
 
 
 public class Controller {
@@ -16,7 +16,7 @@ public class Controller {
     private GridModel model;
     private LevelManager levelManager;
     private Level currentLevel;
-    
+    private String folder = "ressources\\Sound\\res\\";
     JPanel[][] panels;
 
     public Controller(){
@@ -26,7 +26,6 @@ public class Controller {
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);
         this.model = new GridModel(view.getRows(), view.getCols());
-
         this.panels = view.getPanels();
         initController();
         initSound();
@@ -35,28 +34,36 @@ public class Controller {
 
     private void initController() {
         menu.getMenuCard().addActionListener(e -> {
-                menu.getCardLayout().show(menu.getMainPanel(),"Menu");
+            menu.getCardLayout().show(menu.getMainPanel(),"Menu");
+            Sound sound0 =new Sound(folder + "level_entry.wav");
+            sound0.play();
         });
 
         menu.getLevelsCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(),"Niveaux");
             menu.getMenuCard().setBackground(new Color(237,27,120));
             menu.getLevelsCard().setBackground(new Color(237,27,120));
+            Sound sound0 =new Sound(folder + "level_entry.wav");
+            sound0.play();
         });
 
         menu.getGameCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
+            Sound sound0 =new Sound(folder + "level_entry.wav");
+            sound0.play();
         });   
     }
 
     public void initSound(){
-        String folder = "ressources\\Sound\\res\\";
         Sound sound1 = new Sound(folder + "backtheme.wav");
-        Sound sound2 = new Sound(folder + "level_entry.wav");
+        Sound sound2 = new Sound(folder + "back1.wav");
+        Sound sound3 = new Sound(folder + "back2.wav");
         sound2.setNext(sound1);
-        sound1.setNext(sound2);
+        sound1.setNext(sound3);
+        sound3.setNext(sound2);
 	    sound2.play();
     }
+
 
     public void levelClicked(JButton button) { // Permet d'initier le niveau choisit
         Object choosenLevel = button.getClientProperty("level");
