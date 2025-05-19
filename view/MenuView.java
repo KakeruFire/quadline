@@ -104,8 +104,8 @@ public class MenuView extends JFrame {
         for (JButton btn : levelButtonList) {
             levelsPanel.add(btn);
             btn.addActionListener(e -> {
-                    controller.levelClicked(btn);            
-                });
+                controller.levelClicked(btn);
+            });
         }
     }
 

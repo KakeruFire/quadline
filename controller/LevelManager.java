@@ -30,7 +30,7 @@ public class LevelManager {
                 System.out.println("Cette partie du code est atteinte");
                 level.addBlackLine(blackLine);
                 break;
-            //case 2 etc...
+            // case 2 etc...
             default:
                 break;
         }
