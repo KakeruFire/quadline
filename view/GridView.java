@@ -1,17 +1,17 @@
 package view;
 
+import controller.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 import javax.swing.*;
 import javax.swing.border.Border;
-
-import controller.*;
 import model.*;
+import ressources.Sound.Sound;
 
 public class GridView extends JPanel {
     private int rows;
@@ -193,6 +193,8 @@ public class GridView extends JPanel {
         }
 
         if (hasStarted && !checks.contains(false)) {
+            Sound sound0 =new Sound( "resssources/Sound/res/level_entry.wav");
+            sound0.play();
             JOptionPane.showMessageDialog(this,
                     "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",
                     "Victoire", JOptionPane.INFORMATION_MESSAGE);
