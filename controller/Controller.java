@@ -26,7 +26,7 @@ public class Controller {
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);
-        this.model = new GridModel(view.getRows(), view.getCols());
+        this.model = new GridModel(view.getRows(), view.getCols(), this, view);
 
         this.panels = view.getPanels();
         initController();
@@ -58,7 +58,7 @@ public class Controller {
         //levelManager.levelChoice((int) choosenLevel);
         this.currentLevel = levelManager.getLevel(); // Actualise le niveau actuel
         this.view = levelManager.getGrid();
-        this.model = new GridModel(view.getRows(), view.getCols());
+        this.model = new GridModel(view.getRows(), view.getCols(), this, view);
 
         this.panels = view.getPanels();
         menu.setGamePanel(view);
