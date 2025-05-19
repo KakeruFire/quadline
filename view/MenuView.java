@@ -7,7 +7,6 @@ import controller.Controller;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.ResourceBundle.Control;
 
 public class MenuView extends JFrame {
     private Controller controller;

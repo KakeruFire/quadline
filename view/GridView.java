@@ -38,7 +38,7 @@ public class GridView extends JPanel {
 
         setDoubleBuffered(true);
         setLayout(new GridLayout(rows, cols));
-        initializeButtons();
+        initializePanels();
     }
 
     public void initializePanels() {
@@ -56,8 +56,7 @@ public class GridView extends JPanel {
                 panel.addMouseListener(new MouseAdapter() {
                     @Override
                     public void mouseClicked(MouseEvent e) {
-                        int[] position = panelPositions.get(panel);
-                        controller.initButtons(position[0], position[1]); // ? Est-ce que j'ai pas fait une bourde
+                        controller.initPanel(panelPositions, panel); // ? Est-ce que j'ai pas fait une bourde
                     }
                 });
 
