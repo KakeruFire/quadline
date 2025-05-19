@@ -1,14 +1,13 @@
 package controller;
 import java.awt.*;
+import java.util.List;
 import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-
-import java.util.List;
-
 import model.*;
 import view.GridView;
 import view.MenuView;
+import ressources.Sound.*;;
 
 
 public class Controller {
@@ -26,11 +25,11 @@ public class Controller {
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);
-        this.model = new GridModel(view.getRows(), view.getCols(), this, view);
+        this.model = new GridModel(view.getRows(), view.getCols());
 
         this.panels = view.getPanels();
         initController();
-
+        initSound();
         menu.setVisible(true);
     }
 
@@ -50,6 +49,15 @@ public class Controller {
         });   
     }
 
+    public void initSound(){
+        String folder = "ressources\\Sound\\res\\";
+        Sound sound1 = new Sound(folder + "backtheme.wav");
+        Sound sound2 = new Sound(folder + "level_entry.wav");
+        sound2.setNext(sound1);
+        sound1.setNext(sound2);
+	    sound2.play();
+    }
+
     public void levelClicked(JButton button) { // Permet d'initier le niveau choisit
         Object choosenLevel = button.getClientProperty("level");
         int levelIndex = (int) choosenLevel;
@@ -58,7 +66,7 @@ public class Controller {
         //levelManager.levelChoice((int) choosenLevel);
         this.currentLevel = levelManager.getLevel(); // Actualise le niveau actuel
         this.view = levelManager.getGrid();
-        this.model = new GridModel(view.getRows(), view.getCols(), this, view);
+        this.model = new GridModel(view.getRows(), view.getCols());
 
         this.panels = view.getPanels();
         menu.setGamePanel(view);

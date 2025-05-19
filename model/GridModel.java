@@ -8,7 +8,7 @@ public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
 
-    public GridModel(int rows, int cols, Controller controller, GridView view) {
+    public GridModel(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
         this.forms = new Form[rows][cols];
