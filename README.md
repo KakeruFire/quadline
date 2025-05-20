@@ -16,19 +16,24 @@ Notre 'Main' est Launcher.java. Le lancement du jeu se fera donc à partir de ce
 Lors du lancement du jeu, vous serez face à l'écran d'accueil qui donne accès aux paramètres ( à préciser ), au dessus vous trouverez trois boutons à votre disposition en permanence sur le haut de votre fenêtre:
 - ### Menu #### 
     Permet d'accéder à l'écran d'accueil.
+
 - ### Niveau ###
     Contient la liste des niveaux. Cliquer sur le niveau chargera ce dernier dans l'écran de jeu.
+
 - ### Jeu ###
     Accès vers l'écran de jeu, où est généré le niveau précédemment choisit.
 
 ## Comment jouer?
 
-## Sauvegarder une partie
-Si vous souhaitez conserver l'avancement de votre partie, cliquez simplement sur le bouton "Sauvegarder". Vous pourrez ainsi la reprendre en cliquant sur le bouton "Reprendre" au démarrage du jeu.
+SquidLine est un jeu de type Puzzle, afin de gagner vous devrez donc emmener une BlackLine sur une voie de garage aussi appelée EndLine.
+La zone de jeu est un ensemble de Squares et la BlackLine ainsi que l'EndLine seront toujours placés sur une des arrêtes d'un Square. 
 
-***
+Un clic sur un Square peut entraîner deux types d'actions qui permettent le déplacement de la BlackLine:
+-   pivoter la BlackLine autour du Square dans le sens horaire ou anti-horaire.
+-   si c'est un PushSquare, la BlackLine sera déplacé sur le côté du Square parallèle à celui où il est situé.
 
-## Roadmap
+Lorsque la BlackLine est entre deux Squares, les deux Squares peuvent être cliqués et la BlackLine se déplacera sur l'arrête suivante du Square actionné.
+Il est possible qu'il y ait plusieurs BlackLine et par conséquent plusieurs EndLine dans un seul niveau.
 
 
 ## Auteurs et Contributions
