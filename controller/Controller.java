@@ -18,7 +18,8 @@ public class Controller {
     private Level currentLevel;
     private String folder = "ressources\\Sound\\res\\";
     JPanel[][] panels;
-
+    private boolean isMuted = false;
+    private Sound backgroundMusic;
     public Controller() {
 
         this.levelManager = new LevelManager(1, this);
@@ -52,6 +53,23 @@ public class Controller {
             Sound sound0 = new Sound(folder + "level_entry.wav");
             sound0.play();
         });
+        menu.getMuteButton().addActionListener(e -> {
+            isMuted = !isMuted;
+            menu.getMuteButton().setText(isMuted ? "Unmute" : "Mute");
+
+            if (backgroundMusic != null) {
+                if (isMuted) {
+                    System.out.println("Musique muette.");
+                    backgroundMusic.setVolume(0f);  // silence mais clip continue
+                } else {
+                    System.out.println("Musique activée.");
+                    backgroundMusic.setVolume(1f);  // volume max
+                    if (!backgroundMusic.isIsPlaying()) {
+                        backgroundMusic.play();
+                    }
+                }
+            }
+        });
     }
 
     public void initSound() {
@@ -61,7 +79,10 @@ public class Controller {
         sound2.setNext(sound1);
         sound1.setNext(sound3);
         sound3.setNext(sound2);
-        sound2.play();
+        backgroundMusic = sound2 ;
+        if (!isMuted && !backgroundMusic.isIsPlaying()) {
+            backgroundMusic.play();
+        }
     }
 
     public void levelClicked(JButton button) { // Permet d'initier le niveau choisit
