@@ -98,7 +98,7 @@ public class GridView extends JPanel {
             forms[pos.get(0)][pos.get(1)] = square;
         });
 
-        //updateBorders();
+        // updateBorders();
     }
 
     /**
@@ -226,7 +226,7 @@ public class GridView extends JPanel {
         }
 
         if (hasStarted && !checks.contains(false)) {
-            Sound sound0 =new Sound( "resssources/Sound/res/level_entry.wav");
+            Sound sound0 = new Sound("resssources/Sound/res/level_entry.wav");
             sound0.play();
             JOptionPane.showMessageDialog(this,
                     "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",
