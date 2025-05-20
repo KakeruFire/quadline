@@ -2,7 +2,6 @@
 
 ## Comment lancer le jeu?
 
-'On va refaire cette partie plus tard'
 - Pour pouvoir installer le jeu, depuis le terminal de votre éditeur ou de votre machine, exécutez la commande suivante afin de récupérer le jeu:
 ``` git clone git@moule.informatique.univ-paris-diderot.fr:groupe-i-projet-programmation/projet-programmation-i.git ```
 Dans le cas où vous utilisez VSCode ou Intellij, vous pouvez également installer le jeu depuis le git en utilisant l'option "Ouvrir dans votre IDE" disponible via le bouton 'Code' en bleu.
@@ -41,6 +40,5 @@ Il est possible qu'il y ait plusieurs BlackLine et par conséquent plusieurs End
 -	PAUSE Willy
 -	YASIN Nassim
 -	HING Davyna
--	BEASLEY Justin Tyrell
 
 Remerciement à M. Jurski pour nous avoir guidé.
