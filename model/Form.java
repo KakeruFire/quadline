@@ -34,18 +34,18 @@ public abstract class Form {
      * connecte deux cote de formes différentes en tant que téléporteurs.
      */
     public void connectTeleporters(int sideIndex1, Form otherForm, int sideIndex2) {
-        if (sideIndex1 >= 0 && sideIndex1 < sideList.size() &&
-            sideIndex2 >= 0 && sideIndex2 < otherForm.getNumSides()) {
-
-            Side thisSide = sideList.get(sideIndex1);
-            Side otherSide = otherForm.getSideList().get(sideIndex2);
-
-            thisSide.setType(SideType.TELEPORTER);
-            otherSide.setType(SideType.TELEPORTER);
+        if (validateIndexes(sideIndex1, otherForm, sideIndex2)) {
+            TeleporterSide thisSide = new TeleporterSide(sideIndex1, this);
+            TeleporterSide otherSide = new TeleporterSide(sideIndex2, otherForm);
+            
+            replaceSide(sideIndex1, thisSide);
+            otherForm.replaceSide(sideIndex2, otherSide);
+            
             thisSide.setConnectedSide(otherSide);
             otherSide.setConnectedSide(thisSide);
-        } else {
-            System.out.println("Index du coté invalide pour le téléporteur");
+        }
+        else{
+            throw new IllegalArgumentException("l'index du cote est invalide pour le téléporteur");
         }
     }
 
@@ -61,8 +61,15 @@ public abstract class Form {
             thisSide.setConnectedSide(otherSide);
             otherSide.setConnectedSide(thisSide);
         } else {
-            System.out.println("Index de côté invalide pour la connexion.");
+            throw new IllegalArgumentException("Index de côté invalide pour la connexion.");
         }
+    }
+
+    protected void replaceSide(int index, Side newSide) {
+        Side oldSide = sideList.get(index);
+        newSide.setNext(oldSide.getNext());
+        newSide.setConnectedSide(oldSide.getConnectedSide());
+        sideList.set(index, newSide);
     }
 
     public List<Side> getSideList() {
@@ -73,6 +80,10 @@ public abstract class Form {
         return sideList.size();
     }
 
+    private boolean validateIndexes(int sideIndex1, Form otherForm, int sideIndex2) {
+        return sideIndex1 >= 0 && sideIndex1 < sideList.size() &&
+               sideIndex2 >= 0 && sideIndex2 < otherForm.getNumSides();
+    }
 
     public Side getSideByIndex(int index) {
         if (index >= 0 && index < sideList.size()) {
@@ -80,7 +91,6 @@ public abstract class Form {
         }
         throw new IllegalArgumentException("Index de côté invalide : " + index);
     }
-
 
     public int getSideIndex(Side side) {
         return sideList.indexOf(side);
