@@ -1,7 +1,13 @@
 package model;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.HashMap;
 
 public class LevelLoader {
 
@@ -112,4 +118,5 @@ public class LevelLoader {
 
         return level;
     }
+    
 }

@@ -21,7 +21,7 @@ public class Controller {
 
     public Controller(){
         
-        this.levelManager = new LevelManager(1,this);
+        this.levelManager = new LevelManager(2,this);
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);

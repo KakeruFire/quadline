@@ -1,0 +1,19 @@
+B B B B
+B B C B
+B D B B
+B B B B
+
+# B
+empty empty empty empty
+none none none none
+normal
+
+# C
+goal goal empty empty
+none none none none
+normal
+
+# D
+empty empty empty empty
+none none black black
+normal

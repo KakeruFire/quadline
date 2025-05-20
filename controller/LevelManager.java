@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,30 +38,34 @@ public class LevelManager {
     }
 
     public void loadLevel(int levelIndex) {
-        squareMap = new HashMap<>();
+        try {
+            // Chargement du niveau depuis le fichier
+            String filePath = "ressources/levels/level" + levelIndex + ".txt";
+            this.level = LevelLoader.loadFromFile(filePath);
+            
 
-        this.level = new Level(7, 10);
-        this.controller.setCurrentLevel(level);
+            this.controller.setCurrentLevel(level);
 
-        for (int x = 0; x <= 4; x++) {
-            for (int y = 0; y <= 4; y++) {
-                squareMap.put(List.of(x, y), new Square(false));
+            // Création de la grille avec les bonnes dimensions du niveau
+            this.grid = new GridView(level.getRows(), level.getCols(), controller);
+
+            JPanel[][] panelsTab = grid.getPanels();
+            Form[][] formsTab = grid.getForms();
+
+            // Parcours de tous les carrés du niveau pour les rendre visibles
+            for (int row = 0; row < level.getRows(); row++) {
+                for (int col = 0; col < level.getCols(); col++) {
+                    Square square = level.getSquare(row, col);
+                    if (square != null) {
+                        panelsTab[row][col].setVisible(true);
+                        formsTab[row][col] = square;
+                    }
+                }
             }
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.err.println("Erreur lors du chargement du niveau " + levelIndex);
         }
-
-        levelChoice(levelIndex);
-
-        this.grid = new GridView(7, 10, controller);
-
-        JPanel[][] panelsTab = grid.getPanels();
-        Form[][] formsTab = grid.getForms();
-
-        // Là ça rend visible les boutons aux positions de la liste avant
-        squareMap.forEach((pos, square) -> {
-            level.addSquare(pos.get(0), pos.get(1), square);
-            panelsTab[pos.get(0)][pos.get(1)].setVisible(true);
-            formsTab[pos.get(0)][pos.get(1)] = square;
-        });
     }
 
     public GridView getGrid() {
