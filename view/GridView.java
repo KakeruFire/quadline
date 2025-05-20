@@ -195,7 +195,7 @@ public class GridView extends JPanel {
         }
 
         if (hasStarted && !checks.contains(false)) {
-            Sound sound0 =new Sound( "resssources/Sound/res/level_entry.wav");
+            Sound sound0 = new Sound("resssources/Sound/res/level_entry.wav");
             sound0.play();
             JOptionPane.showMessageDialog(this,
                     "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",

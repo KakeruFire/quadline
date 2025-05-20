@@ -51,8 +51,8 @@ public class PushSquare extends Square {
                         if (!level.isPositionValid(nextRow, nextCol)) {
                             switch (this.pushDirection) {
                                 case RIGHT -> nextCol = 0;
-                                case LEFT -> nextCol = level.getMaxCols() - 1;
-                                case UP -> nextRow = level.getMaxRows() - 1;
+                                case LEFT -> nextCol = level.getCols() - 1;
+                                case UP -> nextRow = level.getRows() - 1;
                                 case DOWN -> nextRow = 0;
                             }
                         }

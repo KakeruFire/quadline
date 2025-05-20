@@ -4,9 +4,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import javax.swing.JPanel;
-
 import model.*;
 import view.GridView;
 
@@ -23,15 +21,33 @@ public class LevelManager {
     }
 
     void levelChoice(int levelIndex) { // permet de choisir quelle grid sera générée en fonction du choix du niveau
+        this.grid = new GridView(7, 10, controller);
         switch (levelIndex) {
             case 1:
-                this.grid = new GridView(7, 10, controller);
                 Square squareB = squareMap.get(List.of(1, 1)); // carré où sera placé la blackline
                 BlackLine blackLine = new BlackLine(squareB.getSideByIndex(2)); // création de la blackline sur le carré
                 System.out.println("Cette partie du code est atteinte");
                 level.addBlackLine(blackLine);
                 break;
-            //case 2 etc...
+
+            case 2:
+
+                break;
+            case 3:
+
+                break;
+            case 4:
+
+                break;
+            case 5: 
+
+                break;
+            case 6:
+
+                break;
+            case 7:
+
+                break;
             default:
                 break;
         }
