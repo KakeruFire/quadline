@@ -80,12 +80,26 @@ public class Controller {
         menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
     }
 
-    public void initButtons(Map<JButton, int[]> buttonPositions, JButton button) {
-        int[] position = buttonPositions.get(button);
-        if (model.onSquareClick(position[0], position[1])) {
-            view.updateBorders();
+    public void initPanel(Map<JPanel, int[]> panelPositions, JPanel panel) {
+        int[] position = panelPositions.get(panel);
+        for (BlackLine blackLine : currentLevel.getBlackLines()) {
+            switch (model.onSquareClick(position[0], position[1], blackLine)) { // Met à jour la vue si les conditions dans onSquareClick sont respectés
+                case 0:
+                    break;
+                case 1: 
+                    blackLine.moveToNext();
+                    view.updateBorders();
+                    break;
+                case 2:
+                    view.setHasStarted(true);
+                    view.updateBorders();
+                    break;
+                default: break;
+                
+        }
         }
     }
+
 
     public GridView getView(){
         return view;
