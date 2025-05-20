@@ -18,33 +18,31 @@ public class GridModel {
      * Gère le clic sur une cellule de la grille.
      */
     public int onSquareClick(int x, int y, BlackLine blackLine) {
-        if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
-            System.out.println("Erreur Start OnSquareClick");
-            return 0;
-        }
+            if (blackLine == null || blackLine.getCurrentSide() == null || forms[x][y] == null) {
+                System.out.println("Erreur Start OnSquareClick");
+                return 0;
+            }
 
-        Side currentSide = blackLine.getCurrentSide();
-        Form currentForm = currentSide.getParentForm();
+            Side currentSide = blackLine.getCurrentSide();
+            Form currentForm = currentSide.getParentForm();
 
-        if (currentSide == null) {
-            System.out.println("Currentside est nul");
-        }
+            if (currentSide == null){
+                System.out.println("Currentside est nul");
+            }
 
-        if (forms[x][y] == currentForm) {
-            System.out.println("Clicked: (" + x + ", " + y + ") - Form: " + forms[x][y]);
-            return 1;
-        }
+            if (forms[x][y] == currentForm) {
+                return 1;
+            }
 
         boolean moved = tryMoveToAdjacentSide(x + 1, y, 0, currentSide, blackLine) ||
                 tryMoveToAdjacentSide(x - 1, y, 2, currentSide, blackLine) ||
                 tryMoveToAdjacentSide(x, y - 1, 1, currentSide, blackLine) ||
                 tryMoveToAdjacentSide(x, y + 1, 3, currentSide, blackLine);
 
-        if (moved) {
-            return 2;
-        }
-        System.out.println("Erreur fin OnSquareClick");
-        return 0;
+            if (moved) {
+                return 2;
+            }
+            return 0;
     }
 
     /**
