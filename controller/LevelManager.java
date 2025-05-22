@@ -36,11 +36,7 @@ public class LevelManager {
                 BlackLine blackLine = new BlackLine(squareB.getSideByIndex(2)); // création de la blackline sur le carré
                 System.out.println("Cette partie du code est atteinte");
                 level.addBlackLine(blackLine);
-                squareMap.forEach((pos, square) -> {
-                    level.addSquare(pos.get(0), pos.get(1), square);
-                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
-                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
-                });
+
                 break;
 
             case 2:
@@ -59,11 +55,6 @@ public class LevelManager {
                 System.out.println("BlackLine niveau 2 créée");
                 level.addBlackLine(blackLine2);
 
-                squareMap.forEach((pos, square) -> {
-                    level.addSquare(pos.get(0), pos.get(1), square);
-                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
-                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
-                });
                 break;
             case 3:
                 for (int x = 2; x <= 6; x++) {
@@ -81,11 +72,6 @@ public class LevelManager {
                 System.out.println("BlackLine niveau 3 créée");
                 level.addBlackLine(blackLine3);
 
-                squareMap.forEach((pos, square) -> {
-                    level.addSquare(pos.get(0), pos.get(1), square);
-                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
-                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
-                });
                 break;
 
             case 4:
@@ -103,12 +89,6 @@ public class LevelManager {
                 BlackLine blackLine4 = new BlackLine(squareB4.getSideByIndex(1)); // right
                 System.out.println("BlackLine niveau 4 créée");
                 level.addBlackLine(blackLine4);
-
-                squareMap.forEach((pos, square) -> {
-                    level.addSquare(pos.get(0), pos.get(1), square);
-                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
-                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
-                });
                 break;
 
             case 5:
@@ -127,11 +107,6 @@ public class LevelManager {
                 System.out.println("BlackLine niveau 5 créée");
                 level.addBlackLine(blackLine5);
 
-                squareMap.forEach((pos, square) -> {
-                    level.addSquare(pos.get(0), pos.get(1), square);
-                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
-                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
-                });
                 break;
 
             case 6:
@@ -150,11 +125,6 @@ public class LevelManager {
                 System.out.println("BlackLine niveau 6 créée");
                 level.addBlackLine(blackLine6);
 
-                squareMap.forEach((pos, square) -> {
-                    level.addSquare(pos.get(0), pos.get(1), square);
-                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
-                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
-                });
                 break;
 
             case 7:
@@ -172,17 +142,17 @@ public class LevelManager {
                 BlackLine blackLine7 = new BlackLine(squareB7.getSideByIndex(1)); // right
                 System.out.println("BlackLine niveau 7 créée");
                 level.addBlackLine(blackLine7);
-
-                squareMap.forEach((pos, square) -> {
-                    level.addSquare(pos.get(0), pos.get(1), square);
-                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
-                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
-                });
                 break;
 
             default:
                 break;
         }
+
+        squareMap.forEach((pos, square) -> {
+            level.addSquare(pos.get(0), pos.get(1), square);
+            grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
+            grid.getForms()[pos.get(0)][pos.get(1)] = square;
+        });        
     }
 
     public void loadLevel(int levelIndex) {
