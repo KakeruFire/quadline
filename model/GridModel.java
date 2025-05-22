@@ -27,7 +27,7 @@ public class GridModel {
         Form currentForm = currentSide.getParentForm();
 
         if (currentSide == null) {
-            System.out.println("Currentside est nul");
+            System.out.println("Currentside est null");
         }
 
         if (forms[x][y] == currentForm) {
