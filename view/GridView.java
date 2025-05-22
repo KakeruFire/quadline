@@ -76,6 +76,8 @@ public class GridView extends JPanel {
         updateBorders(); // Rafraichie la page
     }
 
+    
+
     /**
      * Met à jour l'affichage des bordures autour des cellules pour refléter
      * la position des lignes (rouge) et des lignes de fin (vert).
