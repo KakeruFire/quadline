@@ -65,6 +65,8 @@ public class GridView extends JPanel {
                 add(panel);
             }
         }
+
+        
         updateBorders(); // Rafraichie la page
     }
 

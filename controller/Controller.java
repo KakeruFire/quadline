@@ -16,7 +16,7 @@ public class Controller {
     private GridModel model;
     private LevelManager levelManager;
     private Level currentLevel;
-    private String folder = "ressources\\Sound\\res\\";
+    private final String folder = "ressources\\Sound\\res\\";
     JPanel[][] panels;
     private boolean isMuted = false;
     private Sound backgroundMusic;
@@ -26,7 +26,7 @@ public class Controller {
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);
-        this.model = new GridModel(view.getRows(), view.getCols());
+        this.model = new GridModel(view.getRows(), view.getCols(),view);
         this.panels = view.getPanels();
         initController();
         initSound();
@@ -93,7 +93,7 @@ public class Controller {
         // levelManager.levelChoice((int) choosenLevel);
         this.currentLevel = levelManager.getLevel(); // Actualise le niveau actuel
         this.view = levelManager.getGrid();
-        this.model = new GridModel(view.getRows(), view.getCols());
+        this.model = new GridModel(view.getRows(), view.getCols(),view);
 
         this.panels = view.getPanels();
         menu.setGamePanel(view);
@@ -102,24 +102,7 @@ public class Controller {
 
     public void initPanel(Map<JPanel, int[]> panelPositions, JPanel panel) {
         int[] position = panelPositions.get(panel);
-        for (BlackLine blackLine : currentLevel.getBlackLines()) {
-            switch (model.onSquareClick(position[0], position[1], blackLine)) { // Met à jour la vue si les conditions
-                                                                                // dans onSquareClick sont respectés
-                case 0:
-                    break;
-                case 1:
-                    blackLine.moveToNext();
-                    view.updateBorders();
-                    break;
-                case 2:
-                    view.setHasStarted(true);
-                    view.updateBorders();
-                    break;
-                default:
-                    break;
-
-            }
-        }
+        model.onSquareClick(position[0], position[1],getBlackLines());
     }
 
 
