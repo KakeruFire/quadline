@@ -188,6 +188,7 @@ public class GridView extends JPanel {
             for (BlackLine blackLine : controller.getBlackLines()) {
                 if (blackLine.getCurrentSide() == endLine.getSide()) {
                     matched = true;
+                    hasStarted =true ;
                     break;
                 }
             }
@@ -195,7 +196,7 @@ public class GridView extends JPanel {
         }
 
         if (hasStarted && !checks.contains(false)) {
-            Sound sound0 = new Sound("resssources/Sound/res/level_entry.wav");
+            Sound sound0 = new Sound("ressources\\Sound\\res\\"+"success_sound.wav");
             sound0.play();
             JOptionPane.showMessageDialog(this,
                     "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",

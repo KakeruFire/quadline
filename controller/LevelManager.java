@@ -27,6 +27,10 @@ public class LevelManager {
                         squareMap.put(List.of(x, y), new Square(false));
                     }
                 }
+                Square squareE1 = squareMap.get(List.of(2, 3));
+                EndLine el2 = new EndLine(squareE1.getSideByIndex(0));
+                level.addEndLine(el2);
+
                 Square squareB = squareMap.get(List.of(2, 3)); // carré où sera placé la blackline
                 BlackLine blackLine = new BlackLine(squareB.getSideByIndex(2)); // création de la blackline sur le carré
                 System.out.println("Cette partie du code est atteinte");
@@ -39,7 +43,26 @@ public class LevelManager {
                 break;
 
             case 2:
+                for (int x = 1; x <= 4; x++) {
+                    for (int y = 3; y <= 6; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
 
+                Square squareE2 = squareMap.get(List.of(1, 5));
+                EndLine endLine2 = new EndLine(squareE2.getSideByIndex(1)); // par exemple côté haut
+                level.addEndLine(endLine2);
+
+                Square squareStart2 = squareMap.get(List.of(4, 4));
+                BlackLine blackLine2 = new BlackLine(squareStart2.getSideByIndex(3)); // par exemple côté bas
+                System.out.println("BlackLine niveau 2 créée");
+                level.addBlackLine(blackLine2);
+
+                squareMap.forEach((pos, square) -> {
+                    level.addSquare(pos.get(0), pos.get(1), square);
+                    grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
+                    grid.getForms()[pos.get(0)][pos.get(1)] = square;
+                });
                 break;
             case 3:
 
