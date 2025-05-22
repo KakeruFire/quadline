@@ -25,25 +25,30 @@ public class BlackLineTestManual {
 
         // Test 1 : Déplacement au sein du même Square
         System.out.println("Test 1 : Déplacement au sein du même Square...");
-        System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square A");
+        System.out.println(
+                "BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square A");
         for (int i = 0; i <= 3; i++) {
             blackLine.moveToNext(); // Déplace la BlackLine sur le côté suivant
-            System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square A");
+            System.out.println(
+                    "BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square A");
         }
 
         // Test 2 : Déplacement entre 2 Squares adjacents
         System.out.println("\nTest 2 : Déplacement entre 2 Squares adjacents");
         blackLine.moveToConnectedNext();
-        System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square B");
+        System.out.println(
+                "BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square B");
         for (int i = 0; i <= 3; i++) {
             blackLine.moveToNext(); // Déplace la BlackLine sur le côté suivant
-            System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square B");
+            System.out.println(
+                    "BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du Square B");
         }
 
         // Test 3 : Activation du Push
         System.out.println("\nTest 3 : Activation du Push...");
         pushSquare.activatePush(level, 2, 2); // Active le push
-        System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du " + blackLine.getCurrentSide().getParentForm().getClass().getSimpleName());
+        System.out.println("BlackLine est maintenant sur le côté " + blackLine.getCurrentSide().getLabel() + " du "
+                + blackLine.getCurrentSide().getParentForm().getClass().getSimpleName());
 
         System.out.println("=== Fin du test ===");
     }

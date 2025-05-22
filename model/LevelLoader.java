@@ -9,8 +9,18 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.HashMap;
 
+/**
+ * Classe utilitaire chargée de lire et de construire un niveau à partir d'un fichier texte.
+ */
 public class LevelLoader {
 
+    /**
+     * Charge un niveau depuis un fichier donné.
+     *
+     * @param filePath chemin vers le fichier contenant la définition du niveau
+     * @return le niveau construit à partir du fichier
+     * @throws IOException si le fichier est mal formé ou introuvable
+     */
     public static Level loadFromFile(String filePath) throws IOException {
         BufferedReader reader = new BufferedReader(new FileReader(filePath));
         List<String> lines = reader.lines().toList();
@@ -32,7 +42,7 @@ public class LevelLoader {
 
         Level level = new Level(gridHeight, gridWidth);
 
-        // a chacune des lettres il va associers différents configurations
+        // A chacune des lettres il va associer différentes configurations
         Map<String, Square> letterToSquare = new HashMap<>();
         Map<String, String[]> sideDefinitions = new HashMap<>();
         Map<String, String[]> blackLineDefinitions = new HashMap<>();
@@ -42,7 +52,11 @@ public class LevelLoader {
         while (i < lines.size()) {
             if (lines.get(i).startsWith("#")) {
                 String letter = lines.get(i).substring(2).trim();
-                String[] sideTypes = lines.get(i + 1).trim().split("\\s+"); //Lit la ligne décrivant les types de chaques sides (.trim() va retire les potentiels espaces au début et à la fin de ligne et .split("\\s+") coupe la ligne pour chaque espace(s) entre)
+                String[] sideTypes = lines.get(i + 1).trim().split("\\s+"); // Lit la ligne décrivant les types de
+                                                                            // chaques sides (.trim() va retire les
+                                                                            // potentiels espaces au début et à la fin
+                                                                            // de ligne et .split("\\s+") coupe la ligne
+                                                                            // pour chaque espace(s) entre)
                 String[] blackLinePositions = lines.get(i + 2).trim().split("\\s+");
                 String reverseFlag = lines.get(i + 3).trim(); // récupère reverse ou normal
 
@@ -52,7 +66,8 @@ public class LevelLoader {
                 } else if (reverseFlag.equalsIgnoreCase("normal")) {
                     isReverse = false;
                 } else {
-                    throw new IOException("Erreur de format : la ligne " + (i + 3) + " doit être 'reverse' ou 'normal'");
+                    throw new IOException(
+                            "Erreur de format : la ligne " + (i + 3) + " doit être 'reverse' ou 'normal'");
                 }
 
                 Square square = new Square(isReverse);
@@ -65,7 +80,7 @@ public class LevelLoader {
             }
         }
 
-        // places les Square sur la grille
+        // Place les Square sur la grille
         for (int row = 0; row < gridHeight; row++) {
             for (int col = 0; col < gridWidth; col++) {
                 String letter = gridLetters.get(row).get(col);
@@ -76,7 +91,7 @@ public class LevelLoader {
             }
         }
 
-        // appliques les différents types de Sides et rajoute les blacklines
+        // Applique les différents types de Sides et rajoute les blackLines
         for (Map.Entry<String, Square> entry : letterToSquare.entrySet()) {
             String letter = entry.getKey();
             Square square = entry.getValue();
@@ -104,7 +119,7 @@ public class LevelLoader {
             }
         }
 
-        // connecte les teleporters deux par deux
+        // Connecte les téléporters deux par deux
         if (teleporters.size() % 2 != 0) {
             throw new IOException("Nombre impair de TeleporterSide détecté : chaque téléporteur doit avoir une paire.");
         }
