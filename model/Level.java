@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Level {
-    private int rows, cols;
+    private int rows, cols, index;
     private final Square[][] grid;
     private final List<BlackLine> blackLines; // liste de blackLine dans le niveau
     private final List<EndLine> endLines; // liste de endLine dans le niveau
@@ -12,6 +12,7 @@ public class Level {
     public Level(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
+        this.index = 1;
         this.grid = new Square[rows][cols];
         this.blackLines = new ArrayList<>();
         this.endLines = new ArrayList<>();
@@ -105,5 +106,17 @@ public class Level {
 
     public int getCols() {
         return cols;
+    }
+    
+    public int getIndex() {
+        return index;
+    }
+
+    public void setIndex(int index) {
+        this.index = index;
+    }
+
+    public void updateBorders(){
+        updateBorders();
     }
 }

@@ -1,10 +1,10 @@
 package view;
 
-import java.awt.*;
-import javax.swing.*;
 import controller.Controller;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.*;
 
 public class MenuView extends JFrame {
     private Controller controller;
@@ -19,6 +19,9 @@ public class MenuView extends JFrame {
     private Color green, pink, black;
 
     private JLabel titre;
+
+    private JButton muteButton;
+    private boolean isMuted = false;
 
     public MenuView(GridView grid, Controller controller) {
         this.controller = controller;
@@ -83,13 +86,20 @@ public class MenuView extends JFrame {
         titre.setForeground(Color.WHITE);
         titre.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        settingsCard = new JButton("Paramètres");
         stylizeButton(settingsCard);
+
+        muteButton = new JButton("Mute");
+        stylizeButton(muteButton);
 
         menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.Y_AXIS));
         menuPanel.setBackground(black);
+
         menuPanel.add(titre);
         menuPanel.add(Box.createVerticalStrut(5));
         menuPanel.add(settingsCard);
+        menuPanel.add(Box.createVerticalStrut(10));
+        menuPanel.add(muteButton);
     }
 
     public void initNiveaux() { // Initialise le menu de choix des niveaux
@@ -144,6 +154,10 @@ public class MenuView extends JFrame {
 
     public JPanel getMainPanel() {
         return mainPanel;
+    }
+
+    public JButton getMuteButton() {
+    return muteButton;
     }
 
     public void setGamePanel(GridView newGridView) {
