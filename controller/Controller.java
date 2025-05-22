@@ -71,10 +71,8 @@ public class Controller {
 
             if (backgroundMusic != null) {
                 if (isMuted) {
-                    System.out.println("Musique muette.");
                     backgroundMusic.setVolume(0f); // silence mais clip continue
                 } else {
-                    System.out.println("Musique activée.");
                     backgroundMusic.setVolume(1f); // volume max
                     if (!backgroundMusic.isIsPlaying()) {
                         backgroundMusic.play();

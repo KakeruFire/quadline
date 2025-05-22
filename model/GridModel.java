@@ -44,7 +44,6 @@ public class GridModel {
 
             if (view.getForms()[x][y] == currentForm) {
                 blackLine.moveToNext();
-                System.out.println("Clicked: (" + x + ", " + y + ") - Form: " + view.getForms()[x][y]);
                 view.updateBorders();
             }
 

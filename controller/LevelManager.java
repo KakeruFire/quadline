@@ -48,7 +48,6 @@ public class LevelManager {
 
                 Square squareB = squareMap.get(List.of(3, 4)); // carré où sera placé la blackline
                 BlackLine blackLine = new BlackLine(squareB.getSideByIndex(3)); // création de la blackline sur le carré
-                System.out.println("Cette partie du code est atteinte");
                 level.addBlackLine(blackLine);
                 break;
 
@@ -64,7 +63,6 @@ public class LevelManager {
 
                 Square squareStart2 = squareMap.get(List.of(4, 4));
                 BlackLine blackLine2 = new BlackLine(squareStart2.getSideByIndex(3)); // par exemple côté bas
-                System.out.println("BlackLine niveau 2 créée");
                 level.addBlackLine(blackLine2);
                 break;
 
@@ -80,7 +78,6 @@ public class LevelManager {
 
                 Square squareB3 = squareMap.get(List.of(5, 4));
                 BlackLine blackLine3 = new BlackLine(squareB3.getSideByIndex(2)); // bottom
-                System.out.println("BlackLine niveau 3 créée");
                 level.addBlackLine(blackLine3);
                 break;
 
@@ -96,7 +93,6 @@ public class LevelManager {
 
                 Square squareB4 = squareMap.get(List.of(6, 3));
                 BlackLine blackLine4 = new BlackLine(squareB4.getSideByIndex(1)); // right
-                System.out.println("BlackLine niveau 4 créée");
                 level.addBlackLine(blackLine4);
                 break;
 
@@ -112,7 +108,6 @@ public class LevelManager {
 
                 Square squareB5 = squareMap.get(List.of(4, 2));
                 BlackLine blackLine5 = new BlackLine(squareB5.getSideByIndex(3)); // left
-                System.out.println("BlackLine niveau 5 créée");
                 level.addBlackLine(blackLine5);
                 break;
 
@@ -128,7 +123,6 @@ public class LevelManager {
 
                 Square squareB6 = squareMap.get(List.of(6, 9));
                 BlackLine blackLine6 = new BlackLine(squareB6.getSideByIndex(2)); // bottom
-                System.out.println("BlackLine niveau 6 créée");
                 level.addBlackLine(blackLine6);
                 break;
 
@@ -144,7 +138,6 @@ public class LevelManager {
 
                 Square squareB7 = squareMap.get(List.of(5, 5));
                 BlackLine blackLine7 = new BlackLine(squareB7.getSideByIndex(1)); // right
-                System.out.println("BlackLine niveau 7 créée");
                 level.addBlackLine(blackLine7);
                 break;
 
