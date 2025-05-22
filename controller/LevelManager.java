@@ -4,90 +4,188 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.swing.JPanel;
 import model.*;
 import view.GridView;
 
+/**
+ * Gère la création et le chargement des niveaux.
+ * Chaque niveau contient une grille, des lignes à déplacer (ici en rouge) (BlackLine), des garages (ici en vert) (EndLine), et des cases (Square).
+ */
 public class LevelManager {
     private Map<List<Integer>, Square> squareMap;
-
+    private int currentLevelIndex = 1;
     private GridView grid;
     private Level level;
     private Controller controller;
 
+    /**
+     * Constructeur. Initialise le gestionnaire de niveaux à partir d'un index donné.
+     * @param levelIndex Niveau initial à charger.
+     * @param controller Référence au contrôleur principal.
+     */
     LevelManager(int levelIndex, Controller controller) {
         this.controller = controller;
+        this.currentLevelIndex = levelIndex;
         loadLevel(levelIndex);
     }
 
-    void levelChoice(int levelIndex) { // permet de choisir quelle grid sera générée en fonction du choix du niveau
+    /**
+     * Choisit la configuration du niveau en fonction de l'index.
+     * Crée la grille, les cases, les lignes à déplacer et des garages (lignes de fin).
+     * @param levelIndex L’index du niveau à charger.
+     */
+    public void levelChoice(int levelIndex) { // permet de choisir quelle grid sera générée en fonction du choix du niveau
         this.grid = new GridView(7, 10, controller);
         switch (levelIndex) {
             case 1:
-                Square squareB = squareMap.get(List.of(1, 1)); // carré où sera placé la blackline
-                BlackLine blackLine = new BlackLine(squareB.getSideByIndex(2)); // création de la blackline sur le carré
-                System.out.println("Cette partie du code est atteinte");
+                for (int x = 2; x <= 4; x++) {
+                    for (int y = 3; y <= 6; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+                Square squareE1 = squareMap.get(List.of(3, 4));
+                EndLine el2 = new EndLine(squareE1.getSideByIndex(1));
+                level.addEndLine(el2);
+
+                Square squareB = squareMap.get(List.of(3, 4)); // carré où sera placé la blackline
+                BlackLine blackLine = new BlackLine(squareB.getSideByIndex(3)); // création de la blackline sur le carré
                 level.addBlackLine(blackLine);
                 break;
 
             case 2:
+                for (int x = 1; x <= 4; x++) {
+                    for (int y = 3; y <= 6; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+                Square squareE2 = squareMap.get(List.of(1, 5));
+                EndLine endLine2 = new EndLine(squareE2.getSideByIndex(1)); // par exemple côté haut
+                level.addEndLine(endLine2);
 
+                Square squareStart2 = squareMap.get(List.of(4, 4));
+                BlackLine blackLine2 = new BlackLine(squareStart2.getSideByIndex(3)); // par exemple côté bas
+                level.addBlackLine(blackLine2);
                 break;
+
             case 3:
+                for (int x = 2; x <= 6; x++) {
+                    for (int y = 1; y <= 5; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+                Square squareE3 = squareMap.get(List.of(3, 2));
+                EndLine endLine3 = new EndLine(squareE3.getSideByIndex(0)); // top
+                level.addEndLine(endLine3);
 
+                Square squareB3 = squareMap.get(List.of(5, 4));
+                BlackLine blackLine3 = new BlackLine(squareB3.getSideByIndex(2)); // bottom
+                level.addBlackLine(blackLine3);
                 break;
+
             case 4:
+                for (int x = 1; x <= 6; x++) {
+                    for (int y = 1; y <= 4; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+                Square squareE4 = squareMap.get(List.of(1, 2));
+                EndLine endLine4 = new EndLine(squareE4.getSideByIndex(3)); // left
+                level.addEndLine(endLine4);
 
+                Square squareB4 = squareMap.get(List.of(6, 3));
+                BlackLine blackLine4 = new BlackLine(squareB4.getSideByIndex(1)); // right
+                level.addBlackLine(blackLine4);
                 break;
-            case 5: 
 
+            case 5:
+                for (int x = 2; x <= 5; x++) {
+                    for (int y = 2; y <= 6; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+                Square squareE5 = squareMap.get(List.of(3, 6));
+                EndLine endLine5 = new EndLine(squareE5.getSideByIndex(1)); // right
+                level.addEndLine(endLine5);
+
+                Square squareB5 = squareMap.get(List.of(4, 2));
+                BlackLine blackLine5 = new BlackLine(squareB5.getSideByIndex(3)); // left
+                level.addBlackLine(blackLine5);
                 break;
+
             case 6:
+                for (int x = 0; x <= 6; x++) {
+                    for (int y = 0; y <= 9; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+                Square squareE6 = squareMap.get(List.of(0, 0));
+                EndLine endLine6 = new EndLine(squareE6.getSideByIndex(0)); // top
+                level.addEndLine(endLine6);
 
+                Square squareB6 = squareMap.get(List.of(6, 9));
+                BlackLine blackLine6 = new BlackLine(squareB6.getSideByIndex(2)); // bottom
+                level.addBlackLine(blackLine6);
                 break;
+
             case 7:
+                for (int x = 1; x <= 5; x++) {
+                    for (int y = 1; y <= 5; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+                Square squareE7 = squareMap.get(List.of(1, 1));
+                EndLine endLine7 = new EndLine(squareE7.getSideByIndex(3)); // left
+                level.addEndLine(endLine7);
 
+                Square squareB7 = squareMap.get(List.of(5, 5));
+                BlackLine blackLine7 = new BlackLine(squareB7.getSideByIndex(1)); // right
+                level.addBlackLine(blackLine7);
                 break;
+
             default:
                 break;
         }
+
+        squareMap.forEach((pos, square) -> {
+            level.addSquare(pos.get(0), pos.get(1), square);
+            grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
+            grid.getForms()[pos.get(0)][pos.get(1)] = square;
+        });
     }
 
+    /**
+     * Charge un niveau spécifique.
+     * @param levelIndex L'index du niveau à charger.
+     */
     public void loadLevel(int levelIndex) {
-        try {
-            // Chargement du niveau depuis le fichier
-            String filePath = "ressources/levels/level" + levelIndex + ".txt";
-            this.level = LevelLoader.loadFromFile(filePath);
-            
-
-            this.controller.setCurrentLevel(level);
-
-            // Création de la grille avec les bonnes dimensions du niveau
-            this.grid = new GridView(level.getRows(), level.getCols(), controller);
-
-            JPanel[][] panelsTab = grid.getPanels();
-            Form[][] formsTab = grid.getForms();
-
-            // Parcours de tous les carrés du niveau pour les rendre visibles
-            for (int row = 0; row < level.getRows(); row++) {
-                for (int col = 0; col < level.getCols(); col++) {
-                    Square square = level.getSquare(row, col);
-                    if (square != null) {
-                        panelsTab[row][col].setVisible(true);
-                        formsTab[row][col] = square;
-                    }
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.err.println("Erreur lors du chargement du niveau " + levelIndex);
-        }
+        this.currentLevelIndex = levelIndex;
+        squareMap = new HashMap<>();
+        this.level = new Level(7, 10);
+        this.controller.setCurrentLevel(level);
+        levelChoice(levelIndex);
+        grid.updateBorders();
     }
 
+    /**
+     * Charge le niveau suivant.
+     */
+    public void loadNextLevel() {
+        currentLevelIndex++;
+        loadLevel(currentLevelIndex);
+    }
+
+    // * Getter
+
+    /**
+     * Getter de grid (view).
+     */
     public GridView getGrid() {
         return grid;
     }
 
+    /**
+     * Getter du level (pas de l'indice).
+     */
     public Level getLevel() {
         return level;
     }
