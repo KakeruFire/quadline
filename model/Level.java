@@ -21,7 +21,6 @@ public class Level {
     // ajoute une blackLine au niveau
     public void addBlackLine(BlackLine blackLine) {
         if (blackLine != null) {
-            System.out.println("YOLOOOOOOOOOOOOOO WOUHOU");
             blackLines.add(blackLine);
         }
     }

@@ -65,7 +65,6 @@ public class GridModel {
             if (adjacentSide.getBlackLine() != null &&
                     adjacentSide.getBlackLine().getCurrentSide() == currentSide) {
                 blackLine.moveTo(currentSide.getConnectedSide().getNext());
-                System.out.println("Déplacement réalisé");
                 return true;
             }
         }

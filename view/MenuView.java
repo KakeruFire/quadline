@@ -6,13 +6,17 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
+/**
+ * Représente la fenêtre principale de l'application avec un menu,
+ * une sélection de niveaux, et l'écran de jeu.
+ */
 public class MenuView extends JFrame {
     private Controller controller;
     private CardLayout cardLayout;
     private JPanel cardLayoutPanel, mainPanel, menuPanel, levelsPanel, gamePanel;
     GridBagConstraints gbc;
 
-    private JButton menuCard, levelsCard, settingsCard, gameCard;
+    private JButton menuCard, levelsCard, gameCard;
 
     private List<JButton> levelButtonList;
 
@@ -23,6 +27,13 @@ public class MenuView extends JFrame {
     private JButton muteButton;
     private boolean isMuted = false;
 
+    /**
+     * Crée une nouvelle interface de menu avec les différents panneaux :
+     * menu principal, sélection de niveaux, écran de jeu.
+     *
+     * @param grid       La grille de jeu affichée dans l'onglet "Jeu".
+     * @param controller Le contrôleur principal.
+     */
     public MenuView(GridView grid, Controller controller) {
         this.controller = controller;
         cardLayout = new CardLayout();
@@ -35,7 +46,6 @@ public class MenuView extends JFrame {
         menuCard = new JButton("Menu"); // Acces vers menuPanel
         levelsCard = new JButton("Niveaux"); // Acces vers levelsPanel
         gameCard = new JButton("Jeu"); // Acces vers l'ecran de jeu
-        settingsCard = new JButton("Paramètres");
 
         levelButtonList = new ArrayList<>();
 
@@ -49,8 +59,9 @@ public class MenuView extends JFrame {
         initNiveaux();
     }
 
-    // Pour décharger le constructeur et initialiser les panels
-
+    /**
+     * Initialise la fenêtre principale (titre, taille, disposition).
+     */
     public void initUI() { // Initialise le Frame
         setLayout(new BorderLayout());
         setTitle("QuadLine");
@@ -65,7 +76,10 @@ public class MenuView extends JFrame {
         add(mainPanel, BorderLayout.CENTER);
     }
 
-    public void initCLPanel() { // Initialise le CardLayout Panel
+    /**
+     * Initialise le CardLayout Panel (menu en haut avec les boutons de navigation).
+     */
+    public void initCLPanel() {
         stylizeButton(menuCard);
         stylizeButton(levelsCard);
         stylizeButton(gameCard);
@@ -80,14 +94,14 @@ public class MenuView extends JFrame {
         cardLayoutPanel.setBackground(green);
     }
 
-    public void initMenu() { // Initialise le Menu de démarrage
+    /**
+     * Initialise le Menu de démarrage (titre du jeu, bouton mute).
+     */
+    public void initMenu() {
         titre = new JLabel("QuadLine");
         titre.setFont(new Font("Arial", Font.BOLD, 60));
         titre.setForeground(Color.WHITE);
         titre.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        settingsCard = new JButton("Paramètres");
-        stylizeButton(settingsCard);
 
         muteButton = new JButton("Mute");
         stylizeButton(muteButton);
@@ -96,13 +110,14 @@ public class MenuView extends JFrame {
         menuPanel.setBackground(black);
 
         menuPanel.add(titre);
-        menuPanel.add(Box.createVerticalStrut(5));
-        menuPanel.add(settingsCard);
-        menuPanel.add(Box.createVerticalStrut(10));
+        menuPanel.add(Box.createVerticalStrut(15));
         menuPanel.add(muteButton);
     }
 
-    public void initNiveaux() { // Initialise le menu de choix des niveaux
+    /**
+     * Initialise le menu de choix des niveaux.
+     */
+    public void initNiveaux() {
         levelsPanel.setBackground(black);
         levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
         levelsPanel.add(Box.createVerticalStrut(5));
@@ -120,6 +135,11 @@ public class MenuView extends JFrame {
         }
     }
 
+    /**
+     * Crée un nouveau bouton pour un niveau donné.
+     *
+     * @param level Le numéro du niveau.
+     */
     public void newLevelButton(int level) {
         JButton levelButton = new JButton("Niveau " + level);
         levelButton.putClientProperty("level", level);
@@ -127,6 +147,11 @@ public class MenuView extends JFrame {
         levelButtonList.add(levelButton);
     }
 
+    /**
+     * Applique un style uniforme à un bouton.
+     *
+     * @param button Le bouton à styliser.
+     */
     public void stylizeButton(JButton button) {
         button.setBackground(pink);
         button.setForeground(Color.WHITE);
@@ -135,39 +160,67 @@ public class MenuView extends JFrame {
         button.setBorderPainted(false);
     }
 
-    public List<JButton> getLevelButtonList() {
-        return levelButtonList;
-    }
-
-    public JButton getMenuCard() {
-        return menuCard;
-    }
-
-    public JButton getLevelsCard() {
-        return levelsCard;
-    }
-
-    public JButton getGameCard() {
-        return gameCard;
-    }
-
-    public CardLayout getCardLayout() {
-        return cardLayout;
-    }
-
-    public JPanel getMainPanel() {
-        return mainPanel;
-    }
-
-    public JButton getMuteButton() {
-        return muteButton;
-    }
-
+    /**
+     * Remplace l'ancien écran de jeu par un nouveau.
+     *
+     * @param newGridView Le nouveau GridView à afficher.
+     */
     public void setGamePanel(GridView newGridView) {
         mainPanel.remove(gamePanel);
         gamePanel = newGridView;
         mainPanel.add(gamePanel, "Jeu");
         revalidate();
         repaint();
+    }
+
+    // GETTERS
+
+    /**
+     * Getter de liste de levelButton.
+     */
+    public List<JButton> getLevelButtonList() {
+        return levelButtonList;
+    }
+
+    /**
+     * Getter de menuCard.
+     */
+    public JButton getMenuCard() {
+        return menuCard;
+    }
+
+    /**
+     * Getter de levelsCard.
+     */
+    public JButton getLevelsCard() {
+        return levelsCard;
+    }
+
+    /**
+     * Getter de gameCard.
+     */
+    public JButton getGameCard() {
+        return gameCard;
+    }
+
+    /**
+     * Getter de cardLayout.
+     */
+    public CardLayout getCardLayout() {
+        return cardLayout;
+    }
+
+    /**
+     * Getter de mainPanel.
+     */
+    public JPanel getMainPanel() {
+        return mainPanel;
+    }
+
+    /**
+     * Getter de muteButton.
+     */
+    public JButton getMuteButton() {
+        return muteButton;
     }
 }

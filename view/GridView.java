@@ -13,6 +13,11 @@ import javax.swing.border.Border;
 import model.*;
 import ressources.Sound.Sound;
 
+/**
+ * Représente la grille de jeu, affichée comme une matrice de JPanel.
+ * Elle gère l'affichage, les clics sur les cellules, les lignes (actives)
+ * et vertes (fins), ainsi que la détection de la victoire.
+ */
 public class GridView extends JPanel {
     private int rows;
     private int cols;
@@ -41,6 +46,9 @@ public class GridView extends JPanel {
         initializePanels();
     }
 
+    /**
+     * Initialise les panneaux de la grille et y ajoute un écouteur de clic.
+     */
     public void initializePanels() {
 
         // Créé le tableau de Squares inital (càd y compris les Squares
@@ -65,13 +73,12 @@ public class GridView extends JPanel {
                 add(panel);
             }
         }
-
         updateBorders(); // Rafraichie la page
     }
 
     /**
      * Met à jour l'affichage des bordures autour des cellules pour refléter
-     * la position des lignes noires (rouge) et des lignes de fin (vert).
+     * la position des lignes (rouge) et des lignes de fin (vert).
      * Vérifie également les conditions de victoire.
      */
     public void updateBorders() {
@@ -84,9 +91,6 @@ public class GridView extends JPanel {
         Map<Form, int[]> redBordersByForm = new HashMap<>();
 
         for (BlackLine blackLine : controller.getBlackLines()) {
-            for (EndLine endline : controller.getEndLines()) {
-
-            }
             if (blackLine == null || blackLine.getCurrentSide() == null
                     || blackLine.getCurrentSide().getParentForm() == null) {
                 continue;
@@ -174,35 +178,59 @@ public class GridView extends JPanel {
         }
     }
 
+    /**
+     * Getter de Map de panel et de tableau de int.
+     */
     public Map<JPanel, int[]> getPanelPositions() {
         return panelPositions;
     }
 
+    /**
+     * Getter de panels.
+     */
     public JPanel[][] getPanels() {
         return panels;
     }
 
+    /**
+     * Getter de forms.
+     */
     public Form[][] getForms() {
         return forms;
     }
 
+    /**
+     * Getter de rows.
+     */
+    public int getRows() {
+        return rows;
+    }
+
+    /**
+     * Getter de cols.
+     */
+    public int getCols() {
+        return cols;
+    }
+
+    /**
+     * Getter de hasStarted.
+     */
+    public boolean isHasStarted() {
+        return hasStarted;
+    }
+
+    /**
+     * Setter de rows et cols.
+     */
     public void setRowsCols(int rows, int cols) {
         this.rows = rows;
         this.cols = cols;
     }
 
-    public int getRows() {
-        return rows;
-    }
-
-    public int getCols() {
-        return cols;
-    }
-
-    public boolean isHasStarted() {
-        return hasStarted;
-    }
-
+    /**
+     * Setter de hasStarted.
+     */
     public void setHasStarted(boolean hasStarted) {
         this.hasStarted = hasStarted;
     }
