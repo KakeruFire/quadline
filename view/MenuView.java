@@ -107,10 +107,13 @@ public class MenuView extends JFrame {
         levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
         levelsPanel.add(Box.createVerticalStrut(5));
 
-        newLevelButton(1);
+        for (int i = 1; i <= 7; i++) {
+            newLevelButton(i);
+        }
 
         for (JButton btn : levelButtonList) {
             levelsPanel.add(btn);
+            levelsPanel.add(Box.createVerticalStrut(15)); // espace entre les boutons
             btn.addActionListener(e -> {
                 controller.levelClicked(btn);
             });

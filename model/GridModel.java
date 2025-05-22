@@ -16,8 +16,11 @@ public class GridModel {
     }
 
     /**
-     * constructeur rajouter parametre exemple view ou controlleur
      * Gère le clic sur une cellule de la grille.
+     * 
+     * @param x entier indiquant le x de la cellule.
+     * @param y entier indiquant le x de la cellule.
+     * @param blackLines List de blacklines qui seraient sur la grille.
      */
     public void onSquareClick(int x, int y, List<BlackLine> blackLines) {
         for (BlackLine blackLine : blackLines) {
@@ -69,6 +72,9 @@ public class GridModel {
         return false;
     }
 
+    /**
+     * Getter de Forms.
+     */
     public Form[][] getForms() {
         return forms;
     }

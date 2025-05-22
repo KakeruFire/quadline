@@ -10,6 +10,11 @@ import ressources.Sound.*;
 import view.GridView;
 import view.MenuView;;
 
+/**
+ * Contrôleur principal de l'application. 
+ * Il gère les interactions entre les vues (MenuView, GridView), les modèles (GridModel, Level),
+ * la navigation entre les écrans, et le son.
+ */
 public class Controller {
     private MenuView menu;
     private GridView view;
@@ -21,8 +26,10 @@ public class Controller {
     private boolean isMuted = false;
     private Sound backgroundMusic;
 
+    /**
+     * Constructeur principal : initialise le modèle, les vues et le son.
+     */
     public Controller() {
-
         this.levelManager = new LevelManager(1, this);
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
@@ -34,6 +41,10 @@ public class Controller {
         menu.setVisible(true);
     }
 
+    /**
+     * Initialise les actions des boutons du menu.
+     * Gère le changement de vue et les effets sonores associés.
+     */
     private void initController() {
         menu.getMenuCard().addActionListener(e -> {
             menu.getCardLayout().show(menu.getMainPanel(), "Menu");
@@ -73,6 +84,9 @@ public class Controller {
         });
     }
 
+    /**
+     * Initialise et joue la musique de fond en boucle si non muet.
+     */
     public void initSound() {
         Sound sound1 = new Sound(folder + "backtheme.wav");
         Sound sound2 = new Sound(folder + "back1.wav");
@@ -86,6 +100,20 @@ public class Controller {
         }
     }
 
+    /**
+     * Gère le clic sur une case de la grille.
+     * @param panelPositions Positions des panels dans la grille.
+     * @param panel Panel cliqué.
+     */
+    public void initPanel(Map<JPanel, int[]> panelPositions, JPanel panel) {
+        int[] position = panelPositions.get(panel);
+        model.onSquareClick(position[0], position[1], getBlackLines());
+    }
+
+    /**
+     * Gère le clic sur un bouton de niveau : charge le niveau choisi.
+     * @param button Le bouton cliqué contenant la propriété "level".
+     */
     public void levelClicked(JButton button) { // Permet d'initier le niveau choisit
         Object choosenLevel = button.getClientProperty("level");
         int levelIndex = (int) choosenLevel;
@@ -101,35 +129,9 @@ public class Controller {
         menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
     }
 
-    public void initPanel(Map<JPanel, int[]> panelPositions, JPanel panel) {
-        int[] position = panelPositions.get(panel);
-        model.onSquareClick(position[0], position[1], getBlackLines());
-    }
-
-    public GridView getView() {
-        return view;
-    }
-
-    public List<BlackLine> getBlackLines() {
-        return currentLevel.getBlackLines();
-    }
-
-    public List<EndLine> getEndLines() {
-        return currentLevel.getEndLines();
-    }
-
-    public void setCurrentLevel(Level currentLevel) {
-        this.currentLevel = currentLevel;
-    }
-
-    public Level getCurrentLevel() {
-        return currentLevel;
-    }
-
-    public GridModel getModel() {
-        return model;
-    }
-
+    /**
+     * Charge le niveau suivant dans la progression.
+     */
     public void loadNextLevel() {
         levelManager.loadNextLevel();
         this.currentLevel = levelManager.getLevel();
@@ -138,5 +140,47 @@ public class Controller {
         this.panels = view.getPanels();
         menu.setGamePanel(view);
         menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
+    }
+
+    /**
+     * Getter de view.
+     */
+    public GridView getView() {
+        return view;
+    }
+
+    /**
+     * Getter de liste de blackLines.
+     */
+    public List<BlackLine> getBlackLines() {
+        return currentLevel.getBlackLines();
+    }
+
+    /**
+     * Getter de liste d'endLines.
+     */
+    public List<EndLine> getEndLines() {
+        return currentLevel.getEndLines();
+    }
+
+    /**
+     * Getter de currentLevel.
+     */
+    public Level getCurrentLevel() {
+        return currentLevel;
+    }
+
+    /**
+     * Getter de model.
+     */
+    public GridModel getModel() {
+        return model;
+    }
+
+    /**
+     * Setter de currentLevel.
+     */
+    public void setCurrentLevel(Level currentLevel) {
+        this.currentLevel = currentLevel;
     }
 }
