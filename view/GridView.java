@@ -87,36 +87,6 @@ public class GridView extends JPanel {
         for (BlackLine blackLine : controller.getBlackLines()) {
             for (EndLine endline : controller.getEndLines()) {
 
-                /*
-                 * if((endline.getSide() == blackLine.getCurrentSide() &&
-                 * endline.getSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())
-                 * || (endline.getSide().getConnectedSide() ==
-                 * blackLine.getCurrentSide().getConnectedSide() &&
-                 * endline.getSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())
-                 * || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() &&
-                 * endline.getSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())
-                 * || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() &&
-                 * endline.getSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())
-                 * || (endline.getSide() == blackLine.getCurrentSide() &&
-                 * endline.getSide().getConnectedSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())
-                 * || (endline.getSide().getConnectedSide() ==
-                 * blackLine.getCurrentSide().getConnectedSide() &&
-                 * endline.getSide().getConnectedSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())
-                 * || (endline.getSide().getConnectedSide() == blackLine.getCurrentSide() &&
-                 * endline.getSide().getConnectedSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())
-                 * || (endline.getSide() == blackLine.getCurrentSide().getConnectedSide() &&
-                 * endline.getSide().getConnectedSide().getParentForm() ==
-                 * blackLine.getCurrentSide().getParentForm())){
-                 * //checkVictory()
-                 * }
-                 */
             }
             if (blackLine == null || blackLine.getCurrentSide() == null
                     || blackLine.getCurrentSide().getParentForm() == null) {
@@ -201,7 +171,9 @@ public class GridView extends JPanel {
             JOptionPane.showMessageDialog(this,
                     "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",
                     "Victoire", JOptionPane.INFORMATION_MESSAGE);
+            controller.loadNextLevel();
         }
+        
     }
 
     public Map<JPanel, int[]> getPanelPositions() {

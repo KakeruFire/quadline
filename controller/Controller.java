@@ -20,9 +20,11 @@ public class Controller {
     JPanel[][] panels;
     private boolean isMuted = false;
     private Sound backgroundMusic;
+    private int currentLevelIndex;
     public Controller() {
 
         this.levelManager = new LevelManager(1, this);
+        this.currentLevelIndex = 1;
         this.currentLevel = levelManager.getLevel();
         this.view = levelManager.getGrid();
         this.menu = new MenuView(view, this);
@@ -129,4 +131,14 @@ public class Controller {
     public GridModel getModel() {
         return model;
     }
+    
+    public void loadNextLevel() {
+    levelManager.loadNextLevel();
+    this.currentLevel = levelManager.getLevel();
+    this.view = levelManager.getGrid();
+    this.model = new GridModel(view.getRows(), view.getCols(), view);
+    this.panels = view.getPanels();
+    menu.setGamePanel(view);
+    menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
+}
 }
