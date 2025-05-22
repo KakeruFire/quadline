@@ -157,7 +157,7 @@ public class MenuView extends JFrame {
     }
 
     public JButton getMuteButton() {
-    return muteButton;
+        return muteButton;
     }
 
     public void setGamePanel(GridView newGridView) {

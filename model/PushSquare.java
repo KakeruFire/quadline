@@ -65,7 +65,8 @@ public class PushSquare extends Square {
                             Side targetSide = nextForm.getSideList().get(sideIndex);
                             blackLine.moveTo(targetSide);
                         } else {
-                            // Si aucun Form n'existe à la prochaine position, la BlackLine sort de la grille
+                            // Si aucun Form n'existe à la prochaine position, la BlackLine sort de la
+                            // grille
                             blackLine.moveTo(null);
                         }
                     }

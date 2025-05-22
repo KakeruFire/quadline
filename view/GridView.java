@@ -66,7 +66,6 @@ public class GridView extends JPanel {
             }
         }
 
-        
         updateBorders(); // Rafraichie la page
     }
 
@@ -158,7 +157,7 @@ public class GridView extends JPanel {
             for (BlackLine blackLine : controller.getBlackLines()) {
                 if (blackLine.getCurrentSide() == endLine.getSide()) {
                     matched = true;
-                    hasStarted =true ;
+                    hasStarted = true;
                     break;
                 }
             }
@@ -166,14 +165,13 @@ public class GridView extends JPanel {
         }
 
         if (hasStarted && !checks.contains(false)) {
-            Sound sound0 = new Sound("ressources\\Sound\\res\\"+"success_sound.wav");
+            Sound sound0 = new Sound("ressources\\Sound\\res\\" + "success_sound.wav");
             sound0.play();
             JOptionPane.showMessageDialog(this,
                     "🎉 BRAVO ! Vous avez atteint toutes les lignes d'arrivée !",
                     "Victoire", JOptionPane.INFORMATION_MESSAGE);
             controller.loadNextLevel();
         }
-        
     }
 
     public Map<JPanel, int[]> getPanelPositions() {

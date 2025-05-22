@@ -17,17 +17,47 @@ public class Side {
         this.endLine = null;
     }
 
-    public int getLabel() { return label; }
-    public Side getNext() { return next; }
-    public void setNext(Side next) { this.next = next; }
-    public Side getConnectedSide() { return connectedSide; }
-    public void setConnectedSide(Side connectedSide) { this.connectedSide = connectedSide; }
-    public BlackLine getBlackLine() { return blackLine; }
-    public void setBlackLine(BlackLine blackLine) { this.blackLine = blackLine; }
-    public EndLine getEndLine() { return endLine; }
-    public void setEndLine(EndLine endLine) { this.endLine = endLine; }
-    public Form getParentForm() { return parentForm; }
-    
+    public int getLabel() {
+        return label;
+    }
+
+    public Side getNext() {
+        return next;
+    }
+
+    public void setNext(Side next) {
+        this.next = next;
+    }
+
+    public Side getConnectedSide() {
+        return connectedSide;
+    }
+
+    public void setConnectedSide(Side connectedSide) {
+        this.connectedSide = connectedSide;
+    }
+
+    public BlackLine getBlackLine() {
+        return blackLine;
+    }
+
+    public void setBlackLine(BlackLine blackLine) {
+        this.blackLine = blackLine;
+    }
+
+    public EndLine getEndLine() {
+        return endLine;
+    }
+
+    public void setEndLine(EndLine endLine) {
+        this.endLine = endLine;
+    }
+
+    public Form getParentForm() {
+        return parentForm;
+    }
+
     // Méthode spécial pour teleporter
-    public void onBlackLineEnter(BlackLine blackLine) {}
+    public void onBlackLineEnter(BlackLine blackLine) {
+    }
 }

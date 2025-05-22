@@ -6,18 +6,20 @@ import view.GridView;
 public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
-    private GridView view ;
+    private GridView view;
+
     public GridModel(int rows, int cols, GridView view) {
         this.rows = rows;
         this.cols = cols;
         this.forms = new Form[rows][cols];
-        this.view=view;
+        this.view = view;
     }
 
-    /** constructeur rajouter parametre exemple view ou controlleur
+    /**
+     * constructeur rajouter parametre exemple view ou controlleur
      * Gère le clic sur une cellule de la grille.
      */
-    public void onSquareClick(int x, int y,List<BlackLine> blackLines) {
+    public void onSquareClick(int x, int y, List<BlackLine> blackLines) {
         for (BlackLine blackLine : blackLines) {
             if (blackLine == null || blackLine.getCurrentSide() == null || view.getForms()[x][y] == null) {
                 System.out.println("Erreur Start OnSquareClick");
@@ -57,7 +59,7 @@ public class GridModel {
     private boolean tryMoveToAdjacentSide(int nx, int ny, int sideIndex, Side currentSide, BlackLine blackLine) {
         if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && view.getForms()[nx][ny] != null) {
             Side adjacentSide = view.getForms()[nx][ny].getSideByIndex(sideIndex);
-            if (  adjacentSide.getBlackLine() != null &&
+            if (adjacentSide.getBlackLine() != null &&
                     adjacentSide.getBlackLine().getCurrentSide() == currentSide) {
                 blackLine.moveTo(currentSide.getConnectedSide().getNext());
                 System.out.println("Déplacement réalisé");
@@ -66,7 +68,7 @@ public class GridModel {
         }
         return false;
     }
-    
+
     public Form[][] getForms() {
         return forms;
     }

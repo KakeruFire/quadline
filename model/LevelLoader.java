@@ -36,7 +36,11 @@ public class LevelLoader {
         while (i < lines.size()) {
             if (lines.get(i).startsWith("#")) {
                 String letter = lines.get(i).substring(2).trim();
-                String[] sideTypes = lines.get(i + 1).trim().split("\\s+"); //Lit la ligne décrivant les types de chaques sides (.trim() va retire les potentiels espaces au début et à la fin de ligne et .split("\\s+") coupe la ligne pour chaque espace(s) entre)
+                String[] sideTypes = lines.get(i + 1).trim().split("\\s+"); // Lit la ligne décrivant les types de
+                                                                            // chaques sides (.trim() va retire les
+                                                                            // potentiels espaces au début et à la fin
+                                                                            // de ligne et .split("\\s+") coupe la ligne
+                                                                            // pour chaque espace(s) entre)
                 String[] blackLinePositions = lines.get(i + 2).trim().split("\\s+");
                 String reverseFlag = lines.get(i + 3).trim(); // récupère reverse ou normal
 
@@ -46,7 +50,8 @@ public class LevelLoader {
                 } else if (reverseFlag.equalsIgnoreCase("normal")) {
                     isReverse = false;
                 } else {
-                    throw new IOException("Erreur de format : la ligne " + (i + 3) + " doit être 'reverse' ou 'normal'");
+                    throw new IOException(
+                            "Erreur de format : la ligne " + (i + 3) + " doit être 'reverse' ou 'normal'");
                 }
 
                 Square square = new Square(isReverse);

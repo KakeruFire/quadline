@@ -30,23 +30,26 @@ public class BlackLine {
     public void moveToConnectedNext() {
         if (currentSide.getConnectedSide() != null) {
             moveTo(currentSide.getConnectedSide().getNext());
+        } else {
+            System.out.println("Pas de side connecté");
         }
-        else{ System.out.println ("Pas de side connecté");}
     }
 
     public Side getCurrentSide() {
         return currentSide;
     }
 
-    /*public java.util.List<Side> getPossibleNextSides() {
-        java.util.List<Side> nextSides = new java.util.ArrayList<>();
-        if (currentSide != null) {
-            nextSides.add(currentSide.getNext());
-            if (currentSide.getConnectedSide() != null &&
-                currentSide.getType() != SideType.TELEPORTER) {
-                nextSides.add(currentSide.getConnectedSide().getNext());
-            }
-        }
-        return nextSides;
-    }*/
+    /*
+     * public java.util.List<Side> getPossibleNextSides() {
+     * java.util.List<Side> nextSides = new java.util.ArrayList<>();
+     * if (currentSide != null) {
+     * nextSides.add(currentSide.getNext());
+     * if (currentSide.getConnectedSide() != null &&
+     * currentSide.getType() != SideType.TELEPORTER) {
+     * nextSides.add(currentSide.getConnectedSide().getNext());
+     * }
+     * }
+     * return nextSides;
+     * }
+     */
 }

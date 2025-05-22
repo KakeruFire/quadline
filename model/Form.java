@@ -25,7 +25,7 @@ public abstract class Form {
         for (int i = 0; i < size; i++) {
             Side currentSide = sideList.get(i);
             Side nextSide = reverse ? sideList.get((i - 1 + size) % size)
-                                    : sideList.get((i + 1) % size);
+                    : sideList.get((i + 1) % size);
             currentSide.setNext(nextSide);
         }
     }
@@ -37,14 +37,13 @@ public abstract class Form {
         if (validateIndexes(sideIndex1, otherForm, sideIndex2)) {
             TeleporterSide thisSide = new TeleporterSide(sideIndex1, this);
             TeleporterSide otherSide = new TeleporterSide(sideIndex2, otherForm);
-            
+
             replaceSide(sideIndex1, thisSide);
             otherForm.replaceSide(sideIndex2, otherSide);
-            
+
             thisSide.setConnectedSide(otherSide);
             otherSide.setConnectedSide(thisSide);
-        }
-        else{
+        } else {
             throw new IllegalArgumentException("l'index du cote est invalide pour le téléporteur");
         }
     }
@@ -54,7 +53,7 @@ public abstract class Form {
      */
     public void connectSide(int sideIndex, Form otherForm, int otherSideIndex) {
         if (sideIndex >= 0 && sideIndex < sideList.size() &&
-            otherSideIndex >= 0 && otherSideIndex < otherForm.getNumSides()) {
+                otherSideIndex >= 0 && otherSideIndex < otherForm.getNumSides()) {
 
             Side thisSide = sideList.get(sideIndex);
             Side otherSide = otherForm.getSideList().get(otherSideIndex);
@@ -82,7 +81,7 @@ public abstract class Form {
 
     private boolean validateIndexes(int sideIndex1, Form otherForm, int sideIndex2) {
         return sideIndex1 >= 0 && sideIndex1 < sideList.size() &&
-               sideIndex2 >= 0 && sideIndex2 < otherForm.getNumSides();
+                sideIndex2 >= 0 && sideIndex2 < otherForm.getNumSides();
     }
 
     public Side getSideByIndex(int index) {

@@ -107,7 +107,7 @@ public class Level {
     public int getCols() {
         return cols;
     }
-    
+
     public int getIndex() {
         return index;
     }
@@ -116,7 +116,7 @@ public class Level {
         this.index = index;
     }
 
-    public void updateBorders(){
+    public void updateBorders() {
         updateBorders();
     }
 }
