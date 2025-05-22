@@ -180,6 +180,8 @@ public class LevelManager {
         loadLevel(currentLevelIndex);
     }
 
+    // * Getter
+
     /**
      * Getter de grid (view).
      */

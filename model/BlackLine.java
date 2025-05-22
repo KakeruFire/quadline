@@ -1,13 +1,27 @@
 package model;
 
+/**
+ * Représente une ligne rouge qui se déplace sur les côtés des formes.
+ * Elle suit un chemin défini par les connexions entre les côtés (Side).
+ */
 public class BlackLine {
     private Side currentSide;
 
+    /**
+     * Crée une BlackLine sur un côté de départ.
+     *
+     * @param startingSide Le côté de départ de la ligne rouge.
+     */
     public BlackLine(Side startingSide) {
         this.currentSide = startingSide;
         startingSide.setBlackLine(this);
     }
 
+    /**
+     * Déplace la BlackLine vers un nouveau côté.
+     *
+     * @param newSide Le nouveau côté cible.
+     */
     public void moveTo(Side newSide) {
         if (this.currentSide != null) {
             this.currentSide.setBlackLine(null); // Retire la BlackLine du côté actuel
@@ -21,12 +35,19 @@ public class BlackLine {
         }
     }
 
+    /**
+     * Déplace la BlackLine vers le côté suivant, si disponible.
+     */
     public void moveToNext() {
         if (currentSide.getNext() != null) {
             moveTo(currentSide.getNext());
         }
     }
 
+    /**
+     * Déplace la BlackLine vers le côté connecté, puis vers le suivant.
+     * Utile pour passer d'une forme à une autre.
+     */
     public void moveToConnectedNext() {
         if (currentSide.getConnectedSide() != null) {
             moveTo(currentSide.getConnectedSide().getNext());
@@ -35,6 +56,9 @@ public class BlackLine {
         }
     }
 
+    /**
+     * Getter de currentSide.
+     */
     public Side getCurrentSide() {
         return currentSide;
     }

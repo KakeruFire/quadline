@@ -178,6 +178,8 @@ public class GridView extends JPanel {
         }
     }
 
+    // * Getters
+
     /**
      * Getter de Map de panel et de tableau de int.
      */

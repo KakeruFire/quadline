@@ -173,7 +173,7 @@ public class MenuView extends JFrame {
         repaint();
     }
 
-    // GETTERS
+    // * GETTERS
 
     /**
      * Getter de liste de levelButton.

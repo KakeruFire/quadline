@@ -3,11 +3,22 @@ package model;
 import java.util.List;
 import view.GridView;
 
+/**
+ * Modèle de la grille contenant des formes interactives.
+ * Gère les clics et les interactions entre les lignes noires et les formes.
+ */
 public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
     private GridView view;
 
+    /**
+     * Initialise le modèle de la grille.
+     *
+     * @param rows Nombre de lignes.
+     * @param cols Nombre de colonnes.
+     * @param view Vue associée à ce modèle.
+     */
     public GridModel(int rows, int cols, GridView view) {
         this.rows = rows;
         this.cols = cols;
@@ -72,7 +83,7 @@ public class GridModel {
     }
 
     /**
-     * Getter de Forms.
+     * Getter de forms.
      */
     public Form[][] getForms() {
         return forms;

@@ -3,8 +3,18 @@ package model;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Classe utilitaire chargée de lire et de construire un niveau à partir d'un fichier texte.
+ */
 public class LevelLoader {
 
+    /**
+     * Charge un niveau depuis un fichier donné.
+     *
+     * @param filePath chemin vers le fichier contenant la définition du niveau
+     * @return le niveau construit à partir du fichier
+     * @throws IOException si le fichier est mal formé ou introuvable
+     */
     public static Level loadFromFile(String filePath) throws IOException {
         BufferedReader reader = new BufferedReader(new FileReader(filePath));
         List<String> lines = reader.lines().toList();
@@ -26,7 +36,7 @@ public class LevelLoader {
 
         Level level = new Level(gridHeight, gridWidth);
 
-        // a chacune des lettres il va associers différents configurations
+        // A chacune des lettres il va associer différentes configurations
         Map<String, Square> letterToSquare = new HashMap<>();
         Map<String, String[]> sideDefinitions = new HashMap<>();
         Map<String, String[]> blackLineDefinitions = new HashMap<>();
@@ -64,7 +74,7 @@ public class LevelLoader {
             }
         }
 
-        // places les Square sur la grille
+        // Place les Square sur la grille
         for (int row = 0; row < gridHeight; row++) {
             for (int col = 0; col < gridWidth; col++) {
                 String letter = gridLetters.get(row).get(col);
@@ -75,7 +85,7 @@ public class LevelLoader {
             }
         }
 
-        // appliques les différents types de Sides et rajoute les blacklines
+        // Applique les différents types de Sides et rajoute les blackLines
         for (Map.Entry<String, Square> entry : letterToSquare.entrySet()) {
             String letter = entry.getKey();
             Square square = entry.getValue();
@@ -103,7 +113,7 @@ public class LevelLoader {
             }
         }
 
-        // connecte les teleporters deux par deux
+        // Connecte les téléporters deux par deux
         if (teleporters.size() % 2 != 0) {
             throw new IOException("Nombre impair de TeleporterSide détecté : chaque téléporteur doit avoir une paire.");
         }

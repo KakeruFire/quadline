@@ -2,19 +2,31 @@ package model;
 
 import java.util.List;
 
+/**
+ * Représente un carré spécial qui pousse les BlackLines dans une direction donnée.
+ */
 public class PushSquare extends Square {
     private final Direction pushDirection;
 
+    /**
+     * Crée un PushSquare avec une direction de poussée donnée.
+     *
+     * @param reverse        si l’ordre des côtés est inversé
+     * @param pushDirection  direction vers laquelle les BlackLines sont poussées
+     */
     public PushSquare(boolean reverse, Direction pushDirection) {
         super(reverse);
         this.pushDirection = pushDirection;
     }
 
-    public Direction getPushDirection() {
-        return pushDirection;
-    }
-
-    // Méthode pour activer le push
+    /**
+     * Active l'effet de poussée sur les BlackLines présentes dans le niveau.
+     * Méthode pour activer le push.
+     *
+     * @param level le niveau en cours
+     * @param row   ligne du PushSquare
+     * @param col   colonne du PushSquare
+     */
     public void activatePush(Level level, int row, int col) {
         List<BlackLine> blackLines = level.getBlackLines();
         int dx = 0, dy = 0;
@@ -73,5 +85,12 @@ public class PushSquare extends Square {
                 }
             }
         }
+    }
+
+    /**
+     * Getter de pushDirection.
+     */
+    public Direction getPushDirection() {
+        return pushDirection;
     }
 }

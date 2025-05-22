@@ -142,6 +142,8 @@ public class Controller {
         menu.getCardLayout().show(menu.getMainPanel(), "Jeu");
     }
 
+    // * Getter
+
     /**
      * Getter de view.
      */
