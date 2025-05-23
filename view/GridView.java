@@ -159,7 +159,7 @@ public class GridView extends JPanel {
             boolean matched = false;
 
             for (BlackLine blackLine : controller.getBlackLines()) {
-                if (blackLine.getCurrentSide() == endLine.getSide()) {
+                if (blackLine.getCurrentSide() == endLine.getSide()||blackLine.getCurrentSide().getConnectedSide() == endLine.getSide()) {
                     matched = true;
                     hasStarted = true;
                     break;
