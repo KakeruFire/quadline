@@ -43,7 +43,6 @@ public class BacktrackingCheck {
                 if (current.getEndLine() != null) {
                     pathFound = true;
                     minDistance = Math.min(minDistance, state.distance);
-                    continue;
                 }
 
                 // cas ou veux acceder au next de la liste on récupere sa valeur et on le visite
@@ -60,7 +59,7 @@ public class BacktrackingCheck {
                     Side connected = connectedSide.getNext();
                     if (connected != null && !visited.contains(connected)) {
                         visited.add(connected);
-                        stack.push(new State(connected, state.distance + 1));}
+                        stack.push(new State(connected, state.distance+1));}
                 }
             }
         }

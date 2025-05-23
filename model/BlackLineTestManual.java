@@ -21,6 +21,11 @@ public class BlackLineTestManual {
         squareA.getSideByIndex(1).setBlackLine(blackLine);
         level.addBlackLine(blackLine); // Ajouter la BlackLine au niveau
 
+        EndLine endLine7 = new EndLine(squareA.getSideByIndex(3)); // left
+        squareA.getSideByIndex(3).setEndLine(endLine7);
+        level.addEndLine(endLine7);
+
+        BacktrackingCheck.runBacktrackingCheck(level.getBlackLines());
         System.out.println("=== Test de déplacement de la BlackLine ===");
 
         // Test 1 : Déplacement au sein du même Square
