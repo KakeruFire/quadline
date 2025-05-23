@@ -1,6 +1,5 @@
 package controller;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -74,11 +73,11 @@ public class LevelManager {
                     }
                 }
                 Square squareE3 = squareMap.get(List.of(3, 2));
-                EndLine endLine3 = new EndLine(squareE3.getSideByIndex(0)); // top
+                EndLine endLine3 = new EndLine(squareE3.getSideByIndex(0));
                 level.addEndLine(endLine3);
 
                 Square squareB3 = squareMap.get(List.of(5, 4));
-                BlackLine blackLine3 = new BlackLine(squareB3.getSideByIndex(2)); // bottom
+                BlackLine blackLine3 = new BlackLine(squareB3.getSideByIndex(2)); 
                 level.addBlackLine(blackLine3);
                 break;
 
@@ -89,11 +88,11 @@ public class LevelManager {
                     }
                 }
                 Square squareE4 = squareMap.get(List.of(1, 2));
-                EndLine endLine4 = new EndLine(squareE4.getSideByIndex(3)); // left
+                EndLine endLine4 = new EndLine(squareE4.getSideByIndex(3));
                 level.addEndLine(endLine4);
 
                 Square squareB4 = squareMap.get(List.of(6, 3));
-                BlackLine blackLine4 = new BlackLine(squareB4.getSideByIndex(1)); // right
+                BlackLine blackLine4 = new BlackLine(squareB4.getSideByIndex(1)); 
                 level.addBlackLine(blackLine4);
                 break;
 
@@ -104,11 +103,11 @@ public class LevelManager {
                     }
                 }
                 Square squareE5 = squareMap.get(List.of(3, 6));
-                EndLine endLine5 = new EndLine(squareE5.getSideByIndex(1)); // right
+                EndLine endLine5 = new EndLine(squareE5.getSideByIndex(1)); 
                 level.addEndLine(endLine5);
 
                 Square squareB5 = squareMap.get(List.of(4, 2));
-                BlackLine blackLine5 = new BlackLine(squareB5.getSideByIndex(3)); // left
+                BlackLine blackLine5 = new BlackLine(squareB5.getSideByIndex(3));
                 level.addBlackLine(blackLine5);
                 break;
 
@@ -119,11 +118,11 @@ public class LevelManager {
                     }
                 }
                 Square squareE6 = squareMap.get(List.of(0, 0));
-                EndLine endLine6 = new EndLine(squareE6.getSideByIndex(0)); // top
+                EndLine endLine6 = new EndLine(squareE6.getSideByIndex(0)); 
                 level.addEndLine(endLine6);
 
                 Square squareB6 = squareMap.get(List.of(6, 9));
-                BlackLine blackLine6 = new BlackLine(squareB6.getSideByIndex(2)); // bottom
+                BlackLine blackLine6 = new BlackLine(squareB6.getSideByIndex(2)); 
                 level.addBlackLine(blackLine6);
                 break;
 
@@ -134,14 +133,112 @@ public class LevelManager {
                     }
                 }
                 Square squareE7 = squareMap.get(List.of(1, 1));
-                EndLine endLine7 = new EndLine(squareE7.getSideByIndex(3)); // left
+                EndLine endLine7 = new EndLine(squareE7.getSideByIndex(3)); 
                 level.addEndLine(endLine7);
 
                 Square squareB7 = squareMap.get(List.of(5, 5));
-                BlackLine blackLine7 = new BlackLine(squareB7.getSideByIndex(1)); // right
+                BlackLine blackLine7 = new BlackLine(squareB7.getSideByIndex(1)); 
                 level.addBlackLine(blackLine7);
                 break;
+            case 8:
+                for (int x = 1; x <= 6; x++) {
+                    for (int y = 1; y <= 6; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
 
+                // EndLines
+                Square squareE8_1 = squareMap.get(List.of(2, 2));
+                EndLine endLine8_1 = new EndLine(squareE8_1.getSideByIndex(0));
+                level.addEndLine(endLine8_1);
+
+                Square squareE8_2 = squareMap.get(List.of(5, 5));
+                EndLine endLine8_2 = new EndLine(squareE8_2.getSideByIndex(1));
+                level.addEndLine(endLine8_2);
+
+                // BlackLines
+                Square squareB8_1 = squareMap.get(List.of(3, 3));
+                BlackLine blackLine8_1 = new BlackLine(squareB8_1.getSideByIndex(2)); 
+                level.addBlackLine(blackLine8_1);
+
+                Square squareB8_2 = squareMap.get(List.of(4, 4));
+                BlackLine blackLine8_2 = new BlackLine(squareB8_2.getSideByIndex(3));
+                level.addBlackLine(blackLine8_2);
+                break;
+            case 9:
+                for (int x = 1; x <= 6; x++) {
+                    for (int y = 1; y <= 7; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+
+                // EndLines
+                Square squareE9_1 = squareMap.get(List.of(2, 1));
+                EndLine endLine9_1 = new EndLine(squareE9_1.getSideByIndex(0)); 
+                level.addEndLine(endLine9_1);
+
+                Square squareE9_2 = squareMap.get(List.of(6, 6));
+                EndLine endLine9_2 = new EndLine(squareE9_2.getSideByIndex(1)); 
+                level.addEndLine(endLine9_2);
+
+                Square squareE9_3 = squareMap.get(List.of(4, 4));
+                EndLine endLine9_3 = new EndLine(squareE9_3.getSideByIndex(2)); 
+                level.addEndLine(endLine9_3);
+
+                // BlackLines
+                Square squareB9_1 = squareMap.get(List.of(3, 2));
+                BlackLine blackLine9_1 = new BlackLine(squareB9_1.getSideByIndex(3)); 
+                level.addBlackLine(blackLine9_1);
+
+                Square squareB9_2 = squareMap.get(List.of(5, 3));
+                BlackLine blackLine9_2 = new BlackLine(squareB9_2.getSideByIndex(0)); 
+                level.addBlackLine(blackLine9_2);
+
+                Square squareB9_3 = squareMap.get(List.of(4, 5));
+                BlackLine blackLine9_3 = new BlackLine(squareB9_3.getSideByIndex(1)); 
+                level.addBlackLine(blackLine9_3);
+                break;
+            case 10:
+                for (int x = 1; x <= 6; x++) {
+                    for (int y = 1; y <= 8; y++) {
+                        squareMap.put(List.of(x, y), new Square(false));
+                    }
+                }
+
+                // EndLines
+                Square squareE10_1 = squareMap.get(List.of(2, 2));
+                EndLine endLine10_1 = new EndLine(squareE10_1.getSideByIndex(0));
+                level.addEndLine(endLine10_1);
+
+                Square squareE10_2 = squareMap.get(List.of(6, 2));
+                EndLine endLine10_2 = new EndLine(squareE10_2.getSideByIndex(1)); 
+                level.addEndLine(endLine10_2);
+
+                Square squareE10_3 = squareMap.get(List.of(3, 7));
+                EndLine endLine10_3 = new EndLine(squareE10_3.getSideByIndex(2)); 
+                level.addEndLine(endLine10_3);
+
+                Square squareE10_4 = squareMap.get(List.of(5, 8));
+                EndLine endLine10_4 = new EndLine(squareE10_4.getSideByIndex(3)); 
+                level.addEndLine(endLine10_4);
+
+                // BlackLines
+                Square squareB10_1 = squareMap.get(List.of(1, 3));
+                BlackLine blackLine10_1 = new BlackLine(squareB10_1.getSideByIndex(1)); 
+                level.addBlackLine(blackLine10_1);
+
+                Square squareB10_2 = squareMap.get(List.of(4, 2));
+                BlackLine blackLine10_2 = new BlackLine(squareB10_2.getSideByIndex(2)); 
+                level.addBlackLine(blackLine10_2);
+
+                Square squareB10_3 = squareMap.get(List.of(6, 6));
+                BlackLine blackLine10_3 = new BlackLine(squareB10_3.getSideByIndex(3)); 
+                level.addBlackLine(blackLine10_3);
+
+                Square squareB10_4 = squareMap.get(List.of(3, 8));
+                BlackLine blackLine10_4 = new BlackLine(squareB10_4.getSideByIndex(0)); 
+                level.addBlackLine(blackLine10_4);
+                break;
             default:
                 break;
         }

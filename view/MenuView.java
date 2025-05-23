@@ -122,7 +122,7 @@ public class MenuView extends JFrame {
         levelsPanel.setLayout(new BoxLayout(levelsPanel, BoxLayout.Y_AXIS));
         levelsPanel.add(Box.createVerticalStrut(5));
 
-        for (int i = 1; i <= 7; i++) {
+        for (int i = 1; i <= 10; i++) {
             newLevelButton(i);
         }
 
