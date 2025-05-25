@@ -155,4 +155,5 @@ public abstract class Form {
     public int getSideIndex(Side side) {
         return sideList.indexOf(side);
     }
+    public void activatePush(Level level, int row, int col) {}
 }

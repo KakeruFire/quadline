@@ -145,6 +145,10 @@ public class Level {
         return -1;
     }
 
+    public Square[][] getGrid() {
+        return grid;
+    }
+
     /**
      * Getter de rows.
      */

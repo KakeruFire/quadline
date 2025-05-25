@@ -38,61 +38,70 @@ public class LevelManager {
         switch (levelIndex) {
             case 1:
                 for (int x = 2; x <= 4; x++) {
-                    for (int y = 3; y <= 6; y++) {
-                        squareMap.put(List.of(x, y), new Square(false));
-                    }
+                    squareMap.put(List.of(x, 4), new Square(false));
                 }
-                Square squareE1 = squareMap.get(List.of(3, 4));
+                Square squareE1 = squareMap.get(List.of(2, 4));
                 EndLine el2 = new EndLine(squareE1.getSideByIndex(1));
                 level.addEndLine(el2);
 
-                Square squareB = squareMap.get(List.of(3, 4)); // carré où sera placé la blackline
-                BlackLine blackLine = new BlackLine(squareB.getSideByIndex(3)); // création de la blackline sur le carré
+                Square squareB = squareMap.get(List.of(4, 4)); 
+                BlackLine blackLine = new BlackLine(squareB.getSideByIndex(3)); 
                 level.addBlackLine(blackLine);
                 break;
 
             case 2:
                 for (int x = 1; x <= 4; x++) {
-                    for (int y = 3; y <= 6; y++) {
-                        squareMap.put(List.of(x, y), new Square(false));
-                    }
+                    squareMap.put(List.of(x, 4), new Square(false));
                 }
+                squareMap.put(List.of(1, 5), new Square(false));
                 Square squareE2 = squareMap.get(List.of(1, 5));
-                EndLine endLine2 = new EndLine(squareE2.getSideByIndex(1)); // par exemple côté haut
+                EndLine endLine2 = new EndLine(squareE2.getSideByIndex(1));
                 level.addEndLine(endLine2);
 
                 Square squareStart2 = squareMap.get(List.of(4, 4));
-                BlackLine blackLine2 = new BlackLine(squareStart2.getSideByIndex(3)); // par exemple côté bas
+                BlackLine blackLine2 = new BlackLine(squareStart2.getSideByIndex(3)); 
                 level.addBlackLine(blackLine2);
                 break;
 
             case 3:
-                for (int x = 2; x <= 6; x++) {
-                    for (int y = 1; y <= 5; y++) {
-                        squareMap.put(List.of(x, y), new Square(false));
-                    }
-                }
-                Square squareE3 = squareMap.get(List.of(3, 2));
-                EndLine endLine3 = new EndLine(squareE3.getSideByIndex(0));
-                level.addEndLine(endLine3);
+                squareMap.put(List.of(2, 1), new Square(false));
+                squareMap.put(List.of(2, 2), new Square(false));
+                squareMap.put(List.of(2, 3), new Square(true));
+                
+                squareMap.put(List.of(3, 3), new Square(false));
+                squareMap.put(List.of(3, 1), new Square(false));
+                squareMap.put(List.of(4, 1), new Square(false));
+                squareMap.put(List.of(4, 2), new Square(false));
+                squareMap.put(List.of(4, 3), new Square(false));
+                squareMap.put(List.of(5, 3), new Square(false));
+                squareMap.put(List.of(6, 3), new Square(false));
 
-                Square squareB3 = squareMap.get(List.of(5, 4));
-                BlackLine blackLine3 = new BlackLine(squareB3.getSideByIndex(2)); 
+                Square squareE3 = squareMap.get(List.of(6, 3));
+                EndLine el3 = new EndLine(squareE3.getSideByIndex(2));
+                level.addEndLine(el3);
+
+                Square squareB3 = squareMap.get(List.of(2, 1));
+                BlackLine blackLine3 = new BlackLine(squareB3.getSideByIndex(0));
                 level.addBlackLine(blackLine3);
                 break;
 
             case 4:
-                for (int x = 1; x <= 6; x++) {
-                    for (int y = 1; y <= 4; y++) {
-                        squareMap.put(List.of(x, y), new Square(false));
-                    }
-                }
-                Square squareE4 = squareMap.get(List.of(1, 2));
-                EndLine endLine4 = new EndLine(squareE4.getSideByIndex(3));
+                squareMap.put(List.of(1, 1), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(1, 2), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 1), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 2), new Square(false));
+                squareMap.put(List.of(3, 3), new Square(false));
+
+                squareMap.put(List.of(3, 1), new Square(false));
+                squareMap.put(List.of(2, 2), new Square(false)); 
+                squareMap.put(List.of(1, 3), new Square(false));
+
+                Square squareE4 = squareMap.get(List.of(2, 2));
+                EndLine endLine4 = new EndLine(squareE4.getSideByIndex(0));
                 level.addEndLine(endLine4);
 
-                Square squareB4 = squareMap.get(List.of(6, 3));
-                BlackLine blackLine4 = new BlackLine(squareB4.getSideByIndex(1)); 
+                Square squareB4 = squareMap.get(List.of(1, 1));
+                BlackLine blackLine4 = new BlackLine(squareB4.getSideByIndex(3));
                 level.addBlackLine(blackLine4);
                 break;
 

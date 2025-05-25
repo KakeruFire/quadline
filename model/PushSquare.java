@@ -27,7 +27,9 @@ public class PushSquare extends Square {
      * @param row   ligne du PushSquare
      * @param col   colonne du PushSquare
      */
+    @Override
     public void activatePush(Level level, int row, int col) {
+        System.err.println("jjjjjjjjjjj");
         List<BlackLine> blackLines = level.getBlackLines();
         int dx = 0, dy = 0;
         switch (this.pushDirection) {

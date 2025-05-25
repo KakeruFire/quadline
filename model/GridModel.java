@@ -11,7 +11,7 @@ public class GridModel {
     private final int rows, cols;
     private final Form[][] forms;
     private GridView view;
-
+    private Level level ; 
     /**
      * Initialise le modèle de la grille.
      *
@@ -19,11 +19,12 @@ public class GridModel {
      * @param cols Nombre de colonnes.
      * @param view Vue associée à ce modèle.
      */
-    public GridModel(int rows, int cols, GridView view) {
+    public GridModel(int rows, int cols, GridView view,Level level) {
         this.rows = rows;
         this.cols = cols;
         this.forms = new Form[rows][cols];
         this.view = view;
+        this.level=level;
     }
 
     /**
@@ -41,7 +42,7 @@ public class GridModel {
 
             Side currentSide = blackLine.getCurrentSide();
             Form currentForm = currentSide.getParentForm();
-
+            if (!(view.getForms()[x][y] instanceof PushSquare)){
             if (view.getForms()[x][y] == currentForm) {
                 blackLine.moveToNext();
                 view.updateBorders();
@@ -54,6 +55,14 @@ public class GridModel {
 
             if (moved) {
                 view.updateBorders();
+            }
+            }
+            else{
+                int xx = level.getRow((Square)view.getForms()[x][y]);
+                int yy = level.getCol((Square)view.getForms()[x][y]);
+                view.getForms()[x][y].activatePush(this.level,xx,yy);
+                
+                view.updateBorders(); 
             }
         }
     }
