@@ -29,7 +29,6 @@ public class PushSquare extends Square {
      */
     @Override
     public void activatePush(Level level, int row, int col) {
-        System.err.println("jjjjjjjjjjj");
         List<BlackLine> blackLines = level.getBlackLines();
         int dx = 0, dy = 0;
         switch (this.pushDirection) {
@@ -39,55 +38,64 @@ public class PushSquare extends Square {
             case DOWN -> dy = 1;
         }
 
-        // Parcourir toutes les BlackLine
         for (BlackLine blackLine : blackLines) {
             Side currentSide = blackLine.getCurrentSide();
             if (currentSide != null) {
                 Form parentForm = currentSide.getParentForm();
-                if (parentForm instanceof PushSquare currentSquare) {
-                    int currentRow = level.getRow(currentSquare);
-                    int currentCol = level.getCol(currentSquare);
 
-                    // Vérifier si la BlackLine est dans la direction du PushSquare
-                    boolean isInPushDirection = switch (this.pushDirection) {
-                        case RIGHT -> currentCol < col;
-                        case LEFT -> currentCol > col;
-                        case UP -> currentRow > row;
-                        case DOWN -> currentRow < row;
-                    };
+                int currentRow = level.getRow((Square)parentForm);
+                int currentCol = level.getCol((Square)parentForm);
 
-                    if (isInPushDirection) {
-                        // Calculer la prochaine position
-                        int nextRow = currentRow + dy;
-                        int nextCol = currentCol + dx;
+                boolean isInPushZone = switch (this.pushDirection) {
+                    case RIGHT -> currentRow == row && currentCol >= col;
+                    case LEFT -> currentRow == row && currentCol <= col;
+                    case UP -> currentCol == col && currentRow <= row;
+                    case DOWN -> currentCol == col && currentRow >= row;
+                };
 
-                        // Si la prochaine position est hors de la grille, revenir au début
-                        if (!level.isPositionValid(nextRow, nextCol)) {
-                            switch (this.pushDirection) {
-                                case RIGHT -> nextCol = 0;
-                                case LEFT -> nextCol = level.getCols() - 1;
-                                case UP -> nextRow = level.getRows() - 1;
-                                case DOWN -> nextRow = 0;
+                if (isInPushZone) {
+                    int nextRow = currentRow + dy;
+                    int nextCol = currentCol + dx;
+
+                    if (!level.isPositionValid(nextRow, nextCol)) {
+                        // S'assurer de rester dans les bornes de la ligne ou colonne
+                        switch (this.pushDirection) {
+                            case RIGHT -> {
+                                if (nextCol >= level.getCols()) {
+                                    nextCol = 2; // retourne au debut de la lign
+                                }
+                            }
+                            case LEFT -> {
+                                if (nextCol < 0) {
+                                    nextCol = level.getCols() - 1; // retourne a la fin de la ligne
+                                }
+                            }
+                            case DOWN -> {
+                                if (nextRow >= level.getRows()) {
+                                    nextRow = 2; // retour au debut de la colonne
+                                }
+                            }
+                            case UP -> {
+                                if (nextRow < 0) {
+                                    nextRow = level.getRows() - 1; // retour a la fin de la colonne
+                                }
                             }
                         }
+                    }
 
-                        // Trouver le Form à la prochaine position
-                        Form nextForm = level.getSquare(nextRow, nextCol);
-                        if (nextForm != null) {
-                            // Déplacer la BlackLine vers le côté correspondant du nextForm
-                            int sideIndex = currentSquare.getSideList().indexOf(currentSide);
-                            Side targetSide = nextForm.getSideList().get(sideIndex);
-                            blackLine.moveTo(targetSide);
-                        } else {
-                            // Si aucun Form n'existe à la prochaine position, la BlackLine sort de la
-                            // grille
-                            blackLine.moveTo(null);
-                        }
+                    Form nextForm = level.getSquare(nextRow, nextCol);
+                    if (nextForm != null) {
+                        int sideIndex = parentForm.getSideList().indexOf(currentSide);
+                        Side targetSide = nextForm.getSideList().get(sideIndex);
+                        blackLine.moveTo(targetSide);
+                    } else {
+                        blackLine.moveTo(null);
                     }
                 }
             }
         }
     }
+
 
     /**
      * Getter de pushDirection.
