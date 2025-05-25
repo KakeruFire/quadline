@@ -86,18 +86,16 @@ public class LevelManager {
                 break;
 
             case 4:
-                squareMap.put(List.of(1, 1), new PushSquare(false, Direction.DOWN));
-                squareMap.put(List.of(1, 2), new PushSquare(false, Direction.DOWN));
-                squareMap.put(List.of(2, 1), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(1, 1), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(1, 2), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(2, 1), new PushSquare(false, Direction.RIGHT));
                 squareMap.put(List.of(2, 2), new Square(false));
-                squareMap.put(List.of(3, 3), new Square(false));
+                squareMap.put(List.of(2, 3), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(3, 3), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(1, 3), new PushSquare(false, Direction.DOWN));
 
-                squareMap.put(List.of(3, 1), new Square(false));
-                squareMap.put(List.of(2, 2), new Square(false)); 
-                squareMap.put(List.of(1, 3), new Square(false));
-
-                Square squareE4 = squareMap.get(List.of(2, 2));
-                EndLine endLine4 = new EndLine(squareE4.getSideByIndex(0));
+                Square squareE4 = squareMap.get(List.of(3, 3));
+                EndLine endLine4 = new EndLine(squareE4.getSideByIndex(1));
                 level.addEndLine(endLine4);
 
                 Square squareB4 = squareMap.get(List.of(1, 1));
