@@ -13,7 +13,6 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import model.*;
 import ressources.Sound.Sound;
-import ressources.images.*;
 
 /**
  * Représente la grille de jeu, affichée comme une matrice de JPanel.
@@ -181,6 +180,13 @@ public class GridView extends JPanel {
         }
     }
 
+    /**
+     * Effectue une rotation d'une image autour de son centre.
+     *
+     * @param icon         L'image à faire pivoter.
+     * @param angleDegrees L'angle de rotation en degrés.
+     * @return Une nouvelle ImageIcon contenant l'image pivotée.
+     */
     public ImageIcon rotateImage(ImageIcon icon, double angleDegrees) {
         Image image = icon.getImage();
         int w = image.getWidth(null);
@@ -202,11 +208,26 @@ public class GridView extends JPanel {
         return new ImageIcon(rotatedImage);
     }
 
+    /**
+     * Redimensionne une image à une taille spécifique.
+     *
+     * @param icon   L'icône d'origine à redimensionner.
+     * @param width  La nouvelle largeur en pixels.
+     * @param height La nouvelle hauteur en pixels.
+     * @return Une nouvelle ImageIcon redimensionnée avec un rendu lissé.
+     */
     private ImageIcon scaleIcon(ImageIcon icon, int width, int height) {
         Image img = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(img);
     }
 
+    /**
+     * Met à jour l'affichage graphique d'une cellule de la grille en fonction de
+     * son contenu.
+     *
+     * @param row La ligne de la cellule à mettre à jour.
+     * @param col La colonne de la cellule à mettre à jour.
+     */
     public void updateCellDisplay(int row, int col) {
         ImageIcon arrow = new ImageIcon("ressources/images/arrow.png"); // flèche vers le haut
         ImageIcon arrowRight = rotateImage(arrow, 90);
@@ -225,7 +246,7 @@ public class GridView extends JPanel {
                 case LEFT -> label.setIcon(scaleIcon(arrowLeft, CELL_SIZE, CELL_SIZE));
                 case RIGHT -> label.setIcon(scaleIcon(arrowRight, CELL_SIZE, CELL_SIZE));
             }
-        } else if (form instanceof Square) {
+        } else if (form instanceof Square) { // Ne fonctionne pas, je ne comprends pas...
             label.setIcon(scaleIcon(new ImageIcon("resources/images/rotate.png"), CELL_SIZE, CELL_SIZE));
         }
 
