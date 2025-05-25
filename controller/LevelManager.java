@@ -254,6 +254,8 @@ public class LevelManager {
             level.addSquare(pos.get(0), pos.get(1), square);
             grid.getPanels()[pos.get(0)][pos.get(1)].setVisible(true);
             grid.getForms()[pos.get(0)][pos.get(1)] = square;
+
+            grid.updateCellDisplay(pos.get(0), pos.get(1));
         });
     }
 

@@ -4,6 +4,7 @@ import controller.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -12,6 +13,7 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import model.*;
 import ressources.Sound.Sound;
+import ressources.images.*;
 
 /**
  * Représente la grille de jeu, affichée comme une matrice de JPanel.
@@ -159,7 +161,8 @@ public class GridView extends JPanel {
             boolean matched = false;
 
             for (BlackLine blackLine : controller.getBlackLines()) {
-                if (blackLine.getCurrentSide() == endLine.getSide()||blackLine.getCurrentSide().getConnectedSide() == endLine.getSide()) {
+                if (blackLine.getCurrentSide() == endLine.getSide()
+                        || blackLine.getCurrentSide().getConnectedSide() == endLine.getSide()) {
                     matched = true;
                     hasStarted = true;
                     break;
@@ -176,6 +179,59 @@ public class GridView extends JPanel {
                     "Victoire", JOptionPane.INFORMATION_MESSAGE);
             controller.loadNextLevel();
         }
+    }
+
+    public ImageIcon rotateImage(ImageIcon icon, double angleDegrees) {
+        Image image = icon.getImage();
+        int w = image.getWidth(null);
+        int h = image.getHeight(null);
+
+        if (w <= 0 || h <= 0) {
+            System.err.println("Image invalide : " + icon.getDescription());
+            return icon;
+        }
+
+        BufferedImage rotatedImage = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = rotatedImage.createGraphics();
+
+        // Rotation autour du centre de l’image
+        g2d.rotate(Math.toRadians(angleDegrees), w / 2.0, h / 2.0);
+        g2d.drawImage(image, 0, 0, null);
+        g2d.dispose();
+
+        return new ImageIcon(rotatedImage);
+    }
+
+    private ImageIcon scaleIcon(ImageIcon icon, int width, int height) {
+        Image img = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return new ImageIcon(img);
+    }
+
+    public void updateCellDisplay(int row, int col) {
+        ImageIcon arrow = new ImageIcon("ressources/images/arrow.png"); // flèche vers le haut
+        ImageIcon arrowRight = rotateImage(arrow, 90);
+        ImageIcon arrowDown = rotateImage(arrow, 180);
+        ImageIcon arrowLeft = rotateImage(arrow, 270);
+
+        Form form = forms[row][col];
+        JPanel panel = panels[row][col];
+        panel.removeAll();
+
+        JLabel label = new JLabel();
+        if (form instanceof PushSquare pushSquare) {
+            switch (pushSquare.getPushDirection()) {
+                case UP -> label.setIcon(scaleIcon(arrow, CELL_SIZE, CELL_SIZE));
+                case DOWN -> label.setIcon(scaleIcon(arrowDown, CELL_SIZE, CELL_SIZE));
+                case LEFT -> label.setIcon(scaleIcon(arrowLeft, CELL_SIZE, CELL_SIZE));
+                case RIGHT -> label.setIcon(scaleIcon(arrowRight, CELL_SIZE, CELL_SIZE));
+            }
+        } else if (form instanceof Square) {
+            label.setIcon(scaleIcon(new ImageIcon("resources/images/rotate.png"), CELL_SIZE, CELL_SIZE));
+        }
+
+        panel.add(label);
+        panel.revalidate();
+        panel.repaint();
     }
 
     // * Getters
