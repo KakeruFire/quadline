@@ -89,7 +89,18 @@ public class PushSquare extends Square {
                         Side targetSide = nextForm.getSideList().get(sideIndex);
                         blackLine.moveTo(targetSide);
                     } else {
-                        blackLine.moveTo(null);
+                        if(blackLine.getCurrentSide().getConnectedSide() != null){
+                        blackLine.moveToNext();
+                        blackLine.moveToNext();}// a optimiser
+                        else{
+                            // permet de renvoyer au debut
+                            blackLine.moveToNext();
+                            blackLine.moveToNext();
+                            while(blackLine.getCurrentSide().getConnectedSide() != null){
+                                blackLine.moveToConnectedNext();
+                                blackLine.moveToNext();
+                            }
+                        }
                     }
                 }
             }
