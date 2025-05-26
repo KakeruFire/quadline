@@ -109,6 +109,17 @@ public class LevelManager {
                         squareMap.put(List.of(x, y), new Square(false));
                     }
                 }
+                squareMap.put(List.of(2, 3), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(3, 3), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(4, 3), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(5, 3), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 2), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(4, 6), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(3, 5), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(2, 6), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(5, 4), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(5, 2), new PushSquare(false, Direction.UP));
+
                 Square squareE5 = squareMap.get(List.of(3, 6));
                 EndLine endLine5 = new EndLine(squareE5.getSideByIndex(1)); 
                 level.addEndLine(endLine5);
@@ -124,6 +135,18 @@ public class LevelManager {
                         squareMap.put(List.of(x, y), new Square(false));
                     }
                 }
+                squareMap.put(List.of(0, 2), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(3, 0), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(4, 0), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 0), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(1, 1), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(4, 5), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(3, 9), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(5, 8), new PushSquare(false, Direction.LEFT));
+
+                squareMap.put(List.of(0, 3), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(6, 1), new PushSquare(false, Direction.UP));
+
                 Square squareE6 = squareMap.get(List.of(0, 0));
                 EndLine endLine6 = new EndLine(squareE6.getSideByIndex(0)); 
                 level.addEndLine(endLine6);
@@ -139,6 +162,17 @@ public class LevelManager {
                         squareMap.put(List.of(x, y), new Square(false));
                     }
                 }
+                squareMap.put(List.of(5, 1), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(4, 2), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(3, 3), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(2, 4), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(1, 5), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(4, 5), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(4, 3), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(2, 1), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(1, 4), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(1, 2), new PushSquare(false, Direction.RIGHT));
+
                 Square squareE7 = squareMap.get(List.of(1, 1));
                 EndLine endLine7 = new EndLine(squareE7.getSideByIndex(3)); 
                 level.addEndLine(endLine7);
@@ -153,6 +187,23 @@ public class LevelManager {
                         squareMap.put(List.of(x, y), new Square(false));
                     }
                 }
+                squareMap.put(List.of(1, 1), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(1, 2), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(1, 3), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(1, 5), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 1), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(2, 3), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(3, 1), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(3, 2), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(3, 5), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(4, 6), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(4, 5), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(5, 2), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(5, 4), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(5, 6), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(6, 4), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(6, 5), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(6, 6), new PushSquare(false, Direction.UP));
 
                 // EndLines
                 Square squareE8_1 = squareMap.get(List.of(2, 2));
@@ -178,6 +229,18 @@ public class LevelManager {
                         squareMap.put(List.of(x, y), new Square(false));
                     }
                 }
+                squareMap.put(List.of(1, 1), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(1, 2), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 1), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 2), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(3, 6), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(3, 7), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(4, 1), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(4, 5), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(5, 4), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(5, 6), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(6, 3), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(6, 7), new PushSquare(false, Direction.RIGHT));
 
                 // EndLines
                 Square squareE9_1 = squareMap.get(List.of(2, 1));
@@ -211,6 +274,20 @@ public class LevelManager {
                         squareMap.put(List.of(x, y), new Square(false));
                     }
                 }
+                squareMap.put(List.of(1, 1), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(1, 2), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(1, 7), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(2, 1), new PushSquare(false, Direction.RIGHT));
+                squareMap.put(List.of(2, 2), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(2, 3), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(3, 7), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(3, 8), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(5, 7), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(5, 8), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(6, 8), new PushSquare(false, Direction.UP));
+                squareMap.put(List.of(6, 2), new PushSquare(false, Direction.LEFT));
+                squareMap.put(List.of(6, 3), new PushSquare(false, Direction.DOWN));
+                squareMap.put(List.of(6, 6), new PushSquare(false, Direction.RIGHT));
 
                 // EndLines
                 Square squareE10_1 = squareMap.get(List.of(2, 2));
