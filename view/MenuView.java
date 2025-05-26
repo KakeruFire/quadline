@@ -98,7 +98,7 @@ public class MenuView extends JFrame {
      * Initialise le Menu de démarrage (titre du jeu, bouton mute).
      */
     public void initMenu() {
-        titre = new JLabel("QuadLine");
+        titre = new JLabel("SquidLine");
         titre.setFont(new Font("Arial", Font.BOLD, 60));
         titre.setForeground(Color.WHITE);
         titre.setAlignmentX(Component.CENTER_ALIGNMENT);
